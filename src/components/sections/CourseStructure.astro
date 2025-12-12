@@ -60,8 +60,11 @@ const delivery = [
 ];
 ---
 
-<Section class="bg-gray-950">
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+<Section class="bg-gray-950/50 relative">
+  {/* Diagonal background slice for visual interest */}
+  <div class="absolute inset-0 bg-gradient-to-tr from-gray-900/20 to-transparent skew-y-3 pointer-events-none"></div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start relative z-10">
     
     {/* Left Column: Headline & Delivery Info */}
     <div class="lg:sticky lg:top-32">
@@ -72,7 +75,7 @@ const delivery = [
         We move past the hype to focus on practical, repeatable systems. By the end of this workshop, you'll have a personal workflow you can apply immediately.
       </p>
 
-      <div class="bg-gray-900/50 rounded-xl border border-gray-800 p-6">
+      <div class="bg-gray-900/50 rounded-xl border border-gray-800 p-6 shadow-lg backdrop-blur-sm">
         <h3 class="text-lg font-semibold text-white mb-4">Delivery Method</h3>
         <dl class="space-y-4">
           {delivery.map(item => (
@@ -86,7 +89,7 @@ const delivery = [
     </div>
 
     {/* Right Column: Accordion */}
-    <div class="border-t border-gray-800">
+    <div class="border-t border-gray-800" id="course-accordion">
       {modules.map((module, index) => (
         <AccordionItem title={module.title} open={index === 0}>
           <ul class="space-y-2 ml-4 list-disc marker:text-blue-500 text-gray-400">
@@ -101,3 +104,20 @@ const delivery = [
   </div>
 </Section>
 
+<script>
+  // Logic to close other accordions
+  const container = document.getElementById('course-accordion');
+  if (container) {
+      const details = container.querySelectorAll('details');
+      details.forEach((targetDetail) => {
+          targetDetail.addEventListener('click', () => {
+              // Close all others
+              details.forEach((detail) => {
+                  if (detail !== targetDetail) {
+                      detail.removeAttribute('open');
+                  }
+              });
+          });
+      });
+  }
+</script>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<dialog id={id} class="bg-gray-900 text-white rounded-xl shadow-2xl border border-gray-700 p-0 backdrop:bg-gray-950/80 backdrop:backdrop-blur-sm w-full max-w-2xl m-auto open:animate-in open:fade-in open:zoom-in-95 closed:animate-out closed:fade-out closed:zoom-out-95">
+  <div class="flex items-center justify-between p-6 border-b border-gray-800">
+    <h3 class="text-xl font-bold">{title}</h3>
+    <button type="button" class="close-modal text-gray-400 hover:text-white p-2 rounded-lg hover:bg-gray-800 transition-colors">
+      <span class="sr-only">Close</span>
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+  
+  <div class="p-6 overflow-y-auto max-h-[70vh]">
+    <slot />
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+  }
+</style>
+

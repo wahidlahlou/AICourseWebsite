@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Modal from '../components/Modal.astro';
 
 interface Props {
 	title: string;
@@ -53,7 +54,77 @@ const image = "/og-image.jpg"; // Placeholder
 			<slot />
 		</div>
 		<Footer />
+
+		{/* Modals */}
+		<Modal id="corporate-modal" title="Corporate Workshop Inquiry">
+			<div class="space-y-4">
+				<h2 class="text-2xl font-bold mb-4 text-center">Choose Your Training Format</h2>
+				<p class="text-gray-300">
+					Interested in training your team? Please fill out the form below or schedule a call directly.
+				</p>
+				{/* Placeholder for form or scheduling link */}
+				<div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+					<p class="text-sm text-gray-400 text-center">[Booking Form / Calendly Embed Placeholder]</p>
+				</div>
+				<div class="flex justify-end gap-2 mt-4">
+					<button class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 close-modal-btn">Close</button>
+					<button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500">Submit Inquiry</button>
+				</div>
+			</div>
+		</Modal>
+
+		<Modal id="public-modal" title="Public Workshop Registration">
+			<div class="space-y-4">
+				<h2 class="text-2xl font-bold mb-4 text-center">Choose Your Training Format</h2>
+				<p class="text-gray-300">
+					Join our next public session. Select a date below to register.
+				</p>
+				{/* Placeholder for dates */}
+				<div class="space-y-2">
+					<button class="w-full text-left p-4 rounded-lg border border-gray-700 hover:border-blue-500 hover:bg-gray-800 transition-all group">
+						<div class="flex justify-between items-center">
+							<span class="font-semibold text-white">Upcoming Session: October 15, 2025</span>
+							<span class="text-blue-500 group-hover:translate-x-1 transition-transform">Register &rarr;</span>
+						</div>
+						<p class="text-sm text-gray-400 mt-1">9:00 AM - 2:30 PM EST • Virtual</p>
+					</button>
+					<button class="w-full text-left p-4 rounded-lg border border-gray-700 hover:border-blue-500 hover:bg-gray-800 transition-all group">
+						<div class="flex justify-between items-center">
+							<span class="font-semibold text-white">Upcoming Session: November 12, 2025</span>
+							<span class="text-blue-500 group-hover:translate-x-1 transition-transform">Register &rarr;</span>
+						</div>
+						<p class="text-sm text-gray-400 mt-1">9:00 AM - 2:30 PM EST • Virtual</p>
+					</button>
+				</div>
+				<div class="flex justify-end gap-2 mt-4">
+					<button class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 close-modal-btn">Close</button>
+				</div>
+			</div>
+		</Modal>
+
+		<Modal id="privacy-modal" title="Privacy Policy">
+			<div class="prose prose-invert max-w-none">
+				<p>This is a placeholder for the Privacy Policy.</p>
+				<p>It would typically contain information about data collection, usage, and protection.</p>
+			</div>
+		</Modal>
+
+		<Modal id="terms-modal" title="Terms & Conditions">
+			<div class="prose prose-invert max-w-none">
+				<p>This is a placeholder for the Terms & Conditions.</p>
+				<p>It would typically outline the rules and regulations for the use of the website and services.</p>
+			</div>
+		</Modal>
+
+		<Modal id="refund-modal" title="Refund Policy">
+			<div class="prose prose-invert max-w-none">
+				<p>This is a placeholder for the Refund Policy.</p>
+				<p>It would typically explain the conditions under which refunds are granted.</p>
+			</div>
+		</Modal>
+
 		<script>
+			// Animation Observer
 			const observerOptions = {
 				root: null,
 				rootMargin: '0px',
@@ -72,6 +143,44 @@ const image = "/og-image.jpg"; // Placeholder
 			document.addEventListener('DOMContentLoaded', () => {
 				const elements = document.querySelectorAll('.animate-on-scroll');
 				elements.forEach(el => observer.observe(el));
+			});
+
+			// Modal Logic
+			const openModal = (id: string) => {
+				const modal = document.getElementById(id) as HTMLDialogElement;
+				if (modal) {
+					modal.showModal();
+					document.body.style.overflow = 'hidden'; // Prevent scrolling
+				}
+			};
+
+			const closeModal = (modal: HTMLDialogElement) => {
+				modal.close();
+				document.body.style.overflow = ''; // Restore scrolling
+			};
+
+			// Global Event Listeners for Modals
+			document.addEventListener('open-corporate-modal', () => openModal('corporate-modal'));
+			document.addEventListener('open-public-modal', () => openModal('public-modal'));
+			document.addEventListener('open-privacy-modal', () => openModal('privacy-modal'));
+			document.addEventListener('open-terms-modal', () => openModal('terms-modal'));
+			document.addEventListener('open-refund-modal', () => openModal('refund-modal'));
+
+			// Close buttons
+			document.querySelectorAll('.close-modal, .close-modal-btn').forEach(btn => {
+				btn.addEventListener('click', (e) => {
+					const modal = (e.target as HTMLElement).closest('dialog');
+					if (modal) closeModal(modal);
+				});
+			});
+
+			// Close on backdrop click
+			document.querySelectorAll('dialog').forEach(modal => {
+				modal.addEventListener('click', (e) => {
+					if (e.target === modal) {
+						closeModal(modal);
+					}
+				});
 			});
 		</script>
 	</body>

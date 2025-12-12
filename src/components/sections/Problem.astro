@@ -18,7 +18,7 @@ const problems = [
     points: [
       "Generic outputs that need complete rewrites",
       "AI misses critical context and nuance",
-      "Results feel robotic and don't match your standards"
+      "Results feel robotic and don't match your business standards"
     ]
   },
   {
@@ -33,19 +33,22 @@ const problems = [
 ];
 ---
 
-<Section id="how-it-works" class="bg-gray-950">
-  <div class="text-center max-w-3xl mx-auto mb-16">
+<Section id="how-it-works" class="bg-gray-950 relative overflow-hidden">
+  {/* Subtle grid background */}
+  <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-10 bg-center"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-gray-950 via-transparent to-gray-950"></div>
+
+  <div class="text-center max-w-3xl mx-auto mb-16 relative z-10">
     <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
       You're Not Getting What You Need From AI—<br class="hidden sm:block" />And It's Not Your Fault
     </h2>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-    {problems.map(problem => (
-      <Card class="bg-gray-900/40 border-gray-800">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+    {problems.map((problem, index) => (
+      <Card class={`bg-gray-900/40 border-gray-800 animate-on-scroll delay-${(index + 1) * 100} hover:shadow-lg hover:shadow-red-500/5 transition-all duration-300`}>
         <div class="flex items-center gap-4 mb-6">
           <div class="p-3 rounded-lg bg-red-500/10 text-red-400">
-            {/* Simple icon mapping based on name, for now using generic shapes if not using a library */}
              {problem.icon === 'clock' && (
                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -79,10 +82,9 @@ const problems = [
     ))}
   </div>
 
-  <div class="mt-16 text-center max-w-2xl mx-auto">
-    <p class="text-xl text-gray-300 italic font-medium">
+  <div class="mt-16 text-center max-w-2xl mx-auto relative z-10">
+    <p class="text-xl text-gray-300 italic font-medium animate-on-scroll">
       "Introductory tutorials teach you <span class="text-blue-400">what</span> AI can do. But nobody teaches you <span class="text-blue-400">how</span> to make it work for your actual job."
     </p>
   </div>
 </Section>
-

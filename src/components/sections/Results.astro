@@ -5,66 +5,70 @@ import Card from '../Card.astro';
 const outcomes = [
   {
     title: "Systematic Approach",
-    description: "Apply the six-step methodology to any content creation task—presentations, reports, documentation, emails, proposals"
+    description: "Apply Context Engineering to any task—complex reports, strategic analysis, coding, or data processing.",
+    icon: "flowchart"
   },
   {
     title: "Time Reduction",
-    description: "Cut content creation time by 30-50% through efficient prompting and workflow integration"
+    description: "Cut execution time by 30-50% through efficient prompting and workflow integration.",
+    icon: "clock"
   },
   {
     title: "Quality Control",
-    description: "Generate outputs that match your standards consistently, reducing revision cycles"
+    description: "Generate outputs that match your standards consistently, reducing revision cycles.",
+    icon: "check"
   },
   {
     title: "Tool Mastery",
-    description: "Use advanced features confidently: Projects, Custom GPTs, Canvas/Artifacts, context windows"
-  }
-];
-
-const testimonials = [
-  {
-    quote: "This training completely changed how I approach my daily work. I used to spend hours on drafts, now I spend minutes refining high-quality AI outputs.",
-    author: "Sarah J.",
-    role: "Marketing Director",
-    company: "TechFlow Inc."
-  },
-  {
-    quote: "Finally, a course that explains HOW it works, not just what buttons to press. The systematic approach is a game changer for our team.",
-    author: "Michael T.",
-    role: "Product Manager",
-    company: "Innovate Corp"
+    description: "Use advanced features confidently: Projects, Custom GPTs, Canvas/Artifacts, context windows.",
+    icon: "tools"
   }
 ];
 ---
 
-<Section id="results" class="bg-gray-950">
-  <div class="text-center max-w-3xl mx-auto mb-16">
+<Section id="results" class="bg-gray-950 relative overflow-hidden">
+  {/* Subtle background texture */}
+  <div class="absolute inset-0 bg-grid-white/[0.02] [mask-image:linear-gradient(to_bottom,transparent,black,transparent)] pointer-events-none"></div>
+  
+  {/* Gradient Orbs for depth */}
+  <div class="absolute top-1/4 left-10 w-64 h-64 bg-blue-900/10 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-10 w-64 h-64 bg-purple-900/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <div class="text-center max-w-3xl mx-auto mb-16 relative z-10">
     <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
       What You'll Be Able To Do <span class="text-gradient">After This Training</span>
     </h2>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
-    {outcomes.map(outcome => (
-      <Card class="bg-gray-900/40 border-gray-800 hover:bg-gray-900/60">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+    {outcomes.map((outcome, index) => (
+      <Card class={`bg-gray-900/40 border-gray-800 hover:bg-gray-900/60 animate-on-scroll delay-${index * 100} group hover:border-gray-700 transition-all duration-300`}>
+        <div class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4 group-hover:bg-blue-500/20 group-hover:text-blue-300 transition-colors duration-300 group-hover:scale-110 transform">
+            {outcome.icon === 'flowchart' && (
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+            )}
+            {outcome.icon === 'clock' && (
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            )}
+            {outcome.icon === 'check' && (
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            )}
+            {outcome.icon === 'tools' && (
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            )}
+        </div>
         <h3 class="text-lg font-bold text-white mb-3">{outcome.title}</h3>
         <p class="text-sm text-gray-400 leading-relaxed">{outcome.description}</p>
       </Card>
     ))}
   </div>
-
-  {/* Testimonials */}
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-    {testimonials.map(t => (
-      <div class="relative bg-gray-900/30 p-8 rounded-2xl border border-gray-800/50">
-        <svg class="absolute top-6 left-6 text-gray-800 w-10 h-10 -z-10" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.896 14.353 15.925 15.025 15.087C15.697 14.249 16.591 13.83 17.708 13.83L17.925 13.83L17.925 9.073C16.843 9.073 15.908 9.387 15.118 10.015C14.328 10.643 13.791 11.417 13.507 12.337L13.507 6L21 6L21 21L14.017 21ZM5 21L5 18C5 16.896 5.336 15.925 6.009 15.087C6.681 14.249 7.575 13.83 8.692 13.83L8.908 13.83L8.908 9.073C7.826 9.073 6.891 9.387 6.102 10.015C5.312 10.643 4.775 11.417 4.491 12.337L4.491 6L12 6L12 21L5 21Z"/></svg>
-        <p class="text-gray-300 italic mb-6 relative z-10">"{t.quote}"</p>
-        <div>
-          <p class="text-white font-semibold">{t.author}</p>
-          <p class="text-sm text-gray-500">{t.role}, {t.company}</p>
-        </div>
-      </div>
-    ))}
-  </div>
 </Section>
-

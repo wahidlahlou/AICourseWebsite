@@ -4,8 +4,11 @@ import Button from '../Button.astro';
 import Card from '../Card.astro';
 ---
 
-<Section id="book-now" class="bg-gradient-to-b from-gray-900 to-gray-950">
-  <div class="text-center max-w-4xl mx-auto mb-16">
+<Section id="book-now" class="bg-gradient-to-b from-gray-900 to-gray-950 relative overflow-hidden">
+  {/* Particle/Star effect background */}
+  <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-20 bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"></div>
+  
+  <div class="text-center max-w-4xl mx-auto mb-16 relative z-10">
     <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
       Ready to Stop <span class="text-gradient">Fighting With AI?</span>
     </h2>
@@ -14,9 +17,9 @@ import Card from '../Card.astro';
     </p>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-20">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-20 relative z-10">
     {/* For Companies */}
-    <Card class="bg-gray-800/50 border-gray-700 flex flex-col text-center items-center">
+    <Card class="bg-gray-800/50 border-gray-700 flex flex-col text-center items-center transform hover:-translate-y-1 transition-transform duration-300">
       <h3 class="text-2xl font-bold text-white mb-4">For Companies</h3>
       <ul class="space-y-3 mb-8 text-gray-300 text-left w-full max-w-xs mx-auto">
         <li class="flex items-center gap-2">
@@ -33,14 +36,14 @@ import Card from '../Card.astro';
         </li>
       </ul>
       <div class="mt-auto w-full">
-        <Button href="#" variant="primary" size="lg" class="w-full">
+        <Button id="cta-corporate-btn" variant="primary" size="lg" class="w-full cursor-pointer">
           Book Strategy Call
         </Button>
       </div>
     </Card>
 
     {/* For Individuals */}
-    <Card class="bg-gray-800/50 border-gray-700 flex flex-col text-center items-center">
+    <Card class="bg-gray-800/50 border-gray-700 flex flex-col text-center items-center transform hover:-translate-y-1 transition-transform duration-300">
       <h3 class="text-2xl font-bold text-white mb-4">For Individuals</h3>
       <ul class="space-y-3 mb-8 text-gray-300 text-left w-full max-w-xs mx-auto">
         <li class="flex items-center gap-2">
@@ -57,28 +60,42 @@ import Card from '../Card.astro';
         </li>
       </ul>
       <div class="mt-auto w-full">
-        <Button href="#" variant="secondary" size="lg" class="w-full">
+        <Button id="cta-public-btn" variant="secondary" size="lg" class="w-full cursor-pointer">
           See Available Dates
         </Button>
       </div>
     </Card>
   </div>
 
-  <div class="text-center border-t border-gray-800 pt-12 max-w-4xl mx-auto">
-    <div class="flex flex-col sm:flex-row justify-center gap-8 text-gray-400">
-      <div class="flex items-center justify-center gap-2">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-        <span>hello@aimastery.com</span>
+  <div class="text-center border-t border-gray-800 pt-12 max-w-4xl mx-auto relative z-10">
+    <div class="flex flex-col md:flex-row justify-center gap-8 text-gray-400 items-center">
+      <div class="flex flex-col items-center">
+        <h4 class="text-white font-semibold text-lg mb-1">Wahid Lahlou</h4>
+        <div class="flex items-center justify-center gap-2">
+             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+             <a href="mailto:wahid@w20.dev" class="hover:text-blue-400 transition-colors cursor-pointer">wahid@w20.dev</a>
+        </div>
       </div>
+      
       <div class="flex items-center justify-center gap-2">
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        <span>LinkedIn Profile</span>
+        <a href="https://www.linkedin.com/in/wahidlahlou" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors cursor-pointer">LinkedIn Profile</a>
       </div>
+      
       <div class="flex items-center justify-center gap-2">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-        <span>San Francisco, CA</span>
+        <span>Casablanca, Morocco</span>
       </div>
     </div>
   </div>
 </Section>
 
+<script>
+  document.getElementById('cta-corporate-btn')?.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('open-corporate-modal'));
+  });
+
+  document.getElementById('cta-public-btn')?.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('open-public-modal'));
+  });
+</script>

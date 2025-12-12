@@ -5,11 +5,15 @@ import AccordionItem from '../AccordionItem.astro';
 const faqs = [
   {
     question: "Do I need any technical background?",
-    answer: "No. This training is designed for non-technical professionals. If you can use Microsoft Word and email, you have the technical skills needed."
+    answer: "No. This training is designed for non-technical professionals. However, we do approach AI with a \"engineering mindset\"—teaching you structured thinking (Context Engineering) rather than just \"magic words.\" If you can use business software, you can learn this system."
+  },
+  {
+    question: "What is \"Context Engineering\"?",
+    answer: "Context Engineering is the process of structuring the information you give to an AI to ensure accurate, high-quality results. Unlike \"prompt engineering\" which focuses on the request, Context Engineering focuses on the background and constraints—essential for complex professional tasks."
   },
   {
     question: "Which AI tools do you cover?",
-    answer: "The methodology works across all major tools (ChatGPT, Claude, Gemini). We focus primarily on ChatGPT and Claude as they're most widely used by professionals."
+    answer: "The methodology works across all major tools (ChatGPT, Claude, Gemini). We focus primarily on ChatGPT and Claude as they're currently the most capable for professional workflows."
   },
   {
     question: "Is this an online or in-person workshop?",
@@ -33,7 +37,7 @@ const faqs = [
   },
   {
     question: "How is this different from free YouTube tutorials?",
-    answer: "YouTube teaches features. We teach methodology and fundamental principles so you can solve problems that don't have tutorials yet."
+    answer: "YouTube teaches features. We teach methodology, logic, and Context Engineering so you can solve problems that don't have tutorials yet."
   }
 ];
 ---
@@ -46,7 +50,7 @@ const faqs = [
       </h2>
     </div>
 
-    <div class="space-y-2">
+    <div class="space-y-2" id="faq-accordion">
       {faqs.map(faq => (
         <AccordionItem title={faq.question}>
           <p class="text-gray-400 leading-relaxed">{faq.answer}</p>
@@ -56,3 +60,20 @@ const faqs = [
   </div>
 </Section>
 
+<script>
+  // Logic to close other accordions
+  const container = document.getElementById('faq-accordion');
+  if (container) {
+      const details = container.querySelectorAll('details');
+      details.forEach((targetDetail) => {
+          targetDetail.addEventListener('click', () => {
+              // Close all others
+              details.forEach((detail) => {
+                  if (detail !== targetDetail) {
+                      detail.removeAttribute('open');
+                  }
+              });
+          });
+      });
+  }
+</script>
