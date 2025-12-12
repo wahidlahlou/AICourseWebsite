@@ -1,0 +1,17 @@
+---
+interface Props {
+  class?: string;
+  gradient?: boolean;
+}
+
+const { class: className, gradient = false } = Astro.props;
+---
+
+<div class:list={[
+  "relative overflow-hidden rounded-2xl border border-gray-800 bg-gray-900/50 p-6 sm:p-8 backdrop-blur-sm transition-all duration-300 hover:border-gray-700 hover:shadow-lg hover:shadow-blue-500/10",
+  gradient && "before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-br before:from-blue-600/5 before:via-transparent before:to-purple-600/5",
+  className
+]}>
+  <slot />
+</div>
+

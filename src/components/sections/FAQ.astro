@@ -1,0 +1,58 @@
+---
+import Section from '../Section.astro';
+import AccordionItem from '../AccordionItem.astro';
+
+const faqs = [
+  {
+    question: "Do I need any technical background?",
+    answer: "No. This training is designed for non-technical professionals. If you can use Microsoft Word and email, you have the technical skills needed."
+  },
+  {
+    question: "Which AI tools do you cover?",
+    answer: "The methodology works across all major tools (ChatGPT, Claude, Gemini). We focus primarily on ChatGPT and Claude as they're most widely used by professionals."
+  },
+  {
+    question: "Is this an online or in-person workshop?",
+    answer: "Currently in-person only. We find hands-on intensive training delivers better results than online courses."
+  },
+  {
+    question: "What if my team has different skill levels?",
+    answer: "The training works for complete beginners through intermediate users. Advanced features are taught in a way that doesn't leave beginners behind."
+  },
+  {
+    question: "Can we customize the content for our industry?",
+    answer: "Yes, corporate workshops can be tailored with industry-specific examples and use cases."
+  },
+  {
+    question: "What materials do participants receive?",
+    answer: "Comprehensive workbook, six-step workflow template, prompt library, and access to example projects."
+  },
+  {
+    question: "Do you offer ongoing support after training?",
+    answer: "Corporate clients receive 30 days of email support. Public workshop participants receive 14 days."
+  },
+  {
+    question: "How is this different from free YouTube tutorials?",
+    answer: "YouTube teaches features. We teach methodology and fundamental principles so you can solve problems that don't have tutorials yet."
+  }
+];
+---
+
+<Section id="faq" class="bg-gray-950">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+        Frequently Asked <span class="text-gradient">Questions</span>
+      </h2>
+    </div>
+
+    <div class="space-y-2">
+      {faqs.map(faq => (
+        <AccordionItem title={faq.question}>
+          <p class="text-gray-400 leading-relaxed">{faq.answer}</p>
+        </AccordionItem>
+      ))}
+    </div>
+  </div>
+</Section>
+

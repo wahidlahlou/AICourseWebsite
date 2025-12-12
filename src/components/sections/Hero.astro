@@ -1,0 +1,80 @@
+---
+import Section from '../Section.astro';
+import Button from '../Button.astro';
+
+// Placeholder companies for social proof
+const companies = ["Company A", "Company B", "Company C", "Company D"];
+---
+
+<Section class="pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    
+    {/* Text Content */}
+    <div class="flex flex-col gap-6 lg:max-w-xl">
+      <div class="inline-flex items-center px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-sm font-medium w-fit">
+        4.5-5.5 Hour Intensive Workshop
+      </div>
+      
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+        Stop Fighting With AI. <span class="text-gradient">Learn the System</span> That Makes It Work Every Time.
+      </h1>
+      
+      <p class="text-lg text-gray-300 leading-relaxed">
+        Transform from frustrated AI user to power user in one intensive session. Reduce content creation time by 30-50% and confidently apply AI to any professional task.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 mt-2">
+        <Button href="#pricing" variant="primary" size="lg">
+          Book a Corporate Workshop
+        </Button>
+        <Button href="#pricing" variant="secondary" size="lg">
+          Join Public Session
+        </Button>
+      </div>
+
+      <div class="mt-8 pt-8 border-t border-gray-800">
+        <p class="text-sm text-gray-400 mb-4">Trusted by professionals at</p>
+        <div class="flex flex-wrap gap-x-8 gap-y-4 items-center">
+          {companies.map(company => (
+            <span class="text-lg font-bold text-gray-600 uppercase tracking-wider">{company}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    {/* Visual Content */}
+    <div class="relative lg:h-full min-h-[400px] flex items-center justify-center">
+      {/* Decorative gradient blur */}
+      <div class="absolute -top-20 -right-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl"></div>
+      
+      {/* Abstract Visual representation */}
+      <div class="relative w-full aspect-square max-w-md mx-auto bg-gradient-to-br from-gray-900 to-gray-800 border border-gray-700 rounded-2xl shadow-2xl p-6 flex flex-col gap-4 overflow-hidden group">
+        <div class="absolute inset-0 bg-grid-white/[0.05] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]"></div>
+        
+        {/* Mock UI elements to represent productivity/AI */}
+        <div class="w-full h-8 bg-gray-800 rounded-lg animate-pulse"></div>
+        <div class="space-y-2">
+          <div class="w-3/4 h-4 bg-gray-700 rounded animate-pulse delay-75"></div>
+          <div class="w-1/2 h-4 bg-gray-700 rounded animate-pulse delay-150"></div>
+        </div>
+        
+        <div class="mt-auto bg-gray-800/50 p-4 rounded-xl border border-gray-700/50 backdrop-blur-sm">
+          <div class="flex items-center gap-3">
+             <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400">
+               <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+               </svg>
+             </div>
+             <div>
+               <div class="text-sm font-semibold text-white">Efficiency Boost</div>
+               <div class="text-xs text-green-400">+50% Speed</div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</Section>
+

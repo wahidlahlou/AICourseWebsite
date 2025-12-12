@@ -1,0 +1,70 @@
+---
+import Section from '../Section.astro';
+import Card from '../Card.astro';
+
+const outcomes = [
+  {
+    title: "Systematic Approach",
+    description: "Apply the six-step methodology to any content creation task—presentations, reports, documentation, emails, proposals"
+  },
+  {
+    title: "Time Reduction",
+    description: "Cut content creation time by 30-50% through efficient prompting and workflow integration"
+  },
+  {
+    title: "Quality Control",
+    description: "Generate outputs that match your standards consistently, reducing revision cycles"
+  },
+  {
+    title: "Tool Mastery",
+    description: "Use advanced features confidently: Projects, Custom GPTs, Canvas/Artifacts, context windows"
+  }
+];
+
+const testimonials = [
+  {
+    quote: "This training completely changed how I approach my daily work. I used to spend hours on drafts, now I spend minutes refining high-quality AI outputs.",
+    author: "Sarah J.",
+    role: "Marketing Director",
+    company: "TechFlow Inc."
+  },
+  {
+    quote: "Finally, a course that explains HOW it works, not just what buttons to press. The systematic approach is a game changer for our team.",
+    author: "Michael T.",
+    role: "Product Manager",
+    company: "Innovate Corp"
+  }
+];
+---
+
+<Section id="results" class="bg-gray-950">
+  <div class="text-center max-w-3xl mx-auto mb-16">
+    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+      What You'll Be Able To Do <span class="text-gradient">After This Training</span>
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+    {outcomes.map(outcome => (
+      <Card class="bg-gray-900/40 border-gray-800 hover:bg-gray-900/60">
+        <h3 class="text-lg font-bold text-white mb-3">{outcome.title}</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">{outcome.description}</p>
+      </Card>
+    ))}
+  </div>
+
+  {/* Testimonials */}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {testimonials.map(t => (
+      <div class="relative bg-gray-900/30 p-8 rounded-2xl border border-gray-800/50">
+        <svg class="absolute top-6 left-6 text-gray-800 w-10 h-10 -z-10" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.896 14.353 15.925 15.025 15.087C15.697 14.249 16.591 13.83 17.708 13.83L17.925 13.83L17.925 9.073C16.843 9.073 15.908 9.387 15.118 10.015C14.328 10.643 13.791 11.417 13.507 12.337L13.507 6L21 6L21 21L14.017 21ZM5 21L5 18C5 16.896 5.336 15.925 6.009 15.087C6.681 14.249 7.575 13.83 8.692 13.83L8.908 13.83L8.908 9.073C7.826 9.073 6.891 9.387 6.102 10.015C5.312 10.643 4.775 11.417 4.491 12.337L4.491 6L12 6L12 21L5 21Z"/></svg>
+        <p class="text-gray-300 italic mb-6 relative z-10">"{t.quote}"</p>
+        <div>
+          <p class="text-white font-semibold">{t.author}</p>
+          <p class="text-sm text-gray-500">{t.role}, {t.company}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>
+

@@ -1,0 +1,25 @@
+---
+description: Task Management and Workflow Rules
+globs: .tasks/*.md, .documentation/*.md
+---
+
+# Task Management Workflow
+
+## Core Workflow Rules
+1.  **Read First:** Before starting any coding task, YOU MUST read `.tasks/milestones.md` to understand the current progress and the next immediate task.
+2.  **Update Status:** When starting a task, mark it as `[/]` (In Progress) in `.tasks/milestones.md`. When finished, mark it as `[x]` (Completed).
+3.  **Documentation:** ALWAYS reference `.documentation/PRD.md` for requirements and `.documentation/website-content.md` for specific content.
+4.  **No Jumping:** Do not skip milestones. Complete them in order unless explicitly instructed otherwise.
+
+## Directory Structure
+- `.tasks/`: Contains `milestones.md` and any specific task breakdowns.
+- `.documentation/`: Contains `PRD.md` and source content.
+
+## Milestone Management
+- **Pending:** `[ ]`
+- **In Progress:** `[/]`
+- **Completed:** `[x]`
+
+## Interaction Guide
+- When the user asks "What's next?", read `milestones.md` and report the next pending item.
+- When the user asks for a status update, summarize completed vs. pending items from `milestones.md`.

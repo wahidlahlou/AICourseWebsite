@@ -1,16 +1,26 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Problem from '../components/sections/Problem.astro';
+import Solution from '../components/sections/Solution.astro';
+import CourseStructure from '../components/sections/CourseStructure.astro';
+import Results from '../components/sections/Results.astro';
+import TrainerBio from '../components/sections/TrainerBio.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="AI Training Course - Master AI for Professional Work">
+	<main>
+		<Hero />
+		<Problem />
+		<Solution />
+		<CourseStructure />
+		<Results />
+		<TrainerBio />
+		<Pricing />
+		<FAQ />
+		<FinalCTA />
+	</main>
+</Layout>

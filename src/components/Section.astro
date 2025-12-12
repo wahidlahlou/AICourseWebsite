@@ -1,0 +1,16 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+  containerClass?: string;
+}
+
+const { id, class: className, containerClass } = Astro.props;
+---
+
+<section id={id} class:list={["py-16 sm:py-24 relative scroll-mt-20", className]}>
+  <div class:list={["mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 animate-on-scroll", containerClass]}>
+    <slot />
+  </div>
+</section>
+

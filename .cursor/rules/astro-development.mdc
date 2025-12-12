@@ -1,0 +1,61 @@
+---
+description: Astro JS Development Rules and Guidelines
+globs: **/*.astro, **/*.ts, **/*.js, **/*.css
+---
+
+# Astro JS Development Rules
+
+## Core Principles
+- **Framework:** Use Astro as the primary framework. Use `.astro` components for static content and layout.
+- **Interactivity:** Use "Islands Architecture". Only hydrate components when necessary (e.g., `client:load`, `client:visible`). Prefer Vanilla JS for simple interactivity within `.astro` script tags over heavy framework components.
+- **Styling:** Use Tailwind CSS for styling. It aligns with the "modern, techy" requirement.
+- **Performance:** Prioritize static generation (SSG). Use `astro:assets` for image optimization.
+- **Documentation:** Always refer to the [Astro Documentation](https://docs.astro.build) when in doubt about implementation details or best practices.
+
+## Project Management
+- **Version Control:** Manage the project using Git. Commit changes frequently with clear, descriptive messages. Ensure `.gitignore` is properly configured for an Astro project.
+
+## Design Guidelines
+- **Theme:** Dark mode default.
+- **Aesthetic:** Contemporary, modern, techy.
+- **Visuals:** Use gradients for backgrounds, text, or borders to create depth.
+- **Images:** Use high-quality images. Source abstract/tech/AI-related images from Unsplash.
+- **Typography:** Use modern sans-serif fonts (e.g., Inter, Roboto, or a monospaced font for code/tech accents).
+
+## Code Structure
+- **Components:**
+  - `src/components`: Reusable UI components.
+  - `src/layouts`: Page layouts (e.g., `Layout.astro`).
+  - `src/pages`: Route files.
+- **Images:** Store local images in `src/assets`.
+- **Content:** Use Content Collections (`src/content`) for structured content if applicable, or markdown files for page content.
+
+## Coding Standards
+- **TypeScript:** Use TypeScript for all script logic. Define interfaces for props.
+- **Astro Props:** always destructure `Astro.props` at the top of the component fence.
+- **Strict Mode:** Ensure `strict` is enabled in `tsconfig.json`.
+
+## Best Practices
+- **Images:**
+  - Use `<Image />` component from `astro:assets`.
+  - Add `alt` text to all images.
+  - For Unsplash images, use `source.unsplash.com` or direct URLs with proper attribution if needed, but prefer downloading and serving optimized assets.
+- **SEO:**
+  - Add metadata to all pages (title, description, OG tags).
+  - Use semantic HTML tags (`<main>`, `<section>`, `<article>`, `<header>`, `<footer>`).
+- **Accessibility:**
+  - Ensure sufficient color contrast.
+  - Use semantic HTML.
+  - Verify keyboard navigation.
+
+## Specific Project Rules
+- **Content Source:** The content is located in `.documentation/website-content.md`. Refer to this file for text, structure, and navigation logic.
+- **Navigation:** Implement sticky header with smooth scroll to anchors as defined in the documentation.
+- **Sections:** strictly follow the section mapping in the documentation.
+
+## Implementation Steps (Guide)
+1.  Read the content documentation.
+2.  Create/Update Layouts.
+3.  Implement components for each section (Hero, Problem, Solution, etc.).
+4.  Assemble pages.
+5.  Apply styling and gradients.

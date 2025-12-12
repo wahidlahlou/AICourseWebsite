@@ -1,0 +1,72 @@
+---
+import Section from '../Section.astro';
+import Card from '../Card.astro';
+
+const comparison = {
+  others: {
+    title: "Other AI Courses",
+    points: [
+      "Show you 20 use cases you'll forget",
+      "Focus on tool features",
+      "Leave you guessing for your specific needs",
+      "35% practice, 65% slides"
+    ]
+  },
+  ours: {
+    title: "This Training",
+    points: [
+      "Teach you one methodology you'll use forever",
+      "Focus on how AI actually works",
+      "Give you a system for any professional task",
+      "65% hands-on practice, 35% instruction"
+    ]
+  }
+};
+---
+
+<Section class="bg-gray-950/50">
+  <div class="text-center max-w-3xl mx-auto mb-16">
+    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+      Master the Methodology That Makes AI <span class="text-gradient">Predictable and Powerful</span>
+    </h2>
+    <p class="text-lg text-gray-400">
+      This isn't another "AI overview" course. You'll learn the fundamental principles of how LLMs work—next token prediction, context windows, prompt engineering—so you can systematically apply AI to any content creation task in your field.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+    {/* Others Card */}
+    <Card class="bg-gray-900/30 border-gray-800 opacity-80">
+      <h3 class="text-xl font-bold text-gray-400 mb-6">{comparison.others.title}</h3>
+      <ul class="space-y-4">
+        {comparison.others.points.map(point => (
+          <li class="flex items-start gap-3 text-gray-500">
+            <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+
+    {/* Ours Card */}
+    <Card gradient={true} class="border-blue-500/30 ring-1 ring-blue-500/20">
+      <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        {comparison.ours.title}
+        <span class="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20">Recommended</span>
+      </h3>
+      <ul class="space-y-4">
+        {comparison.ours.points.map(point => (
+          <li class="flex items-start gap-3 text-gray-200">
+            <svg class="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  </div>
+</Section>
+
