@@ -190,21 +190,27 @@ const t = content[lang];
 </section>
 
 <script>
-  // Logic to close other accordions
-  const container = document.getElementById('course-accordion');
-  if (container) {
-      const details = container.querySelectorAll('details');
-      details.forEach((targetDetail) => {
-          targetDetail.addEventListener('click', () => {
-              // Close all others
-              details.forEach((detail) => {
-                  if (detail !== targetDetail) {
-                      detail.removeAttribute('open');
-                  }
-              });
-          });
+  // Logic to close other accordions when one opens
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('course-accordion');
+    if (container) {
+      // Listen for custom event dispatched when an accordion opens
+      container.addEventListener('accordion:opened', (e: Event) => {
+        const customEvent = e as CustomEvent;
+        const openedItem = customEvent.detail?.accordionItem;
+        const accordionItems = container.querySelectorAll('.accordion-item');
+        
+        // Close all other accordions
+        accordionItems.forEach((item) => {
+          if (item !== openedItem) {
+            const details = item.querySelector('.accordion-details') as HTMLElement;
+            details.classList.remove('open');
+            details.removeAttribute('open');
+          }
+        });
       });
-  }
+    }
+  });
 </script>
 
 <style>

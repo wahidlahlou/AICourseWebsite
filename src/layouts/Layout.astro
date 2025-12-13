@@ -364,7 +364,7 @@ const currentLegal = legalContent[lang];
 					tail.style.background = `linear-gradient(90deg, ${color}, transparent)`;
 					star.appendChild(tail);
 					
-					shootingStarsContainer.appendChild(star);
+					shootingStarsContainer!.appendChild(star);
 					
 					// Animate
 					requestAnimationFrame(() => {

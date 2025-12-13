@@ -8,41 +8,97 @@ const { title, open = false } = Astro.props;
 ---
 
 <div class="border-b border-gray-800 last:border-0 accordion-item">
-  <details class="group" open={open}>
-    <summary class="flex w-full cursor-pointer list-none items-center justify-between py-6 text-left focus-visible:outline-none transition-colors hover:bg-gray-900/50 px-4 rounded-lg">
-      <span class="text-lg font-medium text-white group-hover:text-blue-400 transition-colors">
+  <div class="accordion-details" data-initial-open={open}>
+    <button class="accordion-summary flex w-full cursor-pointer items-center justify-between py-6 text-left focus-visible:outline-none transition-colors hover:bg-gray-900/50 px-4 rounded-lg">
+      <span class="text-lg font-medium text-white transition-colors accordion-title">
         {title}
       </span>
-      <span class="ml-6 flex h-7 w-7 items-center justify-center rounded-full border border-gray-700 bg-gray-900 group-hover:border-blue-500/50 group-hover:bg-gray-800 transition-all duration-300 group-open:rotate-180 group-open:bg-blue-600 group-open:border-blue-500 group-open:text-white">
-        <svg class="h-4 w-4 text-gray-400 transition-colors duration-200 group-open:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <span class="accordion-icon ml-6 flex h-7 w-7 items-center justify-center rounded-full border border-gray-700 bg-gray-900 transition-all duration-300">
+        <svg class="h-4 w-4 text-gray-400 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
         </svg>
       </span>
-    </summary>
-    <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out group-open:grid-rows-[1fr]">
-      <div class="overflow-hidden">
+    </button>
+    <div class="accordion-content-wrapper">
+      <div class="accordion-content-inner">
         <div class="pb-6 px-4 text-gray-400 pt-2">
           <slot />
         </div>
       </div>
     </div>
-  </details>
+  </div>
 </div>
 
 <style>
-  /* 
-   * The grid-template-rows transition hack works great, but 'open' attribute on details 
-   * instantly shows content before the transition can happen if we don't control it.
-   * However, combining native <details> with CSS transitions is tricky because 
-   * the browser handles the display property.
-   * 
-   * A common fix is to use a click handler to toggle a class instead of purely relying on <details> 
-   * OR prevent default toggle and manage state. 
-   * 
-   * But for a pure CSS/light JS approach that respects standard behavior:
-   * We will rely on the `group-open` modifier which works when the attribute is present.
-   * The issue is that adding 'open' makes it visible immediately.
-   * 
-   * We will stick to the standard grid transition which is broadly supported for height animation.
-   */
+  .accordion-content-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+
+  .accordion-details.open .accordion-content-wrapper {
+    grid-template-rows: 1fr;
+  }
+
+  .accordion-content-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .accordion-details.open .accordion-icon {
+    transform: rotate(180deg);
+    background-color: rgb(37 99 235);
+    border-color: rgb(59 130 246);
+  }
+
+  .accordion-details.open .accordion-icon svg {
+    color: white;
+  }
+
+  .accordion-summary:hover .accordion-title {
+    color: rgb(96 165 250);
+  }
+
+  .accordion-summary:hover .accordion-icon {
+    border-color: rgba(59, 130, 246, 0.5);
+    background-color: rgb(17 24 39);
+  }
 </style>
+
+<script>
+  // Simple accordion toggle with smooth animations
+  document.addEventListener('DOMContentLoaded', () => {
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    
+    accordionItems.forEach((item) => {
+      const accordion = item.querySelector('.accordion-details') as HTMLElement;
+      const button = item.querySelector('.accordion-summary') as HTMLButtonElement;
+      const isInitiallyOpen = accordion.getAttribute('data-initial-open') === 'true';
+      
+      // Set initial state - start closed, then animate open if needed
+      if (isInitiallyOpen) {
+        // Small delay to ensure smooth initial animation
+        setTimeout(() => {
+          accordion.classList.add('open');
+        }, 50);
+      }
+      
+      // Toggle on click
+      button.addEventListener('click', () => {
+        const isOpen = accordion.classList.contains('open');
+        
+        if (isOpen) {
+          accordion.classList.remove('open');
+        } else {
+          accordion.classList.add('open');
+          // Dispatch custom event for "close others" logic
+          accordion.dispatchEvent(new CustomEvent('accordion:opened', {
+            bubbles: true,
+            detail: { accordionItem: item }
+          }));
+        }
+      });
+    });
+  });
+</script>
