@@ -13,9 +13,11 @@ const content = {
     headline: {
       part1: "Stop Fighting AI.",
       part2: "Master",
-      part3: "Context Engineering"
+      part3: "Content Creation",
+      part4: "with a",
+      part5: "Proven Methodology"
     },
-    subheadline: "The proven Methodology for professional Content Creation. Transform how you work in one intensive session.",
+    subheadline: "Learn Context Engineering—the systematic approach to structuring prompts, managing context, and producing professional content that matches your standards. Transform your workflow in one intensive session.",
     ctaCorporate: "Book a Corporate Workshop",
     ctaPublic: "Join Public Session",
     cards: {
@@ -29,10 +31,12 @@ const content = {
     badge: "Atelier Intensif de 4.5-5.5 Heures",
     headline: {
       part1: "Arrêtez de lutter contre l'IA.",
-      part2: "Maîtrisez le",
-      part3: "Context Engineering"
+      part2: "Maîtrisez la",
+      part3: "Création de Contenu",
+      part4: "avec une",
+      part5: "Méthodologie Éprouvée"
     },
-    subheadline: "La méthodologie éprouvée pour la création de contenu professionnelle. Transformez votre façon de travailler en une session intensive.",
+    subheadline: "Apprenez le Context Engineering—l'approche systématique pour structurer les prompts, gérer le contexte et produire du contenu professionnel qui correspond à vos standards. Transformez votre flux de travail en une session intensive.",
     ctaCorporate: "Réserver un atelier entreprise",
     ctaPublic: "Rejoindre une session publique",
     cards: {
@@ -52,32 +56,32 @@ const t = content[lang];
   <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
 
   {/* Background glow - Centered but separate from content flow */}
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl pointer-events-none z-0">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-[1440px] pointer-events-none z-0">
       <div class="absolute top-20 left-20 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-pulse"></div>
       <div class="absolute bottom-20 right-20 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl animate-pulse delay-700"></div>
   </div>
 
 
   {/* Content Container */}
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 animate-on-scroll relative z-10 w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 animate-on-scroll relative z-10 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       
       {/* Text Content */}
-      <div class="flex flex-col gap-6 lg:max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
+      <div class="flex flex-col gap-6 lg:col-span-7 mx-auto lg:mx-0 text-center lg:text-left">
         <div class="inline-flex items-center px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-sm font-medium w-fit animate-on-scroll mx-auto lg:mx-0">
           {t.badge}
         </div>
         
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] animate-on-scroll delay-100">
           {t.headline.part1} <br />
-          {t.headline.part2} <span class="text-gradient">{t.headline.part3}</span>.
+          {t.headline.part2} <span class="text-gradient">{t.headline.part3}</span> {t.headline.part4} <span class="text-gradient">{t.headline.part5}</span>.
         </h1>
         
         <p class="text-lg text-gray-300 leading-relaxed animate-on-scroll delay-200">
           {lang === 'en' ? (
-              <>The proven <strong>Methodology</strong> for professional <strong>Content Creation</strong>. Transform how you work in one intensive session.</>
+              <>Learn <span class="text-gradient">Context Engineering</span>—the systematic approach to structuring prompts, managing context, and producing professional content that matches your standards. Transform your workflow in one intensive session.</>
           ) : (
-              <>La <strong>méthodologie</strong> éprouvée pour la <strong>création de contenu</strong> professionnelle. Transformez votre façon de travailler.</>
+              <>Apprenez le <span class="text-gradient">Context Engineering</span>—l'approche systématique pour structurer les prompts, gérer le contexte et produire du contenu professionnel qui correspond à vos standards. Transformez votre flux de travail en une session intensive.</>
           )}
         </p>
         
@@ -92,7 +96,7 @@ const t = content[lang];
       </div>
 
       {/* Visual Content - Abstract Structure/Network */}
-      <div class="relative lg:h-full min-h-[400px] flex items-center justify-center animate-on-scroll delay-200 perspective-1000">
+      <div class="relative lg:h-full min-h-[400px] lg:col-span-5 flex items-center justify-center animate-on-scroll delay-200 perspective-1000">
         <div class="relative w-full aspect-square max-w-md transform-style-3d hover:rotate-y-12 transition-transform duration-700 group flex items-center justify-center">
           
           {/* Central Hub - Centered within the square container */}
