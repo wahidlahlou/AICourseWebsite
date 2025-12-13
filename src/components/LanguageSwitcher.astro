@@ -1,0 +1,18 @@
+---
+interface Props {
+  href: string;
+  lang: 'en' | 'fr';
+  class?: string;
+}
+
+const { href, lang, class: className } = Astro.props;
+
+const label = lang === 'en' ? 'Switch to French' : 'Passer en Anglais';
+const targetLang = lang === 'en' ? 'fr' : 'en';
+const flag = lang === 'en' ? '🇫🇷' : '🇬🇧';
+---
+
+<a href={href} class:list={["flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-800 hover:bg-gray-700 transition-colors border border-gray-700", className]} aria-label={label}>
+  <span class="text-lg leading-none">{flag}</span>
+  <span class="text-sm font-medium text-gray-300">{targetLang.toUpperCase()}</span>
+</a>

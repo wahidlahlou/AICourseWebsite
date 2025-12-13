@@ -2,51 +2,112 @@
 import Section from '../Section.astro';
 import Card from '../Card.astro';
 
-const problems = [
-  {
-    title: "Wasted Time",
-    icon: "clock",
-    points: [
-      "You spend 20 minutes reprompting to get a usable result",
-      "Copy-pasting between tools and documents kills productivity",
-      "Each project starts from scratch with no repeatable system"
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const content = {
+  en: {
+    headline: {
+      part1: "You're Not Getting What You Need From AI—",
+      part2: "And It's Not Your Fault"
+    },
+    quote: {
+      text: "Introductory tutorials teach you what AI can do. But nobody teaches you how to make it work for your actual job.",
+      part1: "what",
+      part2: "how"
+    },
+    problems: [
+      {
+        title: "Wasted Time",
+        icon: "clock",
+        points: [
+          "You spend 20 minutes reprompting to get a usable result",
+          "Copy-pasting between tools and documents kills productivity",
+          "Each project starts from scratch with no repeatable system"
+        ]
+      },
+      {
+        title: "Poor Quality",
+        icon: "x-circle",
+        points: [
+          "Generic outputs that need complete rewrites",
+          "AI misses critical context and nuance",
+          "Results feel robotic and don't match your business standards"
+        ]
+      },
+      {
+        title: "No Confidence",
+        icon: "help-circle",
+        points: [
+          "You're unsure which tool to use for what task",
+          "Advanced features sit unused because nobody explained them",
+          "Your team asks you questions you can't answer"
+        ]
+      }
     ]
   },
-  {
-    title: "Poor Quality",
-    icon: "x-circle",
-    points: [
-      "Generic outputs that need complete rewrites",
-      "AI misses critical context and nuance",
-      "Results feel robotic and don't match your business standards"
-    ]
-  },
-  {
-    title: "No Confidence",
-    icon: "help-circle",
-    points: [
-      "You're unsure which tool to use for what task",
-      "Advanced features sit unused because nobody explained them",
-      "Your team asks you questions you can't answer"
+  fr: {
+    headline: {
+      part1: "Vous n'obtenez pas ce que vous voulez de l'IA—",
+      part2: "Et ce n'est pas de votre faute"
+    },
+    quote: {
+      text: "Les tutoriels d'introduction vous apprennent ce que l'IA peut faire. Mais personne ne vous apprend comment la faire fonctionner pour votre vrai travail.",
+      part1: "ce que",
+      part2: "comment"
+    },
+    problems: [
+      {
+        title: "Perte de Temps",
+        icon: "clock",
+        points: [
+          "Vous passez 20 minutes à re-prompter pour un résultat utilisable",
+          "Le copier-coller entre les outils tue votre productivité",
+          "Chaque projet repart de zéro sans système répétable"
+        ]
+      },
+      {
+        title: "Mauvaise Qualité",
+        icon: "x-circle",
+        points: [
+          "Des résultats génériques nécessitant une réécriture complète",
+          "L'IA manque le contexte critique et la nuance",
+          "Les résultats semblent robotiques et ne correspondent pas à vos standards"
+        ]
+      },
+      {
+        title: "Manque de Confiance",
+        icon: "help-circle",
+        points: [
+          "Vous ne savez pas quel outil utiliser pour quelle tâche",
+          "Les fonctionnalités avancées restent inutilisées faute d'explication",
+          "Votre équipe vous pose des questions auxquelles vous ne savez répondre"
+        ]
+      }
     ]
   }
-];
+};
+
+const t = content[lang];
 ---
 
 <Section id="how-it-works" class="bg-gray-950 relative overflow-hidden">
-  {/* Subtle grid background */}
-  <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-10 bg-center"></div>
-  <div class="absolute inset-0 bg-gradient-to-b from-gray-950 via-transparent to-gray-950"></div>
+  {/* Subtle grid background - Adjusted opacity */}
+  <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-15 bg-center"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-gray-950 via-gray-900/50 to-gray-950 pointer-events-none"></div>
 
   <div class="text-center max-w-3xl mx-auto mb-16 relative z-10">
     <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
-      You're Not Getting What You Need From AI—<br class="hidden sm:block" />And It's Not Your Fault
+      {t.headline.part1}<br class="hidden sm:block" />{t.headline.part2}
     </h2>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-    {problems.map((problem, index) => (
-      <Card class={`bg-gray-900/40 border-gray-800 animate-on-scroll delay-${(index + 1) * 100} hover:shadow-lg hover:shadow-red-500/5 transition-all duration-300`}>
+    {t.problems.map((problem, index) => (
+      <Card class={`bg-gray-900/60 border-gray-800 animate-on-scroll delay-${(index + 1) * 100} hover:shadow-lg hover:shadow-red-500/5 transition-all duration-300 backdrop-blur-sm`}>
         <div class="flex items-center gap-4 mb-6">
           <div class="p-3 rounded-lg bg-red-500/10 text-red-400">
              {problem.icon === 'clock' && (
@@ -83,8 +144,14 @@ const problems = [
   </div>
 
   <div class="mt-16 text-center max-w-2xl mx-auto relative z-10">
-    <p class="text-xl text-gray-300 italic font-medium animate-on-scroll">
-      "Introductory tutorials teach you <span class="text-blue-400">what</span> AI can do. But nobody teaches you <span class="text-blue-400">how</span> to make it work for your actual job."
-    </p>
+    {lang === 'en' ? (
+        <p class="text-xl text-gray-300 italic font-medium animate-on-scroll">
+            "Introductory tutorials teach you <span class="text-blue-400 font-bold">what</span> AI can do. But nobody teaches you <span class="text-blue-400 font-bold">how</span> to make it work for your actual job."
+        </p>
+    ) : (
+        <p class="text-xl text-gray-300 italic font-medium animate-on-scroll">
+            "Les tutoriels d'introduction vous apprennent <span class="text-blue-400 font-bold">ce que</span> l'IA peut faire. Mais personne ne vous apprend <span class="text-blue-400 font-bold">comment</span> la faire fonctionner pour votre vrai travail."
+        </p>
+    )}
   </div>
 </Section>

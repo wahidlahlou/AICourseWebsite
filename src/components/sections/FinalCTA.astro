@@ -2,66 +2,114 @@
 import Section from '../Section.astro';
 import Button from '../Button.astro';
 import Card from '../Card.astro';
+
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const content = {
+  en: {
+    title: { part1: "Ready to Stop", part2: "Fighting With AI?" },
+    subtitle: "Book a corporate workshop or join the next public session.",
+    corporate: {
+      title: "For Companies",
+      points: [
+        "Schedule a 20-minute strategy call",
+        "We'll discuss your team's needs",
+        "Custom proposal within 24 hours"
+      ],
+      cta: "Book Strategy Call"
+    },
+    public: {
+      title: "For Individuals",
+      points: [
+        "View upcoming public workshop dates",
+        "Limited to 20 participants per session",
+        "Early bird discount available"
+      ],
+      cta: "See Available Dates"
+    },
+    location: "Casablanca, Morocco"
+  },
+  fr: {
+    title: { part1: "Prêt à Arrêter de", part2: "Lutter avec l'IA ?" },
+    subtitle: "Réservez un atelier entreprise ou rejoignez la prochaine session publique.",
+    corporate: {
+      title: "Pour les Entreprises",
+      points: [
+        "Planifiez un appel stratégique de 20 min",
+        "Nous discuterons des besoins de votre équipe",
+        "Proposition personnalisée sous 24h"
+      ],
+      cta: "Réserver un Appel"
+    },
+    public: {
+      title: "Pour les Individus",
+      points: [
+        "Voir les dates des prochains ateliers",
+        "Limité à 20 participants par session",
+        "Réduction Early bird disponible"
+      ],
+      cta: "Voir les Dates"
+    },
+    location: "Casablanca, Maroc"
+  }
+};
+
+const t = content[lang];
 ---
 
 <Section id="book-now" class="bg-gradient-to-b from-gray-900 to-gray-950 relative overflow-hidden">
-  {/* Particle/Star effect background */}
-  <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-20 bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"></div>
+  {/* Particle/Star effect background - Increased opacity for visibility */}
+  <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-40 bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"></div>
+  
+  {/* Shooting Star effect */}
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
   
   <div class="text-center max-w-4xl mx-auto mb-16 relative z-10">
     <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
-      Ready to Stop <span class="text-gradient">Fighting With AI?</span>
+      {t.title.part1} <span class="text-gradient">{t.title.part2}</span>
     </h2>
     <p class="text-xl text-gray-400">
-      Book a corporate workshop or join the next public session.
+      {t.subtitle}
     </p>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-20 relative z-10">
     {/* For Companies */}
-    <Card class="bg-gray-800/50 border-gray-700 flex flex-col text-center items-center transform hover:-translate-y-1 transition-transform duration-300">
-      <h3 class="text-2xl font-bold text-white mb-4">For Companies</h3>
+    <Card class="bg-gray-800/80 border-gray-700 flex flex-col text-center items-center transform hover:-translate-y-1 transition-transform duration-300 backdrop-blur-sm shadow-lg">
+      <h3 class="text-2xl font-bold text-white mb-4">{t.corporate.title}</h3>
       <ul class="space-y-3 mb-8 text-gray-300 text-left w-full max-w-xs mx-auto">
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          Schedule a 20-minute strategy call
-        </li>
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          We'll discuss your team's needs
-        </li>
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          Custom proposal within 24 hours
-        </li>
+        {t.corporate.points.map(point => (
+            <li class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            {point}
+            </li>
+        ))}
       </ul>
       <div class="mt-auto w-full">
         <Button id="cta-corporate-btn" variant="primary" size="lg" class="w-full cursor-pointer">
-          Book Strategy Call
+          {t.corporate.cta}
         </Button>
       </div>
     </Card>
 
     {/* For Individuals */}
-    <Card class="bg-gray-800/50 border-gray-700 flex flex-col text-center items-center transform hover:-translate-y-1 transition-transform duration-300">
-      <h3 class="text-2xl font-bold text-white mb-4">For Individuals</h3>
+    <Card class="bg-gray-800/80 border-gray-700 flex flex-col text-center items-center transform hover:-translate-y-1 transition-transform duration-300 backdrop-blur-sm shadow-lg">
+      <h3 class="text-2xl font-bold text-white mb-4">{t.public.title}</h3>
       <ul class="space-y-3 mb-8 text-gray-300 text-left w-full max-w-xs mx-auto">
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          View upcoming public workshop dates
-        </li>
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          Limited to 20 participants per session
-        </li>
-        <li class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          Early bird discount available
-        </li>
+        {t.public.points.map(point => (
+            <li class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            {point}
+            </li>
+        ))}
       </ul>
       <div class="mt-auto w-full">
         <Button id="cta-public-btn" variant="secondary" size="lg" class="w-full cursor-pointer">
-          See Available Dates
+          {t.public.cta}
         </Button>
       </div>
     </Card>
@@ -69,12 +117,9 @@ import Card from '../Card.astro';
 
   <div class="text-center border-t border-gray-800 pt-12 max-w-4xl mx-auto relative z-10">
     <div class="flex flex-col md:flex-row justify-center gap-8 text-gray-400 items-center">
-      <div class="flex flex-col items-center">
-        <h4 class="text-white font-semibold text-lg mb-1">Wahid Lahlou</h4>
-        <div class="flex items-center justify-center gap-2">
-             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-             <a href="mailto:wahid@w20.dev" class="hover:text-blue-400 transition-colors cursor-pointer">wahid@w20.dev</a>
-        </div>
+      <div class="flex items-center justify-center gap-2">
+           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+           <a href="mailto:wahid@w20.dev" class="hover:text-blue-400 transition-colors cursor-pointer">wahid@w20.dev</a>
       </div>
       
       <div class="flex items-center justify-center gap-2">
@@ -84,7 +129,7 @@ import Card from '../Card.astro';
       
       <div class="flex items-center justify-center gap-2">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-        <span>Casablanca, Morocco</span>
+        <span>{t.location}</span>
       </div>
     </div>
   </div>

@@ -1,18 +1,65 @@
 ---
+import Logo from './Logo.astro';
+
 const currentYear = new Date().getFullYear();
 
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const content = {
+  en: {
+    quickLinks: "Quick Links",
+    legal: "Legal",
+    links: {
+      home: "Home",
+      about: "About",
+      corporate: "Corporate Training",
+      public: "Public Workshops",
+      contact: "Contact"
+    },
+    legalLinks: {
+      privacy: "Privacy Policy",
+      terms: "Terms & Conditions",
+      refund: "Refund Policy"
+    },
+    rights: "All rights reserved."
+  },
+  fr: {
+    quickLinks: "Liens Rapides",
+    legal: "Légal",
+    links: {
+      home: "Accueil",
+      about: "À propos",
+      corporate: "Formation Entreprise",
+      public: "Ateliers Publics",
+      contact: "Contact"
+    },
+    legalLinks: {
+      privacy: "Politique de Confidentialité",
+      terms: "Conditions Générales",
+      refund: "Politique de Remboursement"
+    },
+    rights: "Tous droits réservés."
+  }
+};
+
+const t = content[lang];
+
 const quickLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "#trainer-bio" },
-  { name: "Corporate Training", href: "#pricing" },
-  { name: "Public Workshops", href: "#pricing" },
-  { name: "Contact", href: "#book-now" },
+  { name: t.links.home, href: lang === 'en' ? "/" : "/fr" },
+  { name: t.links.about, href: "#trainer-bio" },
+  { name: t.links.corporate, href: "#pricing" },
+  { name: t.links.public, href: "#pricing" },
+  { name: t.links.contact, href: "#book-now" },
 ];
 
 const legalLinks = [
-  { name: "Privacy Policy", id: "privacy-policy-link" },
-  { name: "Terms & Conditions", id: "terms-conditions-link" },
-  { name: "Refund Policy", id: "refund-policy-link" },
+  { name: t.legalLinks.privacy, id: "privacy-policy-link" },
+  { name: t.legalLinks.terms, id: "terms-conditions-link" },
+  { name: t.legalLinks.refund, id: "refund-policy-link" },
 ];
 ---
 
@@ -22,11 +69,12 @@ const legalLinks = [
       
       {/* Brand & Social */}
       <div>
-        <a href="/" class="text-2xl font-bold tracking-tighter text-white">
-          AI<span class="text-blue-500">Mastery</span>
+        <a href={lang === 'en' ? "/" : "/fr"} class="text-2xl font-bold tracking-tighter text-white flex items-center">
+          <Logo />
+          <span>AI<span class="text-blue-500">Mastery</span></span>
         </a>
         <p class="mt-4 text-sm text-gray-400">
-          Master the methodology that makes AI predictable and powerful.
+          {lang === 'en' ? "Master the methodology that makes AI predictable and powerful." : "Maîtrisez la méthodologie qui rend l'IA prévisible et puissante."}
         </p>
         <div class="mt-6 flex space-x-4">
            {/* Social placeholders */}
@@ -41,7 +89,7 @@ const legalLinks = [
 
       {/* Quick Links */}
       <div>
-        <h3 class="text-sm font-semibold leading-6 text-white">Quick Links</h3>
+        <h3 class="text-sm font-semibold leading-6 text-white">{t.quickLinks}</h3>
         <ul role="list" class="mt-6 space-y-4">
           {quickLinks.map((item) => (
             <li>
@@ -55,14 +103,14 @@ const legalLinks = [
 
       {/* Legal */}
       <div>
-        <h3 class="text-sm font-semibold leading-6 text-white">Legal</h3>
+        <h3 class="text-sm font-semibold leading-6 text-white">{t.legal}</h3>
         <ul role="list" class="mt-6 space-y-4">
           {legalLinks.map((item) => (
             <li>
               <button 
                 type="button" 
                 id={item.id} 
-                class="text-sm leading-6 text-gray-400 hover:text-white text-left"
+                class="text-sm leading-6 text-gray-400 hover:text-white text-left cursor-pointer"
               >
                 {item.name}
               </button>
@@ -73,7 +121,7 @@ const legalLinks = [
     </div>
     
     <div class="mt-12 border-t border-gray-800 pt-8 text-center">
-      <p class="text-xs leading-5 text-gray-500">&copy; {currentYear} Wahid Lahlou. All rights reserved.</p>
+      <p class="text-xs leading-5 text-gray-500">&copy; {currentYear} AI Mastery. {t.rights}</p>
     </div>
   </div>
 </footer>

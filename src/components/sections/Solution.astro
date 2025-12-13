@@ -2,44 +2,86 @@
 import Section from '../Section.astro';
 import Card from '../Card.astro';
 
-const comparison = {
-  others: {
-    title: "Other AI Courses",
-    points: [
-      "Show you 20 use cases you'll forget",
-      "Focus on tool features",
-      "Leave you guessing for your specific needs",
-      "35% practice, 65% slides"
-    ]
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const content = {
+  en: {
+    headline: {
+      part1: "Master the Methodology That Makes AI",
+      part2: "Predictable and Powerful"
+    },
+    description: "This isn't another \"AI overview\" course. You'll learn the fundamental principles of **Context Engineering**—systematically structuring information so LLMs can process it effectively. We cover next token prediction, context windows, and advanced retrieval strategies so you can apply AI to any complex task in your field.",
+    others: {
+      title: "Other AI Courses",
+      points: [
+        "Show you 20 use cases you'll forget",
+        "Focus on tool features",
+        "Leave you guessing for your specific needs",
+        "35% practice, 65% slides"
+      ]
+    },
+    ours: {
+      title: "This Training",
+      points: [
+        "Teach you one methodology you'll use forever",
+        "Focus on Context Engineering & Logic",
+        "Give you a system for any professional task",
+        "65% hands-on practice, 35% instruction"
+      ],
+      badge: "Recommended"
+    }
   },
-  ours: {
-    title: "This Training",
-    points: [
-      "Teach you one methodology you'll use forever",
-      "Focus on Context Engineering & Logic",
-      "Give you a system for any professional task",
-      "65% hands-on practice, 35% instruction"
-    ]
+  fr: {
+    headline: {
+      part1: "Maîtrisez la Méthodologie qui rend l'IA",
+      part2: "Prévisible et Puissante"
+    },
+    description: "Ce n'est pas un autre cours \"survol de l'IA\". Vous apprendrez les principes fondamentaux du **Context Engineering** — structurer systématiquement l'information pour que les LLMs la traitent efficacement. Nous couvrons la prédiction de tokens, les fenêtres de contexte et les stratégies avancées pour appliquer l'IA à toute tâche complexe.",
+    others: {
+      title: "Autres Cours IA",
+      points: [
+        "Montrent 20 cas d'usage que vous oublierez",
+        "Se concentrent sur les fonctionnalités des outils",
+        "Vous laissent deviner pour vos besoins spécifiques",
+        "35% pratique, 65% slides"
+      ]
+    },
+    ours: {
+      title: "Cette Formation",
+      points: [
+        "Enseigne une méthodologie utilisable pour toujours",
+        "Focus sur le Context Engineering & la Logique",
+        "Donne un système pour toute tâche professionnelle",
+        "65% pratique, 35% instruction"
+      ],
+      badge: "Recommandé"
+    }
   }
 };
+
+const t = content[lang];
 ---
 
 <Section class="bg-gray-900/30 relative">
   <div class="text-center max-w-3xl mx-auto mb-16">
     <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
-      Master the Methodology That Makes AI <span class="text-gradient">Predictable and Powerful</span>
+      {t.headline.part1} <span class="text-gradient">{t.headline.part2}</span>
     </h2>
     <p class="text-lg text-gray-400">
-      This isn't another "AI overview" course. You'll learn the fundamental principles of <strong>Context Engineering</strong>—systematically structuring information so LLMs can process it effectively. We cover next token prediction, context windows, and advanced retrieval strategies so you can apply AI to any complex task in your field.
+      {t.description}
     </p>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
     {/* Others Card */}
     <Card class="bg-gray-900/30 border-gray-800 opacity-80 hover:opacity-100 transition-opacity">
-      <h3 class="text-xl font-bold text-gray-400 mb-6">{comparison.others.title}</h3>
+      <h3 class="text-xl font-bold text-gray-400 mb-6">{t.others.title}</h3>
       <ul class="space-y-4">
-        {comparison.others.points.map(point => (
+        {t.others.points.map(point => (
           <li class="flex items-start gap-3 text-gray-500">
             <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -53,11 +95,11 @@ const comparison = {
     {/* Ours Card */}
     <Card gradient={true} class="border-blue-500/30 ring-1 ring-blue-500/20 transform hover:-translate-y-2 transition-transform duration-300">
       <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
-        {comparison.ours.title}
-        <span class="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20">Recommended</span>
+        {t.ours.title}
+        <span class="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20">{t.ours.badge}</span>
       </h3>
       <ul class="space-y-4">
-        {comparison.ours.points.map(point => (
+        {t.ours.points.map(point => (
           <li class="flex items-start gap-3 text-gray-200">
             <svg class="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />

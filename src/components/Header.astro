@@ -1,18 +1,31 @@
 ---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
 const navItems = [
-  { name: "How It Works", href: "#how-it-works" },
-  { name: "Results", href: "#results" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "FAQ", href: "#faq" },
-  { name: "Book Now", href: "#book-now", isCta: true },
+  { name: lang === 'en' ? "How It Works" : "Comment ça marche", href: "#how-it-works" },
+  { name: lang === 'en' ? "Results" : "Résultats", href: "#results" },
+  { name: lang === 'en' ? "Pricing" : "Tarifs", href: "#pricing" },
+  { name: lang === 'en' ? "FAQ" : "FAQ", href: "#faq" },
+  { name: lang === 'en' ? "Book Now" : "Réserver", href: "#book-now", isCta: true },
 ];
+
+const homeLink = lang === 'en' ? '/' : '/fr';
+const switchLink = lang === 'en' ? '/fr' : '/';
 ---
 
 <header class="sticky top-0 z-50 w-full border-b border-gray-800 bg-gray-950/80 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
     <div class="flex items-center">
-      <a href="/" class="text-xl font-bold tracking-tighter text-white">
-        AI<span class="text-blue-500">Mastery</span>
+      <a href={homeLink} class="text-xl font-bold tracking-tighter text-white flex items-center">
+        <Logo />
+        <span>AI<span class="text-blue-500">Mastery</span></span>
       </a>
     </div>
     
@@ -32,25 +45,16 @@ const navItems = [
         )
       ))}
       
-      {/* Language Switcher */}
-      <div class="flex items-center gap-2 border-l border-gray-700 pl-6 ml-2">
-         <button class="flex items-center gap-1 text-sm font-medium text-white hover:text-blue-400 transition-colors cursor-pointer">
-           <span class="w-5 h-5 rounded-full overflow-hidden border border-gray-600 flex items-center justify-center bg-gray-800 text-[10px]">EN</span>
-         </button>
-         <span class="text-gray-600">/</span>
-         <button class="flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-white transition-colors cursor-pointer">
-           <span class="w-5 h-5 rounded-full overflow-hidden border border-gray-600 flex items-center justify-center bg-gray-800 text-[10px]">FR</span>
-         </button>
+      {/* Language Switcher Desktop */}
+      <div class="border-l border-gray-700 pl-6 ml-2">
+         <LanguageSwitcher href={switchLink} lang={lang} />
       </div>
     </nav>
 
     {/* Mobile menu button */}
     <div class="flex md:hidden items-center gap-4">
       {/* Mobile Language Switcher */}
-      <div class="flex items-center gap-2">
-         <button class="text-xs font-bold text-white border border-gray-700 rounded px-1.5 py-0.5 bg-gray-800">EN</button>
-         <button class="text-xs font-bold text-gray-500 hover:text-white px-1.5 py-0.5">FR</button>
-      </div>
+      <LanguageSwitcher href={switchLink} lang={lang} class="px-2 py-1 text-xs" />
 
       <button type="button" id="mobile-menu-btn" class="text-gray-400 hover:text-white focus:outline-none cursor-pointer">
         <span class="sr-only">Open main menu</span>

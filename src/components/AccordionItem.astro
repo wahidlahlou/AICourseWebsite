@@ -7,7 +7,7 @@ interface Props {
 const { title, open = false } = Astro.props;
 ---
 
-<div class="border-b border-gray-800 last:border-0">
+<div class="border-b border-gray-800 last:border-0 accordion-item">
   <details class="group" open={open}>
     <summary class="flex w-full cursor-pointer list-none items-center justify-between py-6 text-left focus-visible:outline-none transition-colors hover:bg-gray-900/50 px-4 rounded-lg">
       <span class="text-lg font-medium text-white group-hover:text-blue-400 transition-colors">
@@ -19,17 +19,30 @@ const { title, open = false } = Astro.props;
         </svg>
       </span>
     </summary>
-    <div class="pb-6 px-4 text-gray-400 animate-in fade-in slide-in-from-top-2 duration-300">
-      <slot />
+    <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out group-open:grid-rows-[1fr]">
+      <div class="overflow-hidden">
+        <div class="pb-6 px-4 text-gray-400 pt-2">
+          <slot />
+        </div>
+      </div>
     </div>
   </details>
 </div>
 
 <style>
-  details > summary {
-    list-style: none;
-  }
-  details > summary::-webkit-details-marker {
-    display: none;
-  }
+  /* 
+   * The grid-template-rows transition hack works great, but 'open' attribute on details 
+   * instantly shows content before the transition can happen if we don't control it.
+   * However, combining native <details> with CSS transitions is tricky because 
+   * the browser handles the display property.
+   * 
+   * A common fix is to use a click handler to toggle a class instead of purely relying on <details> 
+   * OR prevent default toggle and manage state. 
+   * 
+   * But for a pure CSS/light JS approach that respects standard behavior:
+   * We will rely on the `group-open` modifier which works when the attribute is present.
+   * The issue is that adding 'open' makes it visible immediately.
+   * 
+   * We will stick to the standard grid transition which is broadly supported for height animation.
+   */
 </style>

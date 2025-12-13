@@ -1,8 +1,45 @@
 ---
 import Section from '../Section.astro';
+
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const content = {
+  en: {
+    headline: "Taught by a Developer Who Speaks Your Language",
+    name: "Wahid Lahlou",
+    bio: "A Computer Engineer (École Polytechnique de Montréal) and Management graduate (HEC Montréal) with over 20 years of entrepreneurial experience.",
+    bullets: [
+        { label: "Founder of W20 (2024)", text: "Dedicated to digital strategy implementation." },
+        { label: "Founder of GoApps (2012)", text: "Google Workspace Official Partner, supported 220+ companies." },
+        { label: "Former CIO", text: "Led a team of 60+ at a large insurance manager." },
+        { label: "Founder of WebLab (2009)", text: "Pioneered digital strategy in Morocco." }
+    ],
+    summary: "Wahid bridges the gap between deep technical understanding (Context Engineering, System Architecture) and practical business needs. He doesn't just teach \"prompts\"—he teaches the engineering mindset required to make AI a reliable professional partner.",
+    quote: "I don't teach you to become a prompt engineer. I teach you to think like one—so AI becomes a reliable tool instead of a frustrating gamble."
+  },
+  fr: {
+    headline: "Enseigné par un Développeur qui Parle Votre Langage",
+    name: "Wahid Lahlou",
+    bio: "Ingénieur Informatique (École Polytechnique de Montréal) et diplômé en Gestion (HEC Montréal) avec plus de 20 ans d'expérience entrepreneuriale.",
+    bullets: [
+        { label: "Fondateur de W20 (2024)", text: "Dédié à l'implémentation de stratégies digitales." },
+        { label: "Fondateur de GoApps (2012)", text: "Partenaire Officiel Google Workspace, a accompagné 220+ entreprises." },
+        { label: "Ancien DSI", text: "A dirigé une équipe de 60+ personnes chez un grand gestionnaire d'assurances." },
+        { label: "Fondateur de WebLab (2009)", text: "Pionnier de la stratégie digitale au Maroc." }
+    ],
+    summary: "Wahid fait le pont entre une compréhension technique profonde (Context Engineering, Architecture Système) et les besoins business pratiques. Il n'enseigne pas juste des \"prompts\" — il enseigne l'état d'esprit d'ingénieur nécessaire pour faire de l'IA un partenaire professionnel fiable.",
+    quote: "Je ne vous apprends pas à devenir un prompt engineer. Je vous apprends à penser comme un ingénieur — pour que l'IA devienne un outil fiable plutôt qu'un pari frustrant."
+  }
+};
+
+const t = content[lang];
 ---
 
-<Section class="bg-gray-950 border-t border-gray-900">
+<Section id="trainer-bio" class="bg-gray-950 border-t border-gray-900">
   <div class="flex flex-col md:flex-row gap-12 items-center">
     
     {/* Image */}
@@ -20,28 +57,31 @@ import Section from '../Section.astro';
     {/* Content */}
     <div class="w-full md:w-2/3">
       <h2 class="text-3xl font-bold text-white mb-6">
-        Taught by a Developer Who <span class="text-blue-500">Speaks Your Language</span>
+        {lang === 'en' ? (
+            <>Taught by a Developer Who <span class="text-blue-500">Speaks Your Language</span></>
+        ) : (
+            <>Enseigné par un Développeur qui <span class="text-blue-500">Parle Votre Langage</span></>
+        )}
       </h2>
       
       <div class="space-y-6 text-gray-400">
-        <h3 class="text-xl font-semibold text-white">Wahid Lahlou</h3>
+        <h3 class="text-xl font-semibold text-white">{t.name}</h3>
         <p class="text-lg leading-relaxed">
-          A Computer Engineer (École Polytechnique de Montréal) and Management graduate (HEC Montréal) with over 20 years of entrepreneurial experience.
+          {t.bio}
         </p>
         
         <ul class="space-y-2 list-disc list-inside marker:text-blue-500">
-            <li><strong>Founder of W20 (2024):</strong> Dedicated to digital strategy implementation.</li>
-            <li><strong>Founder of GoApps (2012):</strong> Google Workspace Official Partner, supported 220+ companies.</li>
-            <li><strong>Former CIO:</strong> Led a team of 60+ at a large insurance manager.</li>
-            <li><strong>Founder of WebLab (2009):</strong> Pioneered digital strategy in Morocco.</li>
+            {t.bullets.map(bullet => (
+                <li><strong>{bullet.label}:</strong> {bullet.text}</li>
+            ))}
         </ul>
 
         <p class="leading-relaxed">
-            Wahid bridges the gap between deep technical understanding (Context Engineering, System Architecture) and practical business needs. He doesn't just teach "prompts"—he teaches the engineering mindset required to make AI a reliable professional partner.
+            {t.summary}
         </p>
 
         <blockquote class="border-l-4 border-blue-500 pl-4 italic text-gray-300 mt-4">
-          "I don't teach you to become a prompt engineer. I teach you to think like one—so AI becomes a reliable tool instead of a frustrating gamble."
+          "{t.quote}"
         </blockquote>
       </div>
     </div>

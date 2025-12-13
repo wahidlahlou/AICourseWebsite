@@ -2,56 +2,114 @@
 import Section from '../Section.astro';
 import AccordionItem from '../AccordionItem.astro';
 
-const faqs = [
-  {
-    question: "Do I need any technical background?",
-    answer: "No. This training is designed for non-technical professionals. However, we do approach AI with a \"engineering mindset\"—teaching you structured thinking (Context Engineering) rather than just \"magic words.\" If you can use business software, you can learn this system."
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const content = {
+  en: {
+    title: "Frequently Asked Questions",
+    faqs: [
+      {
+        question: "Do I need any technical background?",
+        answer: "No. This training is designed for non-technical professionals. However, we do approach AI with a \"engineering mindset\"—teaching you structured thinking (Context Engineering) rather than just \"magic words.\" If you can use business software, you can learn this system."
+      },
+      {
+        question: "What is \"Context Engineering\"?",
+        answer: "Context Engineering is the process of structuring the information you give to an AI to ensure accurate, high-quality results. Unlike \"prompt engineering\" which focuses on the request, Context Engineering focuses on the background and constraints—essential for complex professional tasks."
+      },
+      {
+        question: "Which AI tools do you cover?",
+        answer: "The methodology works across all major tools (ChatGPT, Claude, Gemini). We focus primarily on ChatGPT and Claude as they're currently the most capable for professional workflows."
+      },
+      {
+        question: "Is this an online or in-person workshop?",
+        answer: "Currently in-person only. We find hands-on intensive training delivers better results than online courses."
+      },
+      {
+        question: "What if my team has different skill levels?",
+        answer: "The training works for complete beginners through intermediate users. Advanced features are taught in a way that doesn't leave beginners behind."
+      },
+      {
+        question: "Can we customize the content for our industry?",
+        answer: "Yes, corporate workshops can be tailored with industry-specific examples and use cases."
+      },
+      {
+        question: "What materials do participants receive?",
+        answer: "Comprehensive workbook, six-step workflow template, prompt library, and access to example projects."
+      },
+      {
+        question: "Do you offer ongoing support after training?",
+        answer: "Corporate clients receive 30 days of email support. Public workshop participants receive 14 days."
+      },
+      {
+        question: "How is this different from free YouTube tutorials?",
+        answer: "YouTube teaches features. We teach methodology, logic, and Context Engineering so you can solve problems that don't have tutorials yet."
+      }
+    ]
   },
-  {
-    question: "What is \"Context Engineering\"?",
-    answer: "Context Engineering is the process of structuring the information you give to an AI to ensure accurate, high-quality results. Unlike \"prompt engineering\" which focuses on the request, Context Engineering focuses on the background and constraints—essential for complex professional tasks."
-  },
-  {
-    question: "Which AI tools do you cover?",
-    answer: "The methodology works across all major tools (ChatGPT, Claude, Gemini). We focus primarily on ChatGPT and Claude as they're currently the most capable for professional workflows."
-  },
-  {
-    question: "Is this an online or in-person workshop?",
-    answer: "Currently in-person only. We find hands-on intensive training delivers better results than online courses."
-  },
-  {
-    question: "What if my team has different skill levels?",
-    answer: "The training works for complete beginners through intermediate users. Advanced features are taught in a way that doesn't leave beginners behind."
-  },
-  {
-    question: "Can we customize the content for our industry?",
-    answer: "Yes, corporate workshops can be tailored with industry-specific examples and use cases."
-  },
-  {
-    question: "What materials do participants receive?",
-    answer: "Comprehensive workbook, six-step workflow template, prompt library, and access to example projects."
-  },
-  {
-    question: "Do you offer ongoing support after training?",
-    answer: "Corporate clients receive 30 days of email support. Public workshop participants receive 14 days."
-  },
-  {
-    question: "How is this different from free YouTube tutorials?",
-    answer: "YouTube teaches features. We teach methodology, logic, and Context Engineering so you can solve problems that don't have tutorials yet."
+  fr: {
+    title: "Questions Fréquentes",
+    faqs: [
+      {
+        question: "Ai-je besoin d'un bagage technique ?",
+        answer: "Non. Cette formation est conçue pour des professionnels non-techniques. Cependant, nous abordons l'IA avec un \"esprit d'ingénieur\" — en vous apprenant la pensée structurée (Context Engineering) plutôt que des \"mots magiques\". Si vous savez utiliser des logiciels d'entreprise, vous pouvez apprendre ce système."
+      },
+      {
+        question: "Qu'est-ce que le \"Context Engineering\" ?",
+        answer: "Le Context Engineering est le processus de structuration de l'information que vous donnez à une IA pour garantir des résultats précis et de haute qualité. Contrairement au \"prompt engineering\" qui se concentre sur la demande, le Context Engineering se concentre sur le contexte et les contraintes — essentiels pour les tâches professionnelles complexes."
+      },
+      {
+        question: "Quels outils IA couvrez-vous ?",
+        answer: "La méthodologie fonctionne sur tous les outils majeurs (ChatGPT, Claude, Gemini). Nous nous concentrons principalement sur ChatGPT et Claude car ils sont actuellement les plus capables pour les flux de travail professionnels."
+      },
+      {
+        question: "Est-ce un atelier en ligne ou en présentiel ?",
+        answer: "Actuellement en présentiel uniquement. Nous trouvons que la formation intensive pratique donne de meilleurs résultats que les cours en ligne."
+      },
+      {
+        question: "Et si mon équipe a des niveaux de compétence différents ?",
+        answer: "La formation fonctionne pour les débutants complets jusqu'aux utilisateurs intermédiaires. Les fonctionnalités avancées sont enseignées de manière à ne pas laisser les débutants derrière."
+      },
+      {
+        question: "Pouvons-nous personnaliser le contenu pour notre industrie ?",
+        answer: "Oui, les ateliers d'entreprise peuvent être adaptés avec des exemples et des cas d'usage spécifiques à l'industrie."
+      },
+      {
+        question: "Quel matériel reçoivent les participants ?",
+        answer: "Cahier d'exercices complet, modèle de workflow en six étapes, bibliothèque de prompts et accès à des exemples de projets."
+      },
+      {
+        question: "Offrez-vous un support après la formation ?",
+        answer: "Les clients entreprises reçoivent 30 jours de support par email. Les participants aux ateliers publics reçoivent 14 jours."
+      },
+      {
+        question: "En quoi est-ce différent des tutoriels YouTube gratuits ?",
+        answer: "YouTube enseigne les fonctionnalités. Nous enseignons la méthodologie, la logique et le Context Engineering pour que vous puissiez résoudre des problèmes qui n'ont pas encore de tutoriels."
+      }
+    ]
   }
-];
+};
+
+const t = content[lang];
 ---
 
 <Section id="faq" class="bg-gray-950">
   <div class="max-w-3xl mx-auto">
     <div class="text-center mb-16">
       <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
-        Frequently Asked <span class="text-gradient">Questions</span>
+        {lang === 'en' ? (
+            <>Frequently Asked <span class="text-gradient">Questions</span></>
+        ) : (
+            <>Questions <span class="text-gradient">Fréquentes</span></>
+        )}
       </h2>
     </div>
 
     <div class="space-y-2" id="faq-accordion">
-      {faqs.map(faq => (
+      {t.faqs.map(faq => (
         <AccordionItem title={faq.question}>
           <p class="text-gray-400 leading-relaxed">{faq.answer}</p>
         </AccordionItem>

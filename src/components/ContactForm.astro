@@ -1,0 +1,67 @@
+---
+interface Props {
+  lang: 'en' | 'fr';
+}
+
+const { lang } = Astro.props;
+
+const labels = {
+  en: {
+    name: "Full Name",
+    email: "Email Address",
+    company: "Company Name",
+    teamSize: "Team Size",
+    message: "Tell us about your needs",
+    submit: "Send Inquiry"
+  },
+  fr: {
+    name: "Nom Complet",
+    email: "Adresse Email",
+    company: "Nom de l'entreprise",
+    teamSize: "Taille de l'équipe",
+    message: "Parlez-nous de vos besoins",
+    submit: "Envoyer la demande"
+  }
+};
+
+const t = labels[lang];
+---
+
+<form class="space-y-4" onsubmit="event.preventDefault(); alert('Form submission simulation');">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label for="name" class="block text-sm font-medium text-gray-400 mb-1">{t.name}</label>
+      <input type="text" id="name" name="name" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+    </div>
+    <div>
+      <label for="email" class="block text-sm font-medium text-gray-400 mb-1">{t.email}</label>
+      <input type="email" id="email" name="email" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" required />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label for="company" class="block text-sm font-medium text-gray-400 mb-1">{t.company}</label>
+      <input type="text" id="company" name="company" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" />
+    </div>
+    <div>
+      <label for="teamSize" class="block text-sm font-medium text-gray-400 mb-1">{t.teamSize}</label>
+      <select id="teamSize" name="teamSize" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+        <option value="1-5">1-5</option>
+        <option value="5-20">5-20</option>
+        <option value="20-50">20-50</option>
+        <option value="50+">50+</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-medium text-gray-400 mb-1">{t.message}</label>
+    <textarea id="message" name="message" rows="4" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"></textarea>
+  </div>
+
+  <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition-colors cursor-pointer shadow-lg shadow-blue-500/20">
+    {t.submit}
+  </button>
+</form>
+

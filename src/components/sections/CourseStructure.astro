@@ -2,85 +2,169 @@
 import Section from '../Section.astro';
 import AccordionItem from '../AccordionItem.astro';
 
-const modules = [
-  {
-    title: "Part 1: AI Fundamentals (45 min)",
-    items: [
-      "How LLMs generate text (next token prediction)",
-      "Context windows and why they matter",
-      "What AI can and cannot do",
-      "Common misconceptions costing you time"
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const content = {
+  en: {
+    headline: "A Structured 5-Part Framework You'll Use Every Day",
+    subheadline: "We move past the hype to focus on practical, repeatable systems. By the end of this workshop, you'll have a personal workflow you can apply immediately.",
+    deliveryTitle: "Delivery Method",
+    delivery: [
+      { label: "Format", value: "4.5-5.5 hour intensive workshop" },
+      { label: "Group Size", value: "10-20 participants" },
+      { label: "Structure", value: "35% instruction, 65% demonstration and practice" },
+      { label: "Materials", value: "Comprehensive workbook and template library" }
+    ],
+    modules: [
+      {
+        title: "Part 1: AI Fundamentals (45 min)",
+        items: [
+          "How LLMs generate text (next token prediction)",
+          "Context windows and why they matter",
+          "What AI can and cannot do",
+          "Common misconceptions costing you time"
+        ]
+      },
+      {
+        title: "Part 2: The Six-Step Workflow (60 min)",
+        items: [
+          "Define: Clarify objectives before prompting",
+          "Research: Gather context efficiently",
+          "Structure: Organize information for AI processing",
+          "Plan: Create detailed outlines",
+          "Draft: Generate initial content systematically",
+          "Refine: Iterate with precision"
+        ]
+      },
+      {
+        title: "Part 3: Operating Principles (45 min)",
+        items: [
+          "Universal rules that work across any AI tool",
+          "Prompt engineering fundamentals",
+          "Context management strategies",
+          "Quality control techniques"
+        ]
+      },
+      {
+        title: "Part 4: Advanced Features (75 min)",
+        items: [
+          "Projects and knowledge bases",
+          "Custom instructions and GPTs",
+          "Canvas/Artifacts for iterative work",
+          "Tool selection for different tasks"
+        ]
+      },
+      {
+        title: "Part 5: Personal Workflow System (60 min)",
+        items: [
+          "Build your repeatable process",
+          "Create task-specific templates",
+          "Integrate AI into your daily routine",
+          "Hands-on practice with your real work"
+        ]
+      }
     ]
   },
-  {
-    title: "Part 2: The Six-Step Workflow (60 min)",
-    items: [
-      "Define: Clarify objectives before prompting",
-      "Research: Gather context efficiently",
-      "Structure: Organize information for AI processing",
-      "Plan: Create detailed outlines",
-      "Draft: Generate initial content systematically",
-      "Refine: Iterate with precision"
-    ]
-  },
-  {
-    title: "Part 3: Operating Principles (45 min)",
-    items: [
-      "Universal rules that work across any AI tool",
-      "Prompt engineering fundamentals",
-      "Context management strategies",
-      "Quality control techniques"
-    ]
-  },
-  {
-    title: "Part 4: Advanced Features (75 min)",
-    items: [
-      "Projects and knowledge bases",
-      "Custom instructions and GPTs",
-      "Canvas/Artifacts for iterative work",
-      "Tool selection for different tasks"
-    ]
-  },
-  {
-    title: "Part 5: Personal Workflow System (60 min)",
-    items: [
-      "Build your repeatable process",
-      "Create task-specific templates",
-      "Integrate AI into your daily routine",
-      "Hands-on practice with your real work"
+  fr: {
+    headline: "Un Cadre Structuré en 5 Parties pour un Usage Quotidien",
+    subheadline: "Nous dépassons la hype pour nous concentrer sur des systèmes pratiques et répétables. À la fin de cet atelier, vous aurez un workflow personnel applicable immédiatement.",
+    deliveryTitle: "Méthode de Livraison",
+    delivery: [
+      { label: "Format", value: "Atelier intensif de 4.5-5.5 heures" },
+      { label: "Taille du Groupe", value: "10-20 participants" },
+      { label: "Structure", value: "35% instruction, 65% démonstration et pratique" },
+      { label: "Matériel", value: "Cahier d'exercices complet et bibliothèque de modèles" }
+    ],
+    modules: [
+      {
+        title: "Partie 1: Fondamentaux de l'IA (45 min)",
+        items: [
+          "Comment les LLMs génèrent du texte (prédiction du token suivant)",
+          "Les fenêtres de contexte et leur importance",
+          "Ce que l'IA peut et ne peut pas faire",
+          "Idées reçues coûteuses en temps"
+        ]
+      },
+      {
+        title: "Partie 2: Le Workflow en Six Étapes (60 min)",
+        items: [
+          "Définir: Clarifier les objectifs avant de prompter",
+          "Rechercher: Rassembler le contexte efficacement",
+          "Structurer: Organiser l'information pour le traitement IA",
+          "Planifier: Créer des plans détaillés",
+          "Rédiger: Générer le contenu initial systématiquement",
+          "Affiner: Itérer avec précision"
+        ]
+      },
+      {
+        title: "Partie 3: Principes Opérationnels (45 min)",
+        items: [
+          "Règles universelles fonctionnant sur tout outil IA",
+          "Fondamentaux du prompt engineering",
+          "Stratégies de gestion du contexte",
+          "Techniques de contrôle qualité"
+        ]
+      },
+      {
+        title: "Partie 4: Fonctionnalités Avancées (75 min)",
+        items: [
+          "Projets et bases de connaissances",
+          "Instructions personnalisées et GPTs",
+          "Canvas/Artifacts pour le travail itératif",
+          "Sélection d'outils pour différentes tâches"
+        ]
+      },
+      {
+        title: "Partie 5: Système de Workflow Personnel (60 min)",
+        items: [
+          "Construire votre processus répétable",
+          "Créer des modèles spécifiques aux tâches",
+          "Intégrer l'IA dans votre routine quotidienne",
+          "Pratique pratique avec votre vrai travail"
+        ]
+      }
     ]
   }
-];
+};
 
-const delivery = [
-  { label: "Format", value: "4.5-5.5 hour intensive workshop" },
-  { label: "Group Size", value: "10-20 participants" },
-  { label: "Structure", value: "35% instruction, 65% demonstration and practice" },
-  { label: "Materials", value: "Comprehensive workbook and template library" }
-];
+const t = content[lang];
 ---
 
-<Section class="bg-gray-950/50 relative">
+<Section class="bg-gray-950/50 relative overflow-hidden">
   {/* Diagonal background slice for visual interest */}
   <div class="absolute inset-0 bg-gradient-to-tr from-gray-900/20 to-transparent skew-y-3 pointer-events-none"></div>
+  
+  {/* Shooting Star effect */}
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute top-10 right-20 w-1 h-20 bg-gradient-to-b from-transparent via-blue-500 to-transparent opacity-20 rotate-45 animate-pulse"></div>
 
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start relative z-10">
     
     {/* Left Column: Headline & Delivery Info */}
     <div class="lg:sticky lg:top-32">
       <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
-        A Structured 5-Part Framework You'll Use <span class="text-gradient">Every Day</span>
+         {lang === 'en' ? (
+             <>A Structured 5-Part Framework You'll Use <span class="text-gradient">Every Day</span></>
+         ) : (
+             <>Un Cadre Structuré en 5 Parties pour un <span class="text-gradient">Usage Quotidien</span></>
+         )}
       </h2>
+
       <p class="text-lg text-gray-400 mb-8">
-        We move past the hype to focus on practical, repeatable systems. By the end of this workshop, you'll have a personal workflow you can apply immediately.
+        {t.subheadline}
       </p>
 
-      <div class="bg-gray-900/50 rounded-xl border border-gray-800 p-6 shadow-lg backdrop-blur-sm">
-        <h3 class="text-lg font-semibold text-white mb-4">Delivery Method</h3>
+      <div class="bg-gray-900/50 rounded-xl border border-gray-800 p-6 shadow-lg backdrop-blur-sm relative overflow-hidden group hover:border-gray-700 transition-colors">
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-shimmer pointer-events-none"></div>
+        <h3 class="text-lg font-semibold text-white mb-4">{t.deliveryTitle}</h3>
         <dl class="space-y-4">
-          {delivery.map(item => (
+          {t.delivery.map(item => (
             <div class="flex flex-col sm:flex-row sm:gap-4">
-              <dt class="text-sm font-medium text-gray-500 w-24 flex-shrink-0">{item.label}</dt>
+              <dt class="text-sm font-medium text-gray-500 w-32 flex-shrink-0">{item.label}</dt>
               <dd class="text-sm text-gray-300">{item.value}</dd>
             </div>
           ))}
@@ -90,7 +174,7 @@ const delivery = [
 
     {/* Right Column: Accordion */}
     <div class="border-t border-gray-800" id="course-accordion">
-      {modules.map((module, index) => (
+      {t.modules.map((module, index) => (
         <AccordionItem title={module.title} open={index === 0}>
           <ul class="space-y-2 ml-4 list-disc marker:text-blue-500 text-gray-400">
             {module.items.map(item => (
@@ -121,3 +205,12 @@ const delivery = [
       });
   }
 </script>
+
+<style>
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+  .animate-shimmer {
+    animation: shimmer 1.5s infinite;
+  }
+</style>

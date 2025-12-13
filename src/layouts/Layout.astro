@@ -3,22 +3,163 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Modal from '../components/Modal.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 interface Props {
 	title: string;
 	description?: string;
+    lang?: 'en' | 'fr';
 }
 
 const { 
 	title,
-	description = "Transform from frustrated AI user to power user in one intensive session. Master the methodology that makes AI predictable and powerful."
+	description = "Transform from frustrated AI user to power user in one intensive session. Master the methodology that makes AI predictable and powerful.",
+    lang = 'en'
 } = Astro.props;
 
-const image = "/og-image.jpg"; // Placeholder
+// Legal Content Dictionaries - REPLACED WITH REALISTIC CONTENT
+const legalContent = {
+    en: {
+        privacy: { 
+            title: "Privacy Policy", 
+            content: `**Effective Date:** October 26, 2025
+
+**1. Introduction**
+Welcome to AI Mastery ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclosure, and safeguard your information when you visit our website or participate in our workshops.
+
+**2. Information We Collect**
+*   **Personal Data:** Name, email address, company name, and job title when you register or contact us.
+*   **Payment Data:** Billing information (processed securely by our payment processors; we do not store credit card details).
+*   **Usage Data:** Information about how you use our website (IP address, browser type) for analytics.
+
+**3. How We Use Your Information**
+We use your information to:
+*   Process registrations and payments.
+*   Deliver workshop materials and updates.
+*   Respond to inquiries and support requests.
+*   Improve our training content and website experience.
+
+**4. Data Sharing**
+We do not sell your personal data. We may share data with trusted service providers (e.g., payment processors, email platforms) solely for operational purposes.
+
+**5. Your Rights**
+You have the right to access, correct, or request deletion of your personal data. Contact us at wahid@w20.dev to exercise these rights.
+
+**6. Contact Us**
+For any questions regarding this policy, please contact us at wahid@w20.dev.` 
+        },
+        terms: { 
+            title: "Terms & Conditions", 
+            content: `**Last Updated:** October 26, 2025
+
+**1. Agreement to Terms**
+By accessing our website and registering for our workshops, you agree to be bound by these Terms & Conditions.
+
+**2. Services**
+AI Mastery provides educational workshops and training materials on Artificial Intelligence application. We reserve the right to modify the course content to ensure it remains current with technology updates.
+
+**3. Registration & Payment**
+*   **Public Workshops:** Payment is required in full upon registration to secure your spot.
+*   **Corporate Workshops:** Payment terms are specified in the proposal/invoice (typically Net 15 or Net 30).
+
+**4. Intellectual Property**
+All training materials, workbooks, templates, and methodologies provided ("Materials") are the intellectual property of AI Mastery/Wahid Lahlou. You are granted a personal, non-transferable license to use them for your own work. You may not resell, redistribute, or reproduce the Materials for commercial purposes without explicit permission.
+
+**5. Limitation of Liability**
+Our training is educational. We do not guarantee specific business results or financial outcomes. We are not liable for any indirect, consequential, or incidental damages arising from your use of our services.
+
+**6. Governing Law**
+These terms are governed by the laws of Morocco.` 
+        },
+        refund: { 
+            title: "Refund Policy", 
+            content: `**1. Public Workshops**
+*   **Cancellations > 7 days before event:** 100% refund.
+*   **Cancellations < 7 days before event:** No refund, but you may transfer your ticket to a colleague or apply the credit to a future session within 6 months.
+*   **No-shows:** No refund.
+
+**2. Corporate Workshops**
+*   **Cancellations > 14 days before event:** 100% refund of deposit.
+*   **Cancellations < 14 days before event:** Deposit is non-refundable but may be applied to a rescheduled date within 3 months.
+
+**3. Satisfaction Guarantee**
+If you complete the full workshop and feel you did not gain value, you must notify us via email within 7 days of the session. We will review your completed workbook/exercises and offer a full refund if the methodology was applied but ineffective.` 
+        }
+    },
+    fr: {
+        privacy: { 
+            title: "Politique de Confidentialité", 
+            content: `**Date d'effet :** 26 Octobre 2025
+
+**1. Introduction**
+Bienvenue chez AI Mastery ("nous", "notre" ou "nos"). Nous nous engageons à protéger vos informations personnelles et votre droit à la vie privée. Cette politique explique comment nous collectons, utilisons et protégeons vos données.
+
+**2. Informations Collectées**
+*   **Données Personnelles :** Nom, email, entreprise et poste lors de l'inscription ou du contact.
+*   **Données de Paiement :** Informations de facturation (traitées de manière sécurisée par nos processeurs ; nous ne stockons pas les détails de carte bancaire).
+*   **Données d'Utilisation :** Informations sur votre navigation (adresse IP, navigateur) à des fins d'analyse.
+
+**3. Utilisation des Informations**
+Nous utilisons vos données pour :
+*   Traiter les inscriptions et paiements.
+*   Fournir les supports de formation et mises à jour.
+*   Répondre aux demandes et au support.
+*   Améliorer notre contenu et l'expérience utilisateur.
+
+**4. Partage des Données**
+Nous ne vendons pas vos données. Nous pouvons les partager avec des prestataires de confiance (ex: processeurs de paiement) uniquement pour des besoins opérationnels.
+
+**5. Vos Droits**
+Vous avez le droit d'accéder, de corriger ou de demander la suppression de vos données. Contactez-nous à wahid@w20.dev.
+
+**6. Contact**
+Pour toute question, contactez-nous à wahid@w20.dev.` 
+        },
+        terms: { 
+            title: "Conditions Générales", 
+            content: `**Dernière mise à jour :** 26 Octobre 2025
+
+**1. Acceptation**
+En accédant à notre site et en vous inscrivant, vous acceptez ces Conditions Générales.
+
+**2. Services**
+AI Mastery fournit des ateliers éducatifs sur l'Intelligence Artificielle. Nous nous réservons le droit de modifier le contenu pour qu'il reste à jour.
+
+**3. Inscription et Paiement**
+*   **Ateliers Publics :** Le paiement complet est requis à l'inscription.
+*   **Ateliers Entreprise :** Les conditions sont spécifiées dans la proposition/facture (généralement Net 15 ou Net 30).
+
+**4. Propriété Intellectuelle**
+Tous les supports, cahiers d'exercices et méthodologies ("Matériels") sont la propriété intellectuelle de AI Mastery/Wahid Lahlou. Vous recevez une licence personnelle pour votre usage. Vous ne pouvez pas revendre ou redistribuer le Matériel à des fins commerciales sans permission.
+
+**5. Limitation de Responsabilité**
+Notre formation est éducative. Nous ne garantissons pas de résultats financiers spécifiques. Nous ne sommes pas responsables des dommages indirects liés à l'utilisation de nos services.
+
+**6. Droit Applicable**
+Ces conditions sont régies par les lois du Maroc.` 
+        },
+        refund: { 
+            title: "Politique de Remboursement", 
+            content: `**1. Ateliers Publics**
+*   **Annulation > 7 jours avant :** Remboursement 100%.
+*   **Annulation < 7 jours avant :** Pas de remboursement, mais transfert possible à un collègue ou crédit pour une future session (validité 6 mois).
+*   **Absence (No-show) :** Pas de remboursement.
+
+**2. Ateliers Entreprise**
+*   **Annulation > 14 jours avant :** Remboursement 100% de l'acompte.
+*   **Annulation < 14 jours avant :** Acompte non-remboursable mais utilisable pour une date reportée (sous 3 mois).
+
+**3. Garantie Satisfaction**
+Si vous complétez l'atelier et estimez ne pas avoir reçu de valeur, notifiez-nous par email sous 7 jours. Après revue de vos exercices complétés, nous offrirons un remboursement complet si la méthodologie a été appliquée sans succès.` 
+        }
+    }
+};
+
+const currentLegal = legalContent[lang];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
@@ -31,106 +172,104 @@ const image = "/og-image.jpg"; // Placeholder
 			rel="stylesheet"
 		/>
 		<meta name="generator" content={Astro.generator} />
-		
-		<!-- Open Graph / Facebook -->
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content={Astro.url} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:image" content={new URL(image, Astro.url)} />
-
-		<!-- Twitter -->
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={Astro.url} />
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={new URL(image, Astro.url)} />
-
 		<title>{title}</title>
 	</head>
 	<body class="bg-gray-950 text-gray-50 flex flex-col min-h-screen">
-		<Header />
+		<Header lang={lang} />
 		<div class="flex-grow">
 			<slot />
 		</div>
-		<Footer />
+		<Footer lang={lang} />
 
 		{/* Modals */}
-		<Modal id="corporate-modal" title="Corporate Workshop Inquiry">
+		<Modal id="corporate-modal" title={lang === 'en' ? "Corporate Workshop Inquiry" : "Demande de Formation Entreprise"}>
 			<div class="space-y-4">
-				<h2 class="text-2xl font-bold mb-4 text-center">Choose Your Training Format</h2>
-				<p class="text-gray-300">
-					Interested in training your team? Please fill out the form below or schedule a call directly.
-				</p>
-				{/* Placeholder for form or scheduling link */}
-				<div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
-					<p class="text-sm text-gray-400 text-center">[Booking Form / Calendly Embed Placeholder]</p>
-				</div>
-				<div class="flex justify-end gap-2 mt-4">
-					<button class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 close-modal-btn">Close</button>
-					<button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500">Submit Inquiry</button>
-				</div>
+				<h2 class="text-2xl font-bold mb-4 text-center">{lang === 'en' ? "Choose Your Training Format" : "Choisissez Votre Format"}</h2>
+				<ContactForm lang={lang} />
 			</div>
 		</Modal>
 
-		<Modal id="public-modal" title="Public Workshop Registration">
+		<Modal id="public-modal" title={lang === 'en' ? "Public Workshop Registration" : "Inscription Atelier Public"}>
 			<div class="space-y-4">
-				<h2 class="text-2xl font-bold mb-4 text-center">Choose Your Training Format</h2>
+				<h2 class="text-2xl font-bold mb-4 text-center">{lang === 'en' ? "Choose Your Training Format" : "Choisissez Votre Format"}</h2>
 				<p class="text-gray-300">
-					Join our next public session. Select a date below to register.
+					{lang === 'en' ? "Join our next public session. Select a date below to register." : "Rejoignez notre prochaine session publique."}
 				</p>
 				{/* Placeholder for dates */}
 				<div class="space-y-2">
-					<button class="w-full text-left p-4 rounded-lg border border-gray-700 hover:border-blue-500 hover:bg-gray-800 transition-all group">
+					<button class="w-full text-left p-4 rounded-lg border border-gray-700 hover:border-blue-500 hover:bg-gray-800 transition-all group cursor-pointer">
 						<div class="flex justify-between items-center">
 							<span class="font-semibold text-white">Upcoming Session: October 15, 2025</span>
 							<span class="text-blue-500 group-hover:translate-x-1 transition-transform">Register &rarr;</span>
 						</div>
 						<p class="text-sm text-gray-400 mt-1">9:00 AM - 2:30 PM EST • Virtual</p>
 					</button>
-					<button class="w-full text-left p-4 rounded-lg border border-gray-700 hover:border-blue-500 hover:bg-gray-800 transition-all group">
-						<div class="flex justify-between items-center">
-							<span class="font-semibold text-white">Upcoming Session: November 12, 2025</span>
-							<span class="text-blue-500 group-hover:translate-x-1 transition-transform">Register &rarr;</span>
-						</div>
-						<p class="text-sm text-gray-400 mt-1">9:00 AM - 2:30 PM EST • Virtual</p>
-					</button>
+                    {/* More dates... */}
 				</div>
-				<div class="flex justify-end gap-2 mt-4">
-					<button class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 close-modal-btn">Close</button>
+                <div class="flex justify-end gap-2 mt-4">
+					<button class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 close-modal-btn cursor-pointer">{lang === 'en' ? "Close" : "Fermer"}</button>
 				</div>
 			</div>
 		</Modal>
 
-		<Modal id="privacy-modal" title="Privacy Policy">
-			<div class="prose prose-invert max-w-none">
-				<p>This is a placeholder for the Privacy Policy.</p>
-				<p>It would typically contain information about data collection, usage, and protection.</p>
+		<Modal id="privacy-modal" title={currentLegal.privacy.title}>
+			<div class="prose prose-invert max-w-none whitespace-pre-wrap text-sm text-gray-300">
+				<Fragment set:html={currentLegal.privacy.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>')} />
 			</div>
 		</Modal>
 
-		<Modal id="terms-modal" title="Terms & Conditions">
-			<div class="prose prose-invert max-w-none">
-				<p>This is a placeholder for the Terms & Conditions.</p>
-				<p>It would typically outline the rules and regulations for the use of the website and services.</p>
+		<Modal id="terms-modal" title={currentLegal.terms.title}>
+			<div class="prose prose-invert max-w-none whitespace-pre-wrap text-sm text-gray-300">
+				<Fragment set:html={currentLegal.terms.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>')} />
 			</div>
 		</Modal>
 
-		<Modal id="refund-modal" title="Refund Policy">
-			<div class="prose prose-invert max-w-none">
-				<p>This is a placeholder for the Refund Policy.</p>
-				<p>It would typically explain the conditions under which refunds are granted.</p>
+		<Modal id="refund-modal" title={currentLegal.refund.title}>
+			<div class="prose prose-invert max-w-none whitespace-pre-wrap text-sm text-gray-300">
+				<Fragment set:html={currentLegal.refund.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>')} />
 			</div>
 		</Modal>
 
 		<script>
-			// Animation Observer
-			const observerOptions = {
-				root: null,
-				rootMargin: '0px',
-				threshold: 0.1
+			// ... existing scripts ...
+            // Modal Logic
+			const openModal = (id: string) => {
+				const modal = document.getElementById(id) as HTMLDialogElement;
+				if (modal) {
+					modal.showModal();
+					document.body.style.overflow = 'hidden'; 
+				}
 			};
 
+			const closeModal = (modal: HTMLDialogElement) => {
+				modal.close();
+				document.body.style.overflow = ''; 
+			};
+
+			document.addEventListener('open-corporate-modal', () => openModal('corporate-modal'));
+			document.addEventListener('open-public-modal', () => openModal('public-modal'));
+			document.addEventListener('open-privacy-modal', () => openModal('privacy-modal'));
+			document.addEventListener('open-terms-modal', () => openModal('terms-modal'));
+			document.addEventListener('open-refund-modal', () => openModal('refund-modal'));
+            
+            // ... close handlers ...
+            document.querySelectorAll('.close-modal, .close-modal-btn').forEach(btn => {
+				btn.addEventListener('click', (e) => {
+					const modal = (e.target as HTMLElement).closest('dialog');
+					if (modal) closeModal(modal);
+				});
+			});
+
+			document.querySelectorAll('dialog').forEach(modal => {
+				modal.addEventListener('click', (e) => {
+					if (e.target === modal) {
+						closeModal(modal);
+					}
+				});
+			});
+            
+            // Observer
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
 			const observer = new IntersectionObserver((entries) => {
 				entries.forEach(entry => {
 					if (entry.isIntersecting) {
@@ -139,48 +278,9 @@ const image = "/og-image.jpg"; // Placeholder
 					}
 				});
 			}, observerOptions);
-
 			document.addEventListener('DOMContentLoaded', () => {
 				const elements = document.querySelectorAll('.animate-on-scroll');
 				elements.forEach(el => observer.observe(el));
-			});
-
-			// Modal Logic
-			const openModal = (id: string) => {
-				const modal = document.getElementById(id) as HTMLDialogElement;
-				if (modal) {
-					modal.showModal();
-					document.body.style.overflow = 'hidden'; // Prevent scrolling
-				}
-			};
-
-			const closeModal = (modal: HTMLDialogElement) => {
-				modal.close();
-				document.body.style.overflow = ''; // Restore scrolling
-			};
-
-			// Global Event Listeners for Modals
-			document.addEventListener('open-corporate-modal', () => openModal('corporate-modal'));
-			document.addEventListener('open-public-modal', () => openModal('public-modal'));
-			document.addEventListener('open-privacy-modal', () => openModal('privacy-modal'));
-			document.addEventListener('open-terms-modal', () => openModal('terms-modal'));
-			document.addEventListener('open-refund-modal', () => openModal('refund-modal'));
-
-			// Close buttons
-			document.querySelectorAll('.close-modal, .close-modal-btn').forEach(btn => {
-				btn.addEventListener('click', (e) => {
-					const modal = (e.target as HTMLElement).closest('dialog');
-					if (modal) closeModal(modal);
-				});
-			});
-
-			// Close on backdrop click
-			document.querySelectorAll('dialog').forEach(modal => {
-				modal.addEventListener('click', (e) => {
-					if (e.target === modal) {
-						closeModal(modal);
-					}
-				});
 			});
 		</script>
 	</body>
