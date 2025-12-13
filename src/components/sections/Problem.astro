@@ -11,7 +11,7 @@ const { lang = 'en' } = Astro.props;
 const content = {
   en: {
     headline: {
-      part1: "You're Not Getting What You Need From AI—",
+      part1: "You're Not Getting What You Need From AI",
       part2: "And It's Not Your Fault"
     },
     quote: {
@@ -51,7 +51,7 @@ const content = {
   },
   fr: {
     headline: {
-      part1: "Vous n'obtenez pas ce que vous voulez de l'IA—",
+      part1: "Vous n'obtenez pas ce que vous voulez de l'IA",
       part2: "Et ce n'est pas de votre faute"
     },
     quote: {
@@ -98,6 +98,7 @@ const t = content[lang];
   {/* Subtle grid background - Adjusted opacity */}
   <div class="absolute inset-0 bg-[url('/grid.svg')] opacity-15 bg-center"></div>
   <div class="absolute inset-0 bg-gradient-to-b from-gray-950 via-gray-900/50 to-gray-950 pointer-events-none"></div>
+
 
   <div class="text-center max-w-3xl mx-auto mb-16 relative z-10">
     <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">

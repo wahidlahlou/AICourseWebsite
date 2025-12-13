@@ -1,5 +1,4 @@
 ---
-import Section from '../Section.astro';
 import AccordionItem from '../AccordionItem.astro';
 
 interface Props {
@@ -134,59 +133,61 @@ const content = {
 const t = content[lang];
 ---
 
-<Section class="bg-gray-950/50 relative overflow-hidden">
+<section class="py-16 sm:py-24 relative scroll-mt-20 bg-gray-950/50 overflow-hidden">
   {/* Diagonal background slice for visual interest */}
-  <div class="absolute inset-0 bg-gradient-to-tr from-gray-900/20 to-transparent skew-y-3 pointer-events-none"></div>
+  <div class="absolute inset-0 bg-gradient-to-tr from-gray-900/20 to-transparent skew-y-3 pointer-events-none z-0"></div>
   
-  {/* Shooting Star effect */}
-  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none"></div>
-  <div class="absolute top-10 right-20 w-1 h-20 bg-gradient-to-b from-transparent via-blue-500 to-transparent opacity-20 rotate-45 animate-pulse"></div>
+  {/* Background glow effect */}
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start relative z-10">
-    
-    {/* Left Column: Headline & Delivery Info */}
-    <div class="lg:sticky lg:top-32">
-      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
-         {lang === 'en' ? (
-             <>A Structured 5-Part Framework You'll Use <span class="text-gradient">Every Day</span></>
-         ) : (
-             <>Un Cadre Structuré en 5 Parties pour un <span class="text-gradient">Usage Quotidien</span></>
-         )}
-      </h2>
+  {/* Content Container */}
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+      
+      {/* Left Column: Headline & Delivery Info */}
+      <div class="lg:sticky lg:top-32">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+           {lang === 'en' ? (
+               <>A Structured 5-Part Framework You'll Use <span class="text-gradient">Every Day</span></>
+           ) : (
+               <>Un Cadre Structuré en 5 Parties pour un <span class="text-gradient">Usage Quotidien</span></>
+           )}
+        </h2>
 
-      <p class="text-lg text-gray-400 mb-8">
-        {t.subheadline}
-      </p>
+        <p class="text-lg text-gray-400 mb-8">
+          {t.subheadline}
+        </p>
 
-      <div class="bg-gray-900/50 rounded-xl border border-gray-800 p-6 shadow-lg backdrop-blur-sm relative overflow-hidden group hover:border-gray-700 transition-colors">
-        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-shimmer pointer-events-none"></div>
-        <h3 class="text-lg font-semibold text-white mb-4">{t.deliveryTitle}</h3>
-        <dl class="space-y-4">
-          {t.delivery.map(item => (
-            <div class="flex flex-col sm:flex-row sm:gap-4">
-              <dt class="text-sm font-medium text-gray-500 w-32 flex-shrink-0">{item.label}</dt>
-              <dd class="text-sm text-gray-300">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-
-    {/* Right Column: Accordion */}
-    <div class="border-t border-gray-800" id="course-accordion">
-      {t.modules.map((module, index) => (
-        <AccordionItem title={module.title} open={index === 0}>
-          <ul class="space-y-2 ml-4 list-disc marker:text-blue-500 text-gray-400">
-            {module.items.map(item => (
-              <li>{item}</li>
+        <div class="bg-gray-900/50 rounded-xl border border-gray-800 p-6 shadow-lg backdrop-blur-sm relative overflow-hidden group hover:border-gray-700 transition-colors">
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-shimmer pointer-events-none"></div>
+          <h3 class="text-lg font-semibold text-white mb-4">{t.deliveryTitle}</h3>
+          <dl class="space-y-4">
+            {t.delivery.map(item => (
+              <div class="flex flex-col sm:flex-row sm:gap-4">
+                <dt class="text-sm font-medium text-gray-500 w-32 flex-shrink-0">{item.label}</dt>
+                <dd class="text-sm text-gray-300">{item.value}</dd>
+              </div>
             ))}
-          </ul>
-        </AccordionItem>
-      ))}
-    </div>
+          </dl>
+        </div>
+      </div>
 
+      {/* Right Column: Accordion */}
+      <div class="border-t border-gray-800" id="course-accordion">
+        {t.modules.map((module, index) => (
+          <AccordionItem title={module.title} open={index === 0}>
+            <ul class="space-y-2 ml-4 list-disc marker:text-blue-500 text-gray-400">
+              {module.items.map(item => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </AccordionItem>
+        ))}
+      </div>
+
+    </div>
   </div>
-</Section>
+</section>
 
 <script>
   // Logic to close other accordions

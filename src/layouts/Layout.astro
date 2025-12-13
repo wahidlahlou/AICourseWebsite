@@ -175,6 +175,9 @@ const currentLegal = legalContent[lang];
 		<title>{title}</title>
 	</head>
 	<body class="bg-gray-950 text-gray-50 flex flex-col min-h-screen">
+		{/* Global Shooting Stars Container */}
+		<div id="shooting-stars-container" class="fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 9999;"></div>
+		
 		<Header lang={lang} />
 		<div class="flex-grow">
 			<slot />
@@ -282,6 +285,117 @@ const currentLegal = legalContent[lang];
 				const elements = document.querySelectorAll('.animate-on-scroll');
 				elements.forEach(el => observer.observe(el));
 			});
+
+			// Global Shooting Stars System
+			const shootingStarsContainer = document.getElementById('shooting-stars-container');
+			if (shootingStarsContainer) {
+				// Multiple directions for variety: diagonal and cardinal directions
+				const directions = [
+					315, // top-right diagonal
+					225, // bottom-right diagonal  
+					45,  // top-left diagonal
+					135, // bottom-left diagonal
+					270, // straight down
+					90,  // straight up
+					180, // straight left
+					0,   // straight right
+					290, // slight variations
+					250,
+					70,
+					110
+				];
+				const colors = [
+					'rgba(59, 130, 246, 0.8)', // blue
+					'rgba(168, 85, 247, 0.8)', // purple
+					'rgba(34, 197, 94, 0.8)',  // green
+					'rgba(236, 72, 153, 0.8)'  // pink
+				];
+
+				function createShootingStar() {
+					const star = document.createElement('div');
+					star.className = 'shooting-star';
+					
+					// Random starting position (from any edge)
+					const edge = Math.floor(Math.random() * 4); // 0: top, 1: right, 2: bottom, 3: left
+					const position = Math.random() * 100; // 0-100% along the edge
+					const direction = directions[Math.floor(Math.random() * directions.length)];
+					const color = colors[Math.floor(Math.random() * colors.length)];
+					const duration = 2 + Math.random() * 2; // 2-4 seconds
+					
+					// Set starting position based on edge
+					if (edge === 0) { // Top edge
+						star.style.top = '0';
+						star.style.left = `${position}%`;
+						star.style.right = 'auto';
+					} else if (edge === 1) { // Right edge
+						star.style.top = `${position}%`;
+						star.style.right = '0';
+						star.style.left = 'auto';
+					} else if (edge === 2) { // Bottom edge
+						star.style.top = 'auto';
+						star.style.bottom = '0';
+						star.style.left = `${position}%`;
+						star.style.right = 'auto';
+					} else { // Left edge
+						star.style.top = `${position}%`;
+						star.style.left = '0';
+						star.style.right = 'auto';
+					}
+					
+					star.style.width = '2px';
+					star.style.height = '2px';
+					star.style.background = 'white';
+					star.style.borderRadius = '50%';
+					star.style.boxShadow = `0 0 0 2px ${color.replace('0.8', '0.3')}, 0 0 0 4px ${color.replace('0.8', '0.2')}, 0 0 20px ${color.replace('0.8', '0.4')}`;
+					star.style.transform = `rotate(${direction}deg) translateX(0)`;
+					star.style.opacity = '1';
+					star.style.transition = 'none';
+					star.style.zIndex = '9999';
+					star.style.position = 'absolute';
+					
+					// Create tail
+					const tail = document.createElement('div');
+					tail.style.position = 'absolute';
+					tail.style.top = '50%';
+					tail.style.left = '50%';
+					tail.style.transform = 'translateY(-50%)';
+					tail.style.width = '300px';
+					tail.style.height = '1px';
+					tail.style.background = `linear-gradient(90deg, ${color}, transparent)`;
+					star.appendChild(tail);
+					
+					shootingStarsContainer.appendChild(star);
+					
+					// Animate
+					requestAnimationFrame(() => {
+						star.style.transition = `transform ${duration}s linear, opacity ${duration}s linear`;
+						star.style.transform = `rotate(${direction}deg) translateX(-1500px)`;
+						star.style.opacity = '0';
+					});
+					
+					// Remove after animation
+					setTimeout(() => {
+						if (star.parentNode) {
+							star.parentNode.removeChild(star);
+						}
+					}, duration * 1000);
+				}
+				
+				// Spawn shooting stars randomly with pauses
+				function scheduleNextStar() {
+					const delay = 2000 + Math.random() * 5000; // 2-7 seconds between stars
+					setTimeout(() => {
+						createShootingStar();
+						scheduleNextStar();
+					}, delay);
+				}
+				
+				// Start after initial delay
+				setTimeout(() => {
+					createShootingStar();
+					scheduleNextStar();
+				}, 3000);
+			}
 		</script>
 	</body>
 </html>
