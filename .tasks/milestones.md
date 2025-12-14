@@ -87,4 +87,4 @@
 - [x] Asset: Create better Logo (SVG).
 
 ### 12. Blueprint Lead Magnet Page
-- [ ] **See detailed breakdown:** `.tasks/blueprint.md`
+- [x] **See detailed breakdown:** `.tasks/blueprint.md`

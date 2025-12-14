@@ -1,0 +1,90 @@
+---
+interface Props {
+    lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+---
+
+<section id="experience" class="py-16 md:py-24 border-t border-gray-800">
+    <div class="max-w-5xl w-full px-6 md:px-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-12 text-left text-white">
+            5.2 Course Outline
+        </h2>
+
+        {/* Format Overview */}
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+            <div class="bg-gray-900/50 p-6 rounded-xl border border-gray-800 text-center">
+                <div class="text-3xl font-bold text-blue-500 mb-2">4.5h</div>
+                <div class="text-sm text-gray-400 uppercase tracking-wider">Intensive Training</div>
+            </div>
+             <div class="bg-gray-900/50 p-6 rounded-xl border border-gray-800 text-center">
+                <div class="text-3xl font-bold text-purple-500 mb-2">65%</div>
+                <div class="text-sm text-gray-400 uppercase tracking-wider">Hands-On Practice</div>
+            </div>
+             <div class="bg-gray-900/50 p-6 rounded-xl border border-gray-800 text-center">
+                <div class="text-3xl font-bold text-green-500 mb-2">100%</div>
+                <div class="text-sm text-gray-400 uppercase tracking-wider">Methodology Focus</div>
+            </div>
+        </div>
+
+        {/* Agenda Timeline */}
+        <div class="relative border-l-2 border-gray-800 pl-8 space-y-12 mb-16 ml-4 md:ml-0">
+             {[
+                 { title: "Part 1: How LLMs Work", time: "45 min", desc: "Deep dive into the context window, tokenization, and why the models behave the way they do." },
+                 { title: "Part 2: Context Engineering Methodology", time: "60 min", desc: "Step-by-step instruction on the 6-step framework, from Definition to Refinement." },
+                 { title: "Part 3: Hands-On Application", time: "90 min", desc: "You bring a REAL work project (report, proposal, etc.) and we build it together using the methodology." },
+                 { title: "Part 4: Advanced Techniques", time: "45 min", desc: "Virtual Agents, Memory Artifacts, and sophisticated context management strategies." },
+                 { title: "Part 5: Building Your System", time: "30 min", desc: "Setting up your personal AI workspace, creating your technique library, and establishing workflows." }
+             ].map((part, idx) => (
+                 <div class="relative">
+                     <div class="absolute -left-[44px] top-0 w-6 h-6 rounded-full bg-gray-900 border-2 border-blue-500 flex items-center justify-center text-[10px] font-bold text-blue-500 z-10">
+                         {idx + 1}
+                     </div>
+                     <h3 class="text-xl font-bold text-white mb-2">{part.title} <span class="text-sm font-normal text-gray-500 ml-2">({part.time})</span></h3>
+                     <p class="text-gray-400">{part.desc}</p>
+                 </div>
+             ))}
+        </div>
+
+        {/* Takeaways & ROI */}
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-gray-900/30 p-8 rounded-xl border border-gray-800">
+                <h3 class="text-lg font-bold text-white mb-6">What You'll Walk Away With</h3>
+                <ul class="space-y-3 text-sm text-gray-400">
+                     <li class="flex items-start gap-2">
+                        <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        Deep understanding of LLM mechanics.
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        The complete 6-step methodology internalized.
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        Your own AI workflow system setup.
+                    </li>
+                     <li class="flex items-start gap-2">
+                        <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        A completed real work deliverable.
+                    </li>
+                     <li class="flex items-start gap-2">
+                        <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        Reusable frameworks and prompt library.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-gradient-to-br from-blue-900/20 to-purple-900/20 p-8 rounded-xl border border-blue-500/30 flex flex-col justify-center text-center">
+                <h3 class="text-lg font-bold text-white mb-2">The ROI</h3>
+                <p class="text-gray-300 text-sm mb-6">
+                    Most students recoup their time investment within the first week by eliminating "prompt struggle" hours.
+                </p>
+                <div class="text-4xl font-bold text-white mb-2">10x</div>
+                <div class="text-xs uppercase tracking-wider text-blue-300">Productivity Multiplier</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+

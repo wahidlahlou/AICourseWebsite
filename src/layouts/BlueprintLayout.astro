@@ -1,0 +1,235 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+    lang?: 'en' | 'fr';
+}
+
+const { 
+	title,
+	description = "The Context Engineering Blueprint - A comprehensive guide to mastering AI context.",
+    lang = 'en'
+} = Astro.props;
+
+const switchUrl = lang === 'en' ? '/fr/blueprint' : '/blueprint';
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+			rel="stylesheet"
+		/>
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body class="bg-gray-950 text-gray-50 flex flex-col min-h-screen">
+		{/* Global Shooting Stars Container */}
+		<div id="shooting-stars-container" class="fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 0;"></div>
+		
+        {/* Minimal Header */}
+        <header class="fixed top-0 left-0 right-0 z-50 bg-gray-950/80 backdrop-blur-md border-b border-gray-800">
+            <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <a href="/" class="hover:opacity-80 transition-opacity">
+                        <Logo />
+                    </a>
+                    <div class="hidden md:block h-6 w-px bg-gray-800"></div>
+                    <div class="hidden md:block text-sm font-medium text-gray-400">
+                        Course Blueprint
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <LanguageSwitcher href={switchUrl} lang={lang} />
+                    <button class="hidden md:flex items-center gap-2 px-4 py-2 text-sm font-medium text-blue-400 border border-blue-500/30 rounded-lg hover:bg-blue-500/10 transition-colors cursor-not-allowed opacity-75" title="Coming Soon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Download PDF
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        {/* Main Content Layout */}
+		<div class="flex-grow pt-16 min-h-screen flex flex-col">
+            <div class="w-full flex-grow flex flex-col lg:flex-row">
+                {/* Sidebar Slot - Table of Contents */}
+                <aside class="hidden lg:block w-72 flex-shrink-0 border-r border-gray-800 bg-gray-950/80 backdrop-blur-sm z-30">
+                    <div class="sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto p-6 custom-scrollbar">
+                        <slot name="sidebar" />
+                    </div>
+                </aside>
+
+                {/* Main Content Slot */}
+                <main class="flex-grow min-w-0 relative">
+		            <slot />
+                </main>
+            </div>
+		</div>
+        
+        {/* Minimal Footer */}
+        <footer class="py-8 text-center text-sm text-gray-500 border-t border-gray-900 mt-auto">
+            <p>&copy; {new Date().getFullYear()} AI Mastery. All rights reserved.</p>
+        </footer>
+
+		<script>
+            // Observer for fade-in animations
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-visible');
+						observer.unobserve(entry.target);
+					}
+				});
+			}, observerOptions);
+            
+			document.addEventListener('DOMContentLoaded', () => {
+				const elements = document.querySelectorAll('.animate-on-scroll');
+				elements.forEach(el => observer.observe(el));
+			});
+
+			// Global Shooting Stars System
+			const shootingStarsContainer = document.getElementById('shooting-stars-container');
+			if (shootingStarsContainer) {
+				// Multiple directions for variety: diagonal and cardinal directions
+				const directions = [
+					315, // top-right diagonal
+					225, // bottom-right diagonal  
+					45,  // top-left diagonal
+					135, // bottom-left diagonal
+					270, // straight down
+					90,  // straight up
+					180, // straight left
+					0,   // straight right
+					290, // slight variations
+					250,
+					70,
+					110
+				];
+				const colors = [
+					'rgba(59, 130, 246, 0.8)', // blue
+					'rgba(168, 85, 247, 0.8)', // purple
+					'rgba(34, 197, 94, 0.8)',  // green
+					'rgba(236, 72, 153, 0.8)'  // pink
+				];
+
+				function createShootingStar() {
+					const star = document.createElement('div');
+					star.className = 'shooting-star';
+					
+					// Random starting position (from any edge)
+					const edge = Math.floor(Math.random() * 4); // 0: top, 1: right, 2: bottom, 3: left
+					const position = Math.random() * 100; // 0-100% along the edge
+					const direction = directions[Math.floor(Math.random() * directions.length)];
+					const color = colors[Math.floor(Math.random() * colors.length)];
+					const duration = 2 + Math.random() * 2; // 2-4 seconds
+					
+					// Set starting position based on edge
+					if (edge === 0) { // Top edge
+						star.style.top = '0';
+						star.style.left = `${position}%`;
+						star.style.right = 'auto';
+					} else if (edge === 1) { // Right edge
+						star.style.top = `${position}%`;
+						star.style.right = '0';
+						star.style.left = 'auto';
+					} else if (edge === 2) { // Bottom edge
+						star.style.top = 'auto';
+						star.style.bottom = '0';
+						star.style.left = `${position}%`;
+						star.style.right = 'auto';
+					} else { // Left edge
+						star.style.top = `${position}%`;
+						star.style.left = '0';
+						star.style.right = 'auto';
+					}
+					
+					star.style.width = '2px';
+					star.style.height = '2px';
+					star.style.background = 'white';
+					star.style.borderRadius = '50%';
+					star.style.boxShadow = `0 0 0 2px ${color.replace('0.8', '0.3')}, 0 0 0 4px ${color.replace('0.8', '0.2')}, 0 0 20px ${color.replace('0.8', '0.4')}`;
+					star.style.transform = `rotate(${direction}deg) translateX(0)`;
+					star.style.opacity = '1';
+					star.style.transition = 'none';
+					star.style.zIndex = '9999';
+					star.style.position = 'absolute';
+					
+					// Create tail
+					const tail = document.createElement('div');
+					tail.style.position = 'absolute';
+					tail.style.top = '50%';
+					tail.style.left = '50%';
+					tail.style.transform = 'translateY(-50%)';
+					tail.style.width = '300px';
+					tail.style.height = '1px';
+					tail.style.background = `linear-gradient(90deg, ${color}, transparent)`;
+					star.appendChild(tail);
+					
+					shootingStarsContainer!.appendChild(star);
+					
+					// Animate
+					requestAnimationFrame(() => {
+						star.style.transition = `transform ${duration}s linear, opacity ${duration}s linear`;
+						star.style.transform = `rotate(${direction}deg) translateX(-1500px)`;
+						star.style.opacity = '0';
+					});
+					
+					// Remove after animation
+					setTimeout(() => {
+						if (star.parentNode) {
+							star.parentNode.removeChild(star);
+						}
+					}, duration * 1000);
+				}
+				
+				// Spawn shooting stars randomly with pauses
+				function scheduleNextStar() {
+					const delay = 2000 + Math.random() * 5000; // 2-7 seconds between stars
+					setTimeout(() => {
+						createShootingStar();
+						scheduleNextStar();
+					}, delay);
+				}
+				
+				// Start after initial delay
+				setTimeout(() => {
+					createShootingStar();
+					scheduleNextStar();
+				}, 3000);
+			}
+		</script>
+
+        <style>
+            /* Custom scrollbar for sidebar */
+            .custom-scrollbar::-webkit-scrollbar {
+                width: 4px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb {
+                background: #374151;
+                border-radius: 4px;
+            }
+            .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+                background: #4B5563;
+            }
+        </style>
+	</body>
+</html>
+

@@ -1,0 +1,126 @@
+---
+import BlueprintLayout from '../layouts/BlueprintLayout.astro';
+import TableOfContents from '../components/blueprint/TableOfContents.astro';
+import PartSeparator from '../components/blueprint/PartSeparator.astro';
+
+// Section Components
+import BlueprintHero from '../components/blueprint/sections/BlueprintHero.astro';
+import Frustration from '../components/blueprint/sections/Frustration.astro';
+import TechnicalReality from '../components/blueprint/sections/TechnicalReality.astro';
+import TheSolution from '../components/blueprint/sections/TheSolution.astro';
+import CorePrinciple from '../components/blueprint/sections/CorePrinciple.astro';
+import Methodology from '../components/blueprint/sections/Methodology.astro';
+import TechniquesLibrary from '../components/blueprint/sections/TechniquesLibrary.astro';
+import Implementation from '../components/blueprint/sections/Implementation.astro';
+import RealExamples from '../components/blueprint/sections/RealExamples.astro';
+import Instructor from '../components/blueprint/sections/Instructor.astro';
+import CourseExperience from '../components/blueprint/sections/CourseExperience.astro';
+import RegistrationContact from '../components/blueprint/sections/RegistrationContact.astro';
+
+// Define Table of Contents Structure (5 Parts)
+const tocItems = [
+  { id: 'intro', text: 'Introduction' },
+  { 
+    id: 'part-1', 
+    text: 'Part 1: The Problem',
+    subItems: [
+      { id: 'frustration', text: '1.1 The Frustration' },
+      { id: 'technical-reality', text: '1.2 Technical Reality' },
+    ]
+  },
+  { 
+    id: 'part-2', 
+    text: 'Part 2: The Solution',
+    subItems: [
+      { id: 'solution', text: '2.1 Context Engineering' },
+      { id: 'principle', text: '2.2 Core Principle' },
+    ]
+  },
+  { 
+    id: 'part-3', 
+    text: 'Part 3: The Methodology',
+    subItems: [
+      { id: 'methodology', text: '3.1 The 6-Step Methodology' },
+      { id: 'techniques', text: '3.2 Techniques Library' },
+    ]
+  },
+  { 
+    id: 'part-4', 
+    text: 'Part 4: Implementation',
+    subItems: [
+      { id: 'implementation', text: '4.1 Practical Implementation' },
+      { id: 'examples', text: '4.2 Real Examples' },
+    ]
+  },
+  { 
+    id: 'part-5', 
+    text: 'Part 5: Course & Registration',
+    subItems: [
+      { id: 'instructor', text: '5.1 About the Instructor' },
+      { id: 'experience', text: '5.2 Course Outline' },
+      { id: 'register', text: '5.3 Registration & Contact' },
+    ]
+  }
+];
+---
+
+<BlueprintLayout title="The Context Engineering Blueprint | AI Mastery" description="A comprehensive guide to mastering AI context and becoming a power user.">
+    
+    {/* Reading Progress Bar */}
+    <div id="progress-container" class="fixed top-16 left-0 w-full h-1 bg-gray-800 z-40">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-purple-500 w-0 transition-all duration-100 ease-out"></div>
+    </div>
+
+    {/* Table of Contents Slot */}
+    <TableOfContents slot="sidebar" items={tocItems} />
+
+    {/* Main Content */}
+    <div class="space-y-0 bg-gray-900/30 min-h-screen">
+        
+        <BlueprintHero />
+
+        {/* Part 1: The Problem */}
+        <PartSeparator id="part-1" partNumber="Part 1" title="The Problem" color="blue" />
+        <Frustration />
+        <TechnicalReality />
+
+        {/* Part 2: The Solution */}
+        <PartSeparator id="part-2" partNumber="Part 2" title="The Solution" color="blue" />
+        <TheSolution />
+        <CorePrinciple />
+
+        {/* Part 3: The Methodology */}
+        <PartSeparator id="part-3" partNumber="Part 3" title="The Methodology" color="purple" />
+        <Methodology />
+        <TechniquesLibrary />
+
+        {/* Part 4: Implementation & Proof */}
+        <PartSeparator id="part-4" partNumber="Part 4" title="Implementation & Proof" color="purple" />
+        <Implementation />
+        <RealExamples />
+
+        {/* Part 5: Course & Registration */}
+        <PartSeparator id="part-5" partNumber="Part 5" title="Course & Registration" color="green" />
+        <Instructor />
+        <CourseExperience />
+        <RegistrationContact />
+
+    </div>
+</BlueprintLayout>
+
+<script>
+    // Reading Progress Bar
+    const progressBar = document.getElementById('progress-bar');
+    
+    function updateProgress() {
+        if (!progressBar) return;
+        
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        
+        progressBar.style.width = scrolled + "%";
+    }
+
+    window.addEventListener('scroll', updateProgress);
+</script>

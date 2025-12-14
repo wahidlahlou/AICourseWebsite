@@ -1,0 +1,123 @@
+---
+interface Props {
+    lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+---
+
+<section id="implementation" class="pt-8 pb-16 md:pt-12 md:pb-24">
+    <div class="max-w-5xl w-full px-6 md:px-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+            4.1 Practical Implementation: Step-by-Step Startup Guide
+        </h2>
+
+        <p class="text-lg text-gray-300 mb-12">
+            Theory is useful, but execution is what matters. Here is exactly how to set up your environment and execute your first Context Engineering project.
+        </p>
+
+        {/* Phase 1: Setup */}
+        <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8 mb-12">
+            <h3 class="text-xl font-bold text-white mb-8 border-b border-gray-800 pb-4">
+                Phase 1: The Setup (One-Time)
+            </h3>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <ol class="space-y-6 list-decimal list-inside text-gray-300">
+                    <li class="pl-2">
+                        <strong class="text-blue-400">Create a Project Workspace</strong>
+                        <p class="text-sm text-gray-400 mt-1 ml-6">Use ChatGPT Projects or Claude Projects to create a dedicated container.</p>
+                    </li>
+                    <li class="pl-2">
+                        <strong class="text-blue-400">Write Master Instructions</strong>
+                        <p class="text-sm text-gray-400 mt-1 ml-6">Define global preferences, brand voice, and formatting rules.</p>
+                    </li>
+                    <li class="pl-2">
+                        <strong class="text-blue-400">Create "Virtual Agents"</strong>
+                        <p class="text-sm text-gray-400 mt-1 ml-6">Write specific instruction sets (artifacts) for different roles.</p>
+                    </li>
+                    <li class="pl-2">
+                        <strong class="text-blue-400">Load the Knowledge Base</strong>
+                        <p class="text-sm text-gray-400 mt-1 ml-6">Upload these artifacts to your Project instructions.</p>
+                    </li>
+                </ol>
+
+                {/* Virtual Agents Diagram */}
+                <div class="relative w-full h-64 bg-gray-900 border border-gray-800 rounded-xl overflow-hidden flex items-center justify-center">
+                    {/* Center Node */}
+                    <div class="z-20 w-24 h-24 bg-blue-600 rounded-full flex flex-col items-center justify-center text-center p-2 shadow-lg shadow-blue-500/20">
+                        <span class="text-white font-bold text-xs">PROJECT</span>
+                        <span class="text-[10px] text-blue-200">(Knowledge Base)</span>
+                    </div>
+
+                    {/* Satellites */}
+                    <div class="absolute top-4 left-1/2 -translate-x-1/2 bg-gray-800 px-3 py-1 rounded-full border border-gray-700 text-xs text-gray-300">Research Agent</div>
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-gray-800 px-3 py-1 rounded-full border border-gray-700 text-xs text-gray-300">Writing Agent</div>
+                    <div class="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-800 px-3 py-1 rounded-full border border-gray-700 text-xs text-gray-300">Task Mgr</div>
+                    <div class="absolute right-4 top-1/2 -translate-y-1/2 bg-gray-800 px-3 py-1 rounded-full border border-gray-700 text-xs text-gray-300">Reviewer</div>
+
+                    {/* Connecting Lines */}
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none stroke-gray-700 z-10">
+                        <line x1="50%" y1="50%" x2="50%" y2="20%" stroke-width="1" />
+                        <line x1="50%" y1="50%" x2="50%" y2="80%" stroke-width="1" />
+                        <line x1="50%" y1="50%" x2="20%" y2="50%" stroke-width="1" />
+                        <line x1="50%" y1="50%" x2="80%" y2="50%" stroke-width="1" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        {/* Phase 2: Execution */}
+        <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8 mb-12">
+             <h3 class="text-xl font-bold text-white mb-8 border-b border-gray-800 pb-4">
+                Phase 2: Execution (Per Task)
+            </h3>
+            
+            <div class="space-y-6">
+                {[
+                    { step: 1, title: "Start with Define", desc: "Create a 'Parameters Document' listing goal, audience, tone." },
+                    { step: 2, title: "Execute Research", desc: "Gather materials and ask AI to summarize them into a 'Research Artifact'." },
+                    { step: 3, title: "Build Structure", desc: "Generate a detailed outline with specific section objectives." },
+                    { step: 4, title: "Create Plan", desc: "CRITICAL: Decide memory strategy. 'Will this fit in one chat? Where do I split?'" },
+                    { step: 5, title: "Draft Systematically", desc: "Draft one section at a time. 'Using the Writing Agent instructions, draft Section 1...'" },
+                    { step: 6, title: "Refine", desc: "Iterate on specific sections. 'Critique Section 2 against our audience persona.'" }
+                ].map((item) => (
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gray-800 border border-gray-700 flex items-center justify-center font-bold text-sm text-gray-400">
+                            {item.step}
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium">{item.title}</h4>
+                            <p class="text-sm text-gray-400">{item.desc}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+
+        {/* Ongoing Practices */}
+        <div class="bg-blue-900/10 border-l-4 border-blue-500 p-6 rounded-r-lg">
+            <h4 class="text-lg font-bold text-white mb-4">Ongoing Practices</h4>
+            <ul class="grid md:grid-cols-2 gap-4 text-sm text-gray-300">
+                <li class="flex items-start gap-2">
+                    <span class="text-blue-500">•</span>
+                    Reference virtual agent instructions in every prompt.
+                </li>
+                 <li class="flex items-start gap-2">
+                    <span class="text-blue-500">•</span>
+                    Summarize before context gets full (know your limits).
+                </li>
+                 <li class="flex items-start gap-2">
+                    <span class="text-blue-500">•</span>
+                    Update memory artifacts as you progress.
+                </li>
+                 <li class="flex items-start gap-2">
+                    <span class="text-blue-500">•</span>
+                    Create new conversations when context shifts.
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+

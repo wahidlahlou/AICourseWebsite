@@ -1,0 +1,263 @@
+---
+interface TocItem {
+  id: string;
+  text: string;
+  subItems?: TocItem[];
+}
+
+interface Props {
+  items: TocItem[];
+  lang?: 'en' | 'fr';
+}
+
+const { items, lang = 'en' } = Astro.props;
+
+const title = lang === 'en' ? 'Table of Contents' : 'Table des Matières';
+---
+
+<nav class="toc-container text-sm">
+  <div class="mb-4 flex items-center justify-between lg:block">
+    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">{title}</h3>
+    
+    {/* Mobile Toggle Button */}
+    <button id="toc-mobile-toggle" class="lg:hidden text-gray-400 hover:text-white p-1">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    </button>
+  </div>
+
+  {/* Desktop / Mobile Drawer Content */}
+  <div id="toc-content" class="hidden lg:block">
+    <ul class="space-y-1 border-l border-gray-800">
+      {items.map((item) => (
+        <li class="toc-item-group">
+          <div class="flex items-center justify-between pr-2 group">
+              <a
+                href={`#${item.id}`}
+                class="toc-link block py-1 pl-4 border-l-2 border-transparent hover:border-gray-600 hover:text-blue-400 text-gray-400 transition-colors duration-200 flex-grow"
+                data-id={item.id}
+              >
+                {item.text}
+              </a>
+              {item.subItems && item.subItems.length > 0 && (
+                  <button class="toc-toggle text-gray-600 hover:text-white transition-colors p-1" aria-label="Toggle section">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 transform transition-transform duration-200 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                      </svg>
+                  </button>
+              )}
+          </div>
+          {item.subItems && item.subItems.length > 0 && (
+            <ul class="toc-sublist mt-1 space-y-1 overflow-hidden transition-all duration-300" style="max-height: 500px; opacity: 1;">
+              {item.subItems.map((subItem) => (
+                <li>
+                  <a
+                    href={`#${subItem.id}`}
+                    class="toc-link block py-1 pl-8 border-l-2 border-transparent hover:border-gray-600 hover:text-blue-400 text-gray-500 text-xs transition-colors duration-200"
+                    data-id={subItem.id}
+                  >
+                    {subItem.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* Mobile Drawer Backdrop */}
+  <div id="toc-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden opacity-0 transition-opacity duration-300"></div>
+
+  {/* Mobile Drawer */}
+  <div id="toc-drawer" class="fixed inset-y-0 right-0 w-72 bg-gray-900 border-l border-gray-800 z-50 transform translate-x-full transition-transform duration-300 lg:hidden overflow-y-auto p-4">
+    <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500">{title}</h3>
+        <button id="toc-close" class="text-gray-400 hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+    <ul class="space-y-3">
+        {items.map((item) => (
+          <li>
+            <a
+              href={`#${item.id}`}
+              class="toc-link-mobile block text-gray-300 hover:text-blue-400 transition-colors font-medium mb-2"
+              data-id={item.id}
+            >
+              {item.text}
+            </a>
+            {item.subItems && item.subItems.length > 0 && (
+              <ul class="ml-4 space-y-2 border-l border-gray-800 pl-4">
+                {item.subItems.map((subItem) => (
+                  <li>
+                    <a
+                      href={`#${subItem.id}`}
+                      class="toc-link-mobile block text-sm text-gray-400 hover:text-blue-400 transition-colors"
+                      data-id={subItem.id}
+                    >
+                      {subItem.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // --- Mobile Toggle Logic ---
+    const toggleBtn = document.getElementById('toc-mobile-toggle');
+    const closeBtn = document.getElementById('toc-close');
+    const drawer = document.getElementById('toc-drawer');
+    const backdrop = document.getElementById('toc-backdrop');
+    const mobileLinks = document.querySelectorAll('.toc-link-mobile');
+
+    function openDrawer() {
+        if (drawer && backdrop) {
+            drawer.classList.remove('translate-x-full');
+            backdrop.classList.remove('hidden');
+            // Trigger reflow for opacity transition
+            void backdrop.offsetWidth; 
+            backdrop.classList.remove('opacity-0');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeDrawer() {
+        if (drawer && backdrop) {
+            drawer.classList.add('translate-x-full');
+            backdrop.classList.add('opacity-0');
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+    }
+
+    if (toggleBtn) toggleBtn.addEventListener('click', openDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+    
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', closeDrawer);
+    });
+
+    // --- Collapsible Logic ---
+    const toggles = document.querySelectorAll('.toc-toggle');
+    
+    function toggleSection(btn: Element, expand: boolean | null = null) {
+        const icon = btn.querySelector('svg');
+        const sublist = btn.closest('li')?.querySelector('.toc-sublist') as HTMLElement;
+        
+        if (!sublist) return;
+
+        // Check if expanded: either has rotate-180 on icon or maxHeight is not 0
+        const isExpanded = icon?.classList.contains('rotate-180') || 
+                          (sublist.style.maxHeight !== '0px' && sublist.style.maxHeight !== '');
+        const shouldExpand = expand === null ? !isExpanded : expand;
+
+        if (shouldExpand) {
+            sublist.style.maxHeight = sublist.scrollHeight + 'px';
+            sublist.style.opacity = '1';
+            icon?.classList.add('rotate-180');
+        } else {
+            sublist.style.maxHeight = '0px';
+            sublist.style.opacity = '0';
+            icon?.classList.remove('rotate-180');
+        }
+    }
+
+    toggles.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSection(btn);
+        });
+    });
+
+    // --- Scroll Spy Logic ---
+    const headings = Array.from(document.querySelectorAll('section[id], div[id^="part-"]')); // Match sections and part- divs
+    const tocLinks = document.querySelectorAll('.toc-link');
+    
+    function updateActiveLink() {
+       let currentId = '';
+       const scrollY = window.scrollY;
+       const headerOffset = 100; // Offset for fixed header
+       
+       // Find the section currently in view
+       for (const heading of headings) {
+           const element = heading as HTMLElement;
+           const top = element.offsetTop - headerOffset - 20;
+           const bottom = top + element.offsetHeight;
+
+           if (scrollY >= top && scrollY < bottom) {
+               currentId = element.id;
+           }
+       }
+
+       // If at bottom of page, highlight last item
+       if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+           if (headings.length > 0) {
+               currentId = headings[headings.length - 1].id;
+           }
+       }
+
+       tocLinks.forEach(link => {
+           const linkEl = link as HTMLAnchorElement;
+           const id = linkEl.dataset.id;
+           const parentLi = linkEl.closest('.toc-item-group');
+           
+           if (id === currentId) {
+               // Active Style
+               linkEl.classList.add('border-blue-500', 'text-blue-400', 'font-medium');
+               linkEl.classList.remove('border-transparent', 'text-gray-400', 'text-gray-500');
+               
+               // Expand parent if this is a sub-item
+               const parentSublist = linkEl.closest('.toc-sublist');
+               if (parentSublist) {
+                   const toggleBtn = parentSublist.closest('li')?.querySelector('.toc-toggle');
+                   if (toggleBtn) toggleSection(toggleBtn, true);
+               } 
+               // Or if this is a parent item, expand it
+               else if (parentLi) {
+                   const toggleBtn = parentLi.querySelector('.toc-toggle');
+                   if (toggleBtn) toggleSection(toggleBtn, true);
+               }
+
+           } else {
+               // Inactive Style
+               linkEl.classList.remove('border-blue-500', 'text-blue-400', 'font-medium');
+               linkEl.classList.add('border-transparent');
+               if (linkEl.classList.contains('pl-8')) {
+                    linkEl.classList.add('text-gray-500');
+               } else {
+                    linkEl.classList.add('text-gray-400');
+               }
+           }
+       });
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                updateActiveLink();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+    
+    // Initial check
+    setTimeout(updateActiveLink, 100);
+  });
+</script>

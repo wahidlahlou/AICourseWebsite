@@ -1,0 +1,153 @@
+---
+interface Props {
+    lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+---
+
+<section id="technical-reality" class="py-16 md:py-24 border-t border-gray-800">
+    <div class="max-w-5xl w-full px-6 md:px-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+            1.2 The Technical Reality: Why Context Window Changes Everything
+        </h2>
+        
+        <div class="bg-gray-900/30 border border-gray-800 rounded-xl p-8 mb-12">
+            <p class="text-xl text-blue-300 font-semibold mb-4">
+                START HERE: The context window is the single most important concept for understanding AI.
+            </p>
+            <p class="text-gray-300 leading-relaxed">
+                Most people think AI "learns" from their conversation. It doesn't. It has a limited working memory called the <strong>Context Window</strong>. Once that memory is full, every new word forces the AI to "forget" something from the beginning.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+            <div>
+                <h3 class="text-xl font-bold text-white mb-6">Why This Matters More Than Anything</h3>
+                <ul class="space-y-4">
+                    {[
+                        "Every word you input consumes your budget.",
+                        "Every word AI outputs consumes your budget.",
+                        "When the budget is full, the AI physically deletes the earliest parts of your conversation.",
+                        "This is why drift happens—it's not random, it's mathematical.",
+                        "Your brilliant instructions from Turn 1 are literally gone by Turn 10."
+                    ].map(item => (
+                        <li class="flex items-start gap-3 text-gray-400">
+                            <svg class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>{item}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            
+            {/* Bucket Visualization */}
+            <div class="flex flex-col items-center justify-center p-8 bg-gray-900/50 rounded-xl border border-gray-800">
+                <div class="relative w-40 h-56 border-4 border-gray-600 border-t-0 rounded-b-xl mb-4 bg-gray-900/80 backdrop-blur-sm overflow-hidden shadow-inner">
+                    {/* Water Level */}
+                    <div class="absolute bottom-0 left-0 w-full h-[85%] bg-blue-500/30 border-t border-blue-400/50 transition-all duration-1000 ease-in-out group-hover:h-[95%]">
+                        <div class="absolute top-0 w-full h-2 bg-blue-400/20 blur-sm animate-pulse"></div>
+                    </div>
+                    
+                    {/* Floating 'Tokens' */}
+                    <div class="absolute inset-0 p-4 flex flex-col justify-end gap-1 opacity-50">
+                        <div class="h-1 w-full bg-white/10 rounded"></div>
+                        <div class="h-1 w-3/4 bg-white/10 rounded"></div>
+                        <div class="h-1 w-full bg-white/10 rounded"></div>
+                        <div class="h-1 w-1/2 bg-white/10 rounded"></div>
+                         <div class="h-1 w-full bg-white/10 rounded"></div>
+                         <div class="h-1 w-2/3 bg-white/10 rounded"></div>
+                    </div>
+                    
+                    {/* Overflow Warning */}
+                    <div class="absolute top-2 right-2 text-red-500 text-xs font-bold animate-pulse">Full!</div>
+                </div>
+                <p class="text-sm text-gray-500 text-center">
+                    <strong>The Context Window</strong><br/>
+                    (Your Budget)
+                </p>
+            </div>
+        </div>
+
+        {/* Current Limits Table */}
+        <div class="mb-16">
+             <h3 class="text-xl font-bold text-white mb-6">Current Reality (2025)</h3>
+             <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-gray-700">
+                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">Model</th>
+                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">Context Window</th>
+                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">Approx. Words</th>
+                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">Practical Capacity</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300">
+                        <tr class="border-b border-gray-800 bg-gray-900/20">
+                            <td class="p-4 font-semibold text-white">ChatGPT-4</td>
+                            <td class="p-4">128,000 tokens</td>
+                            <td class="p-4">~96,000 words</td>
+                            <td class="p-4 text-sm text-gray-400">Can read a book, but gets "lazy" with reasoning.</td>
+                        </tr>
+                        <tr class="border-b border-gray-800 bg-gray-900/20">
+                            <td class="p-4 font-semibold text-white">Claude 3.5 Sonnet</td>
+                            <td class="p-4">200,000 tokens</td>
+                            <td class="p-4">~150,000 words</td>
+                            <td class="p-4 text-sm text-gray-400">Excellent recall, effectively a medium novel.</td>
+                        </tr>
+                    </tbody>
+                </table>
+             </div>
+             <p class="mt-4 text-sm text-gray-500 italic">
+                 *Note: "Tokens" are roughly 4 characters (or 0.75 words). Think of them as the currency you pay for memory.
+             </p>
+        </div>
+
+        {/* Drift Diagram */}
+        <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8">
+            <h3 class="text-xl font-bold text-white mb-8 text-center">The "Drift" Effect: Why Quality Degrades</h3>
+            
+            <div class="relative h-64 w-full max-w-2xl mx-auto border-l border-b border-gray-700 p-4">
+                 {/* Y Axis Label */}
+                <div class="absolute -left-10 top-1/2 -rotate-90 text-sm text-gray-500">Output Quality</div>
+                {/* X Axis Label */}
+                <div class="absolute bottom-[-30px] left-1/2 -translate-x-1/2 text-sm text-gray-500">Conversation Turns</div>
+
+                {/* Graph Line (SVG) */}
+                <svg class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" preserveAspectRatio="none">
+                    {/* Curve: Starts high, dips slightly, then crashes */}
+                    <path d="M 20,20 Q 150,20 250,80 T 550,220" fill="none" stroke="#3B82F6" stroke-width="3" />
+                    
+                    {/* Points */}
+                    <circle cx="20" cy="20" r="4" fill="#3B82F6" />
+                    <circle cx="550" cy="220" r="4" fill="#EF4444" />
+                    
+                    {/* Annotations */}
+                    <text x="30" y="20" fill="white" font-size="12" class="bg-gray-900">Turn 1: Crisp, accurate</text>
+                    <text x="300" y="80" fill="#9CA3AF" font-size="12">Context getting diluted...</text>
+                    <text x="400" y="210" fill="#EF4444" font-size="12">Turn 10: Hallucinating / Generic</text>
+                </svg>
+            </div>
+            
+            <div class="mt-8 text-center max-w-2xl mx-auto">
+                 <p class="text-gray-300">
+                    <strong>The Revelation:</strong> Understanding this single concept explains every frustration you've had. The AI isn't being "stupid"—it's running out of RAM.
+                 </p>
+            </div>
+        </div>
+
+        {/* How LLMs Work (Brief) */}
+        <div class="mt-16 p-6 bg-blue-900/10 border border-blue-900/30 rounded-lg">
+            <h4 class="text-lg font-bold text-blue-300 mb-2">Technical Note: How LLMs Actually Think</h4>
+            <p class="text-sm text-gray-400 leading-relaxed">
+                Large Language Models are <strong>statistical prediction engines</strong>. They don't "know" facts; they predict the most likely next word based on patterns.
+                <br/><br/>
+                <em>Example: "The capital of France is ___" -> Prediction: "Paris" (99.9% probability).</em>
+                <br/><br/>
+                This means when context is lost, the "patterns" become weaker, and the predictions (your output) become generic or wrong.
+            </p>
+        </div>
+    </div>
+</section>
+
