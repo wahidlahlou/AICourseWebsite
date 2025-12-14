@@ -11,10 +11,11 @@ const { lang = 'en' } = Astro.props;
 const content = {
   en: {
     headline: {
-      part1: "Master the Methodology That Makes AI",
-      part2: "Predictable and Powerful"
+      part1: "Master the Methodology",
+      part2: "That Makes",
+      part3: "AI Predictable and Powerful"
     },
-    description: "This isn't another \"AI overview\" course. You'll learn the fundamental principles of **Context Engineering** - systematically structuring information so LLMs can process it effectively. We cover next token prediction, context windows, and advanced retrieval strategies so you can apply AI to any complex task in your field.",
+    description: "This isn't another \"AI overview\" course. You'll learn the fundamental principles of <span class=\"text-gradient\">Context Engineering</span>, systematically structuring information so LLMs can process it effectively. We cover next token prediction, context windows, and advanced retrieval strategies so you can apply AI to any complex task in your field.",
     others: {
       title: "Other AI Courses",
       points: [
@@ -37,10 +38,11 @@ const content = {
   },
   fr: {
     headline: {
-      part1: "Maîtrisez la Méthodologie qui rend l'IA",
-      part2: "Prévisible et Puissante"
+      part1: "Maîtrisez la Méthodologie qui rend",
+      part2: "l'IA",
+      part3: "Prévisible et Puissante"
     },
-    description: "Ce n'est pas un autre cours \"survol de l'IA\". Vous apprendrez les principes fondamentaux du **Context Engineering** - structurer systématiquement l'information pour que les LLMs la traitent efficacement. Nous couvrons la prédiction de tokens, les fenêtres de contexte et les stratégies avancées pour appliquer l'IA à toute tâche complexe.",
+    description: "Ce n'est pas un autre cours \"survol de l'IA\". Vous apprendrez les principes fondamentaux du <span class=\"text-gradient\">Context Engineering</span> - structurer systématiquement l'information pour que les LLMs la traitent efficacement. Nous couvrons la prédiction de tokens, les fenêtres de contexte et les stratégies avancées pour appliquer l'IA à toute tâche complexe.",
     others: {
       title: "Autres Cours IA",
       points: [
@@ -68,12 +70,12 @@ const t = content[lang];
 
 <Section class="bg-gray-900/30 relative overflow-hidden">
 
-  <div class="text-center max-w-3xl mx-auto mb-16 relative z-10">
+  <div class="text-center max-w-4xl mx-auto mb-16 relative z-10">
     <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
-      {t.headline.part1} <span class="text-gradient">{t.headline.part2}</span>
+      {t.headline.part1} <br />
+      {t.headline.part2} <span class="text-gradient">{t.headline.part3}</span>
     </h2>
-    <p class="text-lg text-gray-400">
-      {t.description}
+    <p class="text-lg text-gray-400" set:html={t.description}>
     </p>
   </div>
 
