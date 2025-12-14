@@ -86,3 +86,5 @@
 - [x] Content: Remove name from contact section.
 - [x] Asset: Create better Logo (SVG).
 
+### 12. Blueprint Lead Magnet Page
+- [ ] **See detailed breakdown:** `.tasks/blueprint.md`
