@@ -1,0 +1,109 @@
+---
+interface Props {
+    lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const t = lang === 'fr'
+  ? {
+      title: "1.3 Comment fonctionnent les LLMs",
+      intro: "Pour maîtriser l’outil, il faut comprendre le mécanisme. Les Large Language Models (LLMs) ne « pensent » pas comme les humains ; ils calculent comme des machines.",
+      p1Title: "1. Le moteur de prédiction",
+      p1Body: "Les LLMs sont probabilistes, pas déterministes. Ils n’ont pas une base de « faits » ; ils ont une carte de « probabilités ». Quand vous posez une question, ils ne cherchent pas la réponse : ils prédisent le mot le plus probable.",
+      p1Example: 'Entrée : "La capitale de la France est" → Prédiction : "Paris" (99,9%)',
+      p2Title: "2. Des tokens, pas des mots",
+      p2Body: "Les modèles ne lisent pas des mots mais des « tokens » — des morceaux de caractères. « Contexte » peut être un token, « Ingénierie » peut en être deux. Votre budget (fenêtre de contexte) est compté en tokens.",
+      p3Title: "3. Le mécanisme d’attention",
+      p3Body: 'C’est le « cerveau » de l’opération. Pour générer un mot, le modèle « regarde en arrière » ce qui a été dit pour décider ce qui est pertinent.',
+      attentionNote: "Le modèle « accorde de l’attention » fortement à « chat » pour prédire « tapis ».",
+      whyTitle: "Pourquoi ça échoue sans Context Engineering",
+      whyBody: "Quand la conversation s’allonge, l’Attention se dilue. Le modèle ne sait plus quels tokens sont importants. En structurant votre contexte (Context Engineering), vous lui dites explicitement : « Regarde ici, c’est important. »"
+    }
+  : {
+      title: "1.3 How LLMs Actually Work",
+      intro: "To master the tool, you must understand the mechanism. Large Language Models (LLMs) do not \"think\" like humans; they calculate like machines.",
+      p1Title: "1. The Prediction Engine",
+      p1Body: "LLMs are probabilistic, not deterministic. They don't have a database of \"facts\"; they have a map of \"probabilities.\" When you ask a question, it doesn't look up the answer; it predicts the statistically most likely next word.",
+      p1Example: 'Input: "The capital of France is" -> Prediction: "Paris" (99.9%)',
+      p2Title: "2. Tokens, Not Words",
+      p2Body: "Models don't read words; they read \"tokens\"—chunks of characters. The word \"Context\" might be one token, but \"Engineering\" might be two. This matters because your budget (Context Window) is measured in tokens.",
+      p3Title: "3. The Attention Mechanism",
+      p3Body: "This is the \"brain\" of the operation. When generating a word, the model \"looks back\" at the previous content to decide what is relevant.",
+      attentionNote: 'The model "attends" strongly to "cat" to predict "mat".',
+      whyTitle: "Why This Fails Without Context Engineering",
+      whyBody: "As the conversation gets longer, the \"Attention\" gets diluted. The model struggles to know which previous tokens are important. By structuring your context (Context Engineering), you explicitly tell the Attention Mechanism: \"Look here, this is important.\""
+    };
+---
+
+<section id="how-llms-work" class="pt-8 pb-16 md:pt-12 md:pb-24 border-t border-gray-800">
+    <div class="max-w-5xl w-full px-6 md:px-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
+            {t.title}
+        </h2>
+
+        <p class="text-lg text-gray-300 mb-12">
+            {t.intro}
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="space-y-8">
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">{t.p1Title}</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        {t.p1Body}
+                    </p>
+                    <div class="mt-4 p-4 bg-gray-950 rounded border border-gray-800 font-mono text-xs text-gray-300">
+                        {t.p1Example}
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">{t.p2Title}</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        {t.p2Body}
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8">
+                <h3 class="text-xl font-bold text-white mb-6">{t.p3Title}</h3>
+                <p class="text-gray-400 leading-relaxed text-sm mb-6">
+                    {t.p3Body}
+                </p>
+
+                <div class="relative h-40 w-full border border-gray-700 rounded-lg bg-gray-950 p-4 flex flex-col justify-center gap-2">
+                    {/* Visualizing Attention */}
+                    <div class="flex justify-between text-xs text-gray-500 mb-2">
+                        <span>Input Sequence</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="px-2 py-1 bg-gray-800 rounded text-gray-400 text-xs">The</span>
+                        <span class="px-2 py-1 bg-blue-900/30 border border-blue-500/50 rounded text-blue-300 text-xs shadow-[0_0_10px_rgba(59,130,246,0.5)]">cat</span>
+                        <span class="px-2 py-1 bg-gray-800 rounded text-gray-400 text-xs">sat</span>
+                        <span class="px-2 py-1 bg-gray-800 rounded text-gray-400 text-xs">on</span>
+                        <span class="px-2 py-1 bg-gray-800 rounded text-gray-400 text-xs">the</span>
+                        <span class="px-2 py-1 bg-purple-900/30 border border-purple-500/50 rounded text-purple-300 text-xs animate-pulse">???</span>
+                    </div>
+                    
+                    {/* Connection Lines (Simulated) */}
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none">
+                        <path d="M 60,65 Q 120,30 220,65" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4 4" opacity="0.5" />
+                    </svg>
+                    
+                    <div class="mt-4 text-center text-xs text-gray-500">
+                        {t.attentionNote}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 p-6 bg-yellow-900/10 border-l-4 border-yellow-500 rounded-r-lg">
+            <h4 class="text-lg font-bold text-white mb-2">{t.whyTitle}</h4>
+            <p class="text-gray-300 text-sm">
+                {t.whyBody}
+            </p>
+        </div>
+    </div>
+</section>
+

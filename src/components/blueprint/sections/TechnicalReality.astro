@@ -4,34 +4,77 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const isFr = lang === 'fr';
+
+const t = lang === 'fr'
+  ? {
+      title: "1.2 La réalité technique : pourquoi la fenêtre de contexte change tout",
+      leadTitle: "COMMENCEZ ICI : la fenêtre de contexte est le concept le plus important pour comprendre l’IA.",
+      leadBody: "La plupart des gens pensent que l’IA « apprend » de la conversation. Faux. Elle a une mémoire de travail limitée appelée « fenêtre de contexte ». Une fois pleine, chaque nouveau mot force l’IA à « oublier » quelque chose du début.",
+      whyTitle: "Pourquoi c’est plus important que tout",
+      bullets: [
+        "Chaque mot que vous saisissez consomme votre budget.",
+        "Chaque mot que l’IA génère consomme votre budget.",
+        "Quand le budget est plein, l’IA efface physiquement le début de la conversation.",
+        "C’est la cause de la dérive : ce n’est pas du hasard, c’est mathématique.",
+        "Vos consignes brillantes au tour 1 sont littéralement effacées au tour 10."
+      ],
+      tableTitle: "Réalité actuelle (2025)",
+      thModel: "Modèle",
+      thWindow: "Fenêtre de contexte",
+      thWords: "≈ Mots",
+      thCapacity: "Capacité pratique",
+      rowGptDesc: "Capacité massive et raisonnement renforcé.",
+      rowClaudeDesc: "Mémoire étendue + autonomie (Sonnet 4.5), efficace sur des projets longs.",
+      tokenNote: "*Note : un « token » ≈ 4 caractères (~0,75 mot). Pensez-y comme la monnaie de la mémoire.",
+      driftTitle: "L’effet de dérive : pourquoi la qualité se dégrade",
+      driftRevelation: "La révélation : comprendre ce concept explique toutes vos frustrations. L’IA n’est pas « stupide » — elle manque de RAM."
+    }
+  : {
+      title: "1.2 The Technical Reality: Why Context Window Changes Everything",
+      leadTitle: "START HERE: The context window is the single most important concept for understanding AI.",
+      leadBody: "Most people think AI \"learns\" from their conversation. It doesn't. It has a limited working memory called the Context Window. Once that memory is full, every new word forces the AI to \"forget\" something from the beginning.",
+      whyTitle: "Why This Matters More Than Anything",
+      bullets: [
+        "Every word you input consumes your budget.",
+        "Every word AI outputs consumes your budget.",
+        "When the budget is full, the AI physically deletes the earliest parts of your conversation.",
+        "This is why drift happens—it's not random, it's mathematical.",
+        "Your brilliant instructions from Turn 1 are literally gone by Turn 10."
+      ],
+      tableTitle: "Current Reality (2025)",
+      thModel: "Model",
+      thWindow: "Context Window",
+      thWords: "Approx. Words",
+      thCapacity: "Practical Capacity",
+      rowGptDesc: "Massive context with enhanced reasoning capabilities.",
+      rowClaudeDesc: "Extended memory + autonomy (Sonnet 4.5), strong on long projects.",
+      tokenNote: "*Note: \"Tokens\" are roughly 4 characters (or 0.75 words). Think of them as the currency you pay for memory.",
+      driftTitle: "The \"Drift\" Effect: Why Quality Degrades",
+      driftRevelation: "The Revelation: Understanding this single concept explains every frustration you've had. The AI isn't being \"stupid\"—it's running out of RAM."
+    };
 ---
 
 <section id="technical-reality" class="py-16 md:py-24 border-t border-gray-800">
     <div class="max-w-5xl w-full px-6 md:px-12">
         <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
-            1.2 The Technical Reality: Why Context Window Changes Everything
+            {t.title}
         </h2>
         
         <div class="bg-gray-900/30 border border-gray-800 rounded-xl p-8 mb-12">
             <p class="text-xl text-blue-300 font-semibold mb-4">
-                START HERE: The context window is the single most important concept for understanding AI.
+                {t.leadTitle}
             </p>
             <p class="text-gray-300 leading-relaxed">
-                Most people think AI "learns" from their conversation. It doesn't. It has a limited working memory called the <strong>Context Window</strong>. Once that memory is full, every new word forces the AI to "forget" something from the beginning.
+                {t.leadBody}
             </p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div>
-                <h3 class="text-xl font-bold text-white mb-6">Why This Matters More Than Anything</h3>
+                <h3 class="text-xl font-bold text-white mb-6">{t.whyTitle}</h3>
                 <ul class="space-y-4">
-                    {[
-                        "Every word you input consumes your budget.",
-                        "Every word AI outputs consumes your budget.",
-                        "When the budget is full, the AI physically deletes the earliest parts of your conversation.",
-                        "This is why drift happens—it's not random, it's mathematical.",
-                        "Your brilliant instructions from Turn 1 are literally gone by Turn 10."
-                    ].map(item => (
+                    {t.bullets.map(item => (
                         <li class="flex items-start gap-3 text-gray-400">
                             <svg class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -64,55 +107,55 @@ const { lang = 'en' } = Astro.props;
                     <div class="absolute top-2 right-2 text-red-500 text-xs font-bold animate-pulse">Full!</div>
                 </div>
                 <p class="text-sm text-gray-500 text-center">
-                    <strong>The Context Window</strong><br/>
-                    (Your Budget)
+                    <strong>{isFr ? 'La fenêtre de contexte' : 'The Context Window'}</strong><br/>
+                    {isFr ? '(Votre budget)' : '(Your Budget)'}
                 </p>
             </div>
         </div>
 
         {/* Current Limits Table */}
         <div class="mb-16">
-             <h3 class="text-xl font-bold text-white mb-6">Current Reality (2025)</h3>
+             <h3 class="text-xl font-bold text-white mb-6">{t.tableTitle}</h3>
              <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b border-gray-700">
-                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">Model</th>
-                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">Context Window</th>
-                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">Approx. Words</th>
-                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">Practical Capacity</th>
+                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">{t.thModel}</th>
+                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">{t.thWindow}</th>
+                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">{t.thWords}</th>
+                            <th class="p-4 text-gray-400 font-medium uppercase text-sm">{t.thCapacity}</th>
                         </tr>
                     </thead>
                     <tbody class="text-gray-300">
-                        <tr class="border-b border-gray-800 bg-gray-900/20">
-                            <td class="p-4 font-semibold text-white">ChatGPT-4</td>
-                            <td class="p-4">128,000 tokens</td>
-                            <td class="p-4">~96,000 words</td>
-                            <td class="p-4 text-sm text-gray-400">Can read a book, but gets "lazy" with reasoning.</td>
+                        <tr class="border-b border-gray-800 bg-blue-900/10">
+                            <td class="p-4 font-semibold text-blue-300">GPT-5.2</td>
+                            <td class="p-4">~500,000+ tokens</td>
+                            <td class="p-4">~375,000+ words</td>
+                            <td class="p-4 text-sm text-gray-400">{t.rowGptDesc}</td>
                         </tr>
                         <tr class="border-b border-gray-800 bg-gray-900/20">
-                            <td class="p-4 font-semibold text-white">Claude 3.5 Sonnet</td>
+                            <td class="p-4 font-semibold text-white">Claude Sonnet 4.5</td>
                             <td class="p-4">200,000 tokens</td>
                             <td class="p-4">~150,000 words</td>
-                            <td class="p-4 text-sm text-gray-400">Excellent recall, effectively a medium novel.</td>
+                            <td class="p-4 text-sm text-gray-400">{t.rowClaudeDesc}</td>
                         </tr>
                     </tbody>
                 </table>
              </div>
              <p class="mt-4 text-sm text-gray-500 italic">
-                 *Note: "Tokens" are roughly 4 characters (or 0.75 words). Think of them as the currency you pay for memory.
+                 {t.tokenNote}
              </p>
         </div>
 
         {/* Drift Diagram */}
         <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8">
-            <h3 class="text-xl font-bold text-white mb-8 text-center">The "Drift" Effect: Why Quality Degrades</h3>
+            <h3 class="text-xl font-bold text-white mb-8 text-center">{t.driftTitle}</h3>
             
             <div class="relative h-64 w-full max-w-2xl mx-auto border-l border-b border-gray-700 p-4">
                  {/* Y Axis Label */}
-                <div class="absolute -left-10 top-1/2 -rotate-90 text-sm text-gray-500">Output Quality</div>
+                <div class="absolute -left-10 top-1/2 -rotate-90 text-sm text-gray-500">{isFr ? 'Qualité de sortie' : 'Output Quality'}</div>
                 {/* X Axis Label */}
-                <div class="absolute bottom-[-30px] left-1/2 -translate-x-1/2 text-sm text-gray-500">Conversation Turns</div>
+                <div class="absolute bottom-[-30px] left-1/2 -translate-x-1/2 text-sm text-gray-500">{isFr ? 'Tours de conversation' : 'Conversation Turns'}</div>
 
                 {/* Graph Line (SVG) */}
                 <svg class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" preserveAspectRatio="none">
@@ -132,21 +175,9 @@ const { lang = 'en' } = Astro.props;
             
             <div class="mt-8 text-center max-w-2xl mx-auto">
                  <p class="text-gray-300">
-                    <strong>The Revelation:</strong> Understanding this single concept explains every frustration you've had. The AI isn't being "stupid"—it's running out of RAM.
+                    <strong>{lang === 'fr' ? 'La révélation :' : 'The Revelation:'}</strong> {t.driftRevelation}
                  </p>
             </div>
-        </div>
-
-        {/* How LLMs Work (Brief) */}
-        <div class="mt-16 p-6 bg-blue-900/10 border border-blue-900/30 rounded-lg">
-            <h4 class="text-lg font-bold text-blue-300 mb-2">Technical Note: How LLMs Actually Think</h4>
-            <p class="text-sm text-gray-400 leading-relaxed">
-                Large Language Models are <strong>statistical prediction engines</strong>. They don't "know" facts; they predict the most likely next word based on patterns.
-                <br/><br/>
-                <em>Example: "The capital of France is ___" -> Prediction: "Paris" (99.9% probability).</em>
-                <br/><br/>
-                This means when context is lost, the "patterns" become weaker, and the predictions (your output) become generic or wrong.
-            </p>
         </div>
     </div>
 </section>

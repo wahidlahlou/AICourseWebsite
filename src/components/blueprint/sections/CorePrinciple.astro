@@ -4,35 +4,64 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const t = lang === 'fr'
+  ? {
+      title: '2.2 Principe clé : Préparation avant l’exécution',
+      kicker: 'Arrêtez d’improviser, commencez à engineer.',
+      devMindset: 'C’est l’état d’esprit développeur : Planifier le système, puis exécuter le système.',
+      risk: 'Quand vous improvisez avec l’IA, vous jouez avec votre budget de contexte. En vous préparant, vous investissez du temps en amont pour en gagner énormément (et préserver votre sérénité) à l’exécution.',
+      timeLabel: 'Comparaison d’investissement temps',
+      improvisedLabel: 'Approche improvisée',
+      improvisedTotal: 'Total : 4 heures',
+      engineeredLabel: 'Approche conçue',
+      engineeredTotal: 'Total : 1,5 heure',
+      higherCost: '*Coût initial plus élevé, temps total largement réduit.',
+      roiTitle: 'Le ROI de l’investissement initial',
+      roiBody: 'Pour un simple email, l’improvisation peut suffire. Pour une proposition de 20 pages, elle garantit l’échec. Le cadre de Context Engineering rend le complexe possible en déplaçant la charge vers la Phase de Préparation, là où elle doit être.',
+    }
+  : {
+      title: '2.2 Core Principle: Preparation Before Implementation',
+      kicker: 'Stop improvising, start engineering.',
+      devMindset: 'This is the Developer Mindset: Plan the system, then execute the system.',
+      risk: 'When you improvise with AI, you are gambling with your context budget. When you prepare, you invest time upfront to save massive amounts of time (and sanity) during execution.',
+      timeLabel: 'Time Investment Comparison',
+      improvisedLabel: 'Improvised Approach',
+      improvisedTotal: 'Total: 4 hours',
+      engineeredLabel: 'Engineered Approach',
+      engineeredTotal: 'Total: 1.5 hours',
+      higherCost: '*Higher upfront cost, drastically lower total time.',
+      roiTitle: 'The ROI of Upfront Investment',
+      roiBody: 'For a single email, improvisation works. For a 20-page proposal, improvisation guarantees failure. The Context Engineering framework makes the complex possible by shifting the workload to the Preparation Phase, where it belongs.',
+    };
 ---
 
 <section id="principle" class="py-16 md:py-24 border-t border-gray-800">
     <div class="max-w-5xl w-full px-6 md:px-12">
         <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
-            2.2 Core Principle: Preparation Before Implementation
+            {t.title}
         </h2>
         
         <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div>
                 <p class="text-xl text-blue-300 font-semibold mb-6">
-                    Stop improvising, start engineering.
+                    {t.kicker}
                 </p>
                 <p class="text-gray-300 mb-6 leading-relaxed">
-                    This is the Developer Mindset: <strong>Plan the system, then execute the system.</strong>
+                    {t.devMindset}
                 </p>
                 <p class="text-gray-400 leading-relaxed">
-                    When you improvise with AI, you are gambling with your context budget. When you prepare, you invest time upfront to save massive amounts of time (and sanity) during execution.
+                    {t.risk}
                 </p>
             </div>
 
             <div class="bg-gray-900/50 p-6 rounded-xl border border-gray-800">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500 mb-6 text-center">Time Investment Comparison</h3>
+                <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500 mb-6 text-center">{t.timeLabel}</h3>
                 
                 {/* Improvised Timeline */}
                 <div class="mb-6">
                     <div class="flex justify-between text-xs text-gray-500 mb-1">
-                        <span>Improvised Approach</span>
-                        <span class="text-red-400">Total: 4 hours</span>
+                        <span>{t.improvisedLabel}</span>
+                        <span class="text-red-400">{t.improvisedTotal}</span>
                     </div>
                     <div class="flex h-8 w-full rounded-md overflow-hidden">
                         <div class="w-[10%] bg-gray-700 flex items-center justify-center text-[10px] text-white">Prep</div>
@@ -44,24 +73,24 @@ const { lang = 'en' } = Astro.props;
                 {/* Engineered Timeline */}
                 <div>
                     <div class="flex justify-between text-xs text-gray-500 mb-1">
-                        <span>Engineered Approach</span>
-                        <span class="text-green-400">Total: 1.5 hours</span>
+                        <span>{t.engineeredLabel}</span>
+                        <span class="text-green-400">{t.engineeredTotal}</span>
                     </div>
                     <div class="flex h-8 w-[40%] rounded-md overflow-hidden shadow-[0_0_15px_rgba(34,197,94,0.2)]">
                          <div class="w-[60%] bg-blue-600 flex items-center justify-center text-[10px] text-white">Preparation</div>
                          <div class="w-[40%] bg-green-500 flex items-center justify-center text-[10px] text-white">Exec</div>
                     </div>
                     <p class="text-xs text-green-400 mt-2 italic">
-                        *Higher upfront cost, drastically lower total time.
+                        {t.higherCost}
                     </p>
                 </div>
             </div>
         </div>
 
         <div class="bg-blue-900/10 border-l-4 border-blue-500 p-6 rounded-r-lg">
-            <h4 class="text-lg font-bold text-white mb-2">The ROI of Upfront Investment</h4>
+            <h4 class="text-lg font-bold text-white mb-2">{t.roiTitle}</h4>
             <p class="text-gray-300">
-                For a single email, improvisation works. For a 20-page proposal, improvisation guarantees failure. The Context Engineering framework makes the complex possible by shifting the workload to the <strong>Preparation Phase</strong>, where it belongs.
+                {t.roiBody}
             </p>
         </div>
     </div>

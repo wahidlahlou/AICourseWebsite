@@ -6,23 +6,99 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+
+const t = lang === 'fr'
+  ? {
+      title: "1.1 La frustration que vous vivez",
+      intro: "Si vous utilisez l’IA au travail, vous connaissez ce cycle agaçant. Il commence par un « moment magique » — la première fois où vous voyez ce qu’elle peut faire — mais se dégrade vite en une bataille pour obtenir un minimum de qualité.",
+      cycleTitle: "Le cycle de la frustration avec l’IA",
+      cycle1: "Excitation",
+      cycle1sub: "\"Ça va tout changer !\"",
+      cycle2: "Déception",
+      cycle2sub: "\"Pourquoi elle oublie ?\"",
+      cycle3: "Abandon",
+      cycle3sub: "\"Je vais l’écrire moi-même.\"",
+      cycleFooter: "...jusqu’au prochain « modèle révolutionnaire », et le cycle recommence.",
+      frustrationsTitle: "Frustrations concrètes",
+      frustrations: [
+        "Passer 30 minutes à écrire le « prompt parfait » qui produit toujours du texte générique.",
+        "Un début brillant qui se dégrade en absurdités dès le 5ᵉ échange.",
+        "Corriger la sortie de l’IA prend plus de temps que tout rédiger soi-même.",
+        "La gêne de présenter un contenu manifestement « généré par l’IA ». ",
+        "Voir des collègues réussir avec les mêmes outils pendant que vous ramez."
+      ],
+      tacticsTitle: "Tactiques qui ne marchent pas",
+      tactics: [
+        "Écrire des prompts toujours plus longs (« mur de texte »).",
+        "Le role-play à rallonge (« Agis comme un expert mondial… »).",
+        "Supplier ou menacer l’IA (« S’il te plaît, c’est important pour ma carrière »).",
+        "Repartir de zéro à chaque dérive.",
+        "Copier-coller le contexte encore et encore."
+      ],
+      quote: "« J’ai ajouté “sois professionnel et détaillé” — ça l’a juste rendu verbeux et robotique. »",
+      hiddenTitle: "Le coût caché de l’improvisation",
+      hidden: [
+        { label: "Heures", sub: "GaspiLLées chaque semaine", desc: "Écrire des prompts, corriger une mauvaise sortie, recommencer." },
+        { label: "Zéro", sub: "Confiance", desc: "Peur de s’appuyer sur l’IA pour les deadlines critiques." },
+        { label: "Carrière", sub: "Impact", desc: "Prendre du retard sur les pairs qui ont compris le sujet." }
+      ],
+      footerQ: "La vraie question : « Pourquoi certains en tirent toujours des résultats fiables et pas vous ? »",
+      footerA: "(Indice : ce n’est pas parce qu’ils sont plus « malins ». Ils comprennent la réalité technique.)"
+    }
+  : {
+      title: "1.1 The Frustration You're Living With",
+      intro: "If you've been using AI for work, you know the maddening cycle. It starts with a \"magic moment\"—the first time you see what it can do—but quickly degrades into a battle for basic quality.",
+      cycleTitle: "The Cycle of AI Frustration",
+      cycle1: "Excitement",
+      cycle1sub: "\"This changes everything!\"",
+      cycle2: "Disappointment",
+      cycle2sub: "\"Why is it forgetting?\"",
+      cycle3: "Giving Up",
+      cycle3sub: "\"I'll just write it myself.\"",
+      cycleFooter: "...until the next \"breakthrough\" model comes out, and you repeat the cycle.",
+      frustrationsTitle: "Specific Frustrations",
+      frustrations: [
+        "Spending 30 minutes crafting the 'perfect prompt' that still produces generic garbage.",
+        "AI that starts brilliant, then degrades into nonsense by turn 5.",
+        "Fixing AI output takes longer than writing it yourself.",
+        "The humiliation of presenting content that is obviously 'AI-generated'.",
+        "Watching colleagues succeed with the same tools while you struggle."
+      ],
+      tacticsTitle: "Tactics That Don't Work",
+      tactics: [
+        "Writing longer, more complex prompts (the 'wall of text' approach).",
+        "Elaborate role-playing ('Act as a world-class expert...').",
+        "Begging or threatening the AI ('Please, this is important for my career').",
+        "Starting over from scratch every time it drifts.",
+        "Copy-pasting context repeatedly."
+      ],
+      quote: "\"I tried adding 'be professional and detailed' but it just made it wordy and robotic.\"",
+      hiddenTitle: "The Hidden Cost of \"Winging It\"",
+      hidden: [
+        { label: "Hours", sub: "Wasted Weekly", desc: "Writing prompts, editing bad output, starting over." },
+        { label: "Zero", sub: "Confidence", desc: "Fear of relying on AI for critical deadlines." },
+        { label: "Career", sub: "Impact", desc: "Falling behind peers who have figured this out." }
+      ],
+      footerQ: "The real question is: \"Why can some developers make this work consistently while you can't?\"",
+      footerA: "(Hint: It's not because they are \"smarter\". It's because they understand the technical reality.)"
+    };
 ---
 
 <section id="frustration" class="pt-8 pb-16 md:pt-12 md:pb-24">
     <div class="max-w-5xl w-full px-6 md:px-12">
         <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
-            1.1 The Frustration You're Living With
+            {t.title}
         </h2>
         
         <p class="text-lg text-gray-300 mb-12 leading-relaxed">
-            If you've been using AI for work, you know the maddening cycle. It starts with a "magic moment"—the first time you see what it can do—but quickly degrades into a battle for basic quality.
+            {t.intro}
         </p>
 
         {/* Frustration Cycle Diagram */}
         <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8 mb-16 relative overflow-hidden">
             <div class="absolute top-0 right-0 w-64 h-64 bg-red-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
             
-            <h3 class="text-center text-sm uppercase tracking-wider text-gray-500 mb-10">The Cycle of AI Frustration</h3>
+            <h3 class="text-center text-sm uppercase tracking-wider text-gray-500 mb-10">{t.cycleTitle}</h3>
             
             <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-4 relative">
                 {/* Step 1 */}
@@ -30,8 +106,8 @@ const { lang = 'en' } = Astro.props;
                     <div class="w-24 h-24 rounded-full bg-blue-900/20 border border-blue-500/30 flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(59,130,246,0.2)]">
                         <span class="text-2xl">✨</span>
                     </div>
-                    <span class="font-bold text-blue-400">Excitement</span>
-                    <span class="text-xs text-gray-500 mt-1">"This changes everything!"</span>
+                    <span class="font-bold text-blue-400">{t.cycle1}</span>
+                    <span class="text-xs text-gray-500 mt-1">{t.cycle1sub}</span>
                 </div>
 
                 {/* Arrow 1 */}
@@ -47,8 +123,8 @@ const { lang = 'en' } = Astro.props;
                     <div class="w-24 h-24 rounded-full bg-gray-800/50 border border-gray-700 flex items-center justify-center mb-4">
                         <span class="text-2xl">😕</span>
                     </div>
-                    <span class="font-bold text-gray-300">Disappointment</span>
-                    <span class="text-xs text-gray-500 mt-1">"Why is it forgetting?"</span>
+                    <span class="font-bold text-gray-300">{t.cycle2}</span>
+                    <span class="text-xs text-gray-500 mt-1">{t.cycle2sub}</span>
                 </div>
 
                 {/* Arrow 2 */}
@@ -64,30 +140,24 @@ const { lang = 'en' } = Astro.props;
                     <div class="w-24 h-24 rounded-full bg-red-900/20 border border-red-500/30 flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(239,68,68,0.2)]">
                         <span class="text-2xl">😤</span>
                     </div>
-                    <span class="font-bold text-red-400">Giving Up</span>
-                    <span class="text-xs text-gray-500 mt-1">"I'll just write it myself."</span>
+                    <span class="font-bold text-red-400">{t.cycle3}</span>
+                    <span class="text-xs text-gray-500 mt-1">{t.cycle3sub}</span>
                 </div>
             </div>
 
             {/* Loop back arrow (conceptual visual) */}
             <div class="hidden md:block absolute bottom-4 left-1/2 -translate-x-1/2 w-full max-w-lg h-12 border-b-2 border-l-2 border-r-2 border-dashed border-gray-800 rounded-b-3xl opacity-30 pointer-events-none"></div>
-             <p class="text-center text-xs text-gray-600 mt-8 italic">...until the next "breakthrough" model comes out, and you repeat the cycle.</p>
+             <p class="text-center text-xs text-gray-600 mt-8 italic">{t.cycleFooter}</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-12 mb-16">
             <div>
                 <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
                     <span class="flex items-center justify-center w-8 h-8 rounded bg-red-900/30 text-red-400 text-sm font-bold">1</span>
-                    Specific Frustrations
+                    {t.frustrationsTitle}
                 </h3>
                 <ul class="space-y-4">
-                    {[
-                        "Spending 30 minutes crafting the 'perfect prompt' that still produces generic garbage.",
-                        "AI that starts brilliant, then degrades into nonsense by turn 5.",
-                        "Fixing AI output takes longer than writing it yourself.",
-                        "The humiliation of presenting content that is obviously 'AI-generated'.",
-                        "Watching colleagues succeed with the same tools while you struggle."
-                    ].map(item => (
+                    {t.frustrations.map(item => (
                         <li class="flex items-start gap-3 text-gray-400">
                             <svg class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -101,16 +171,10 @@ const { lang = 'en' } = Astro.props;
             <div>
                  <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
                     <span class="flex items-center justify-center w-8 h-8 rounded bg-orange-900/30 text-orange-400 text-sm font-bold">2</span>
-                    Tactics That Don't Work
+                    {t.tacticsTitle}
                 </h3>
                 <ul class="space-y-4">
-                     {[
-                        "Writing longer, more complex prompts (the 'wall of text' approach).",
-                        "Elaborate role-playing ('Act as a world-class expert...').",
-                        "Begging or threatening the AI ('Please, this is important for my career').",
-                        "Starting over from scratch every time it drifts.",
-                        "Copy-pasting context repeatedly."
-                    ].map(item => (
+                     {t.tactics.map(item => (
                         <li class="flex items-start gap-3 text-gray-400">
                             <svg class="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -120,41 +184,31 @@ const { lang = 'en' } = Astro.props;
                     ))}
                 </ul>
                 <div class="mt-6 p-4 bg-gray-800/50 rounded-lg border border-gray-700 italic text-gray-400 text-sm">
-                    "I tried adding 'be professional and detailed' but it just made it wordy and robotic."
+                    {t.quote}
                 </div>
             </div>
         </div>
 
         {/* The Hidden Cost Visualization */}
         <div class="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-xl p-8">
-            <h3 class="text-xl font-bold text-white mb-8 text-center">The Hidden Cost of "Winging It"</h3>
+            <h3 class="text-xl font-bold text-white mb-8 text-center">{t.hiddenTitle}</h3>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="text-center p-4 bg-gray-800/30 rounded-lg hover:bg-gray-800/50 transition-colors">
-                    <div class="text-4xl font-bold text-red-500 mb-2">Hours</div>
-                    <div class="text-sm text-gray-400 uppercase tracking-wider font-semibold mb-3">Wasted Weekly</div>
-                    <p class="text-xs text-gray-500">Writing prompts, editing bad output, starting over.</p>
-                </div>
-                
-                <div class="text-center p-4 bg-gray-800/30 rounded-lg hover:bg-gray-800/50 transition-colors">
-                    <div class="text-4xl font-bold text-orange-500 mb-2">Zero</div>
-                    <div class="text-sm text-gray-400 uppercase tracking-wider font-semibold mb-3">Confidence</div>
-                    <p class="text-xs text-gray-500">Fear of relying on AI for critical deadlines.</p>
-                </div>
-                
-                <div class="text-center p-4 bg-gray-800/30 rounded-lg hover:bg-gray-800/50 transition-colors">
-                    <div class="text-4xl font-bold text-gray-500 mb-2">Career</div>
-                    <div class="text-sm text-gray-400 uppercase tracking-wider font-semibold mb-3">Impact</div>
-                    <p class="text-xs text-gray-500">Falling behind peers who have figured this out.</p>
-                </div>
+                {t.hidden.map((item) => (
+                    <div class="text-center p-4 bg-gray-800/30 rounded-lg hover:bg-gray-800/50 transition-colors">
+                        <div class={`text-4xl font-bold ${item.label === 'Heures' || item.label === 'Hours' ? 'text-red-500' : item.label === 'Zéro' || item.label === 'Zero' ? 'text-orange-500' : 'text-gray-500'} mb-2`}>{item.label}</div>
+                        <div class="text-sm text-gray-400 uppercase tracking-wider font-semibold mb-3">{item.sub}</div>
+                        <p class="text-xs text-gray-500">{item.desc}</p>
+                    </div>
+                ))}
             </div>
 
             <div class="mt-10 text-center border-t border-gray-800 pt-8">
                 <p class="text-lg text-white font-medium">
-                    The real question is: <span class="text-blue-400">"Why can some developers make this work consistently while you can't?"</span>
+                    {t.footerQ}
                 </p>
                 <p class="text-gray-400 mt-2">
-                    (Hint: It's not because they are "smarter". It's because they understand the technical reality.)
+                    {t.footerA}
                 </p>
             </div>
         </div>

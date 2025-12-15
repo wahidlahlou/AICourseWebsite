@@ -4,50 +4,100 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const isFr = lang === 'fr';
+const t = isFr
+    ? {
+        title: '4.1 Mise en pratique : guide de démarrage pas à pas',
+        intro: "La théorie est utile, mais seule l’exécution compte. Voici exactement comment configurer votre environnement et lancer votre premier projet de Context Engineering.",
+        phase1: 'Phase 1 : Mise en place (one-shot)',
+        stepsSetup: [
+            { title: 'Créer un espace projet', desc: 'Utilisez ChatGPT Projects ou Claude Projects pour créer un conteneur dédié.' },
+            { title: 'Rédiger les instructions maîtres', desc: 'Définir préférences globales, voix de marque et règles de formatage.' },
+            { title: 'Créer des « Agents Virtuels »', desc: 'Rédiger des jeux d’instructions (artifacts) pour différents rôles.' },
+            { title: 'Charger la base de connaissances', desc: 'Uploader ces artifacts dans les instructions du Projet.' },
+        ],
+        phase2: 'Phase 2 : Exécution (par tâche)',
+        stepsExec: [
+            { step: 1, title: 'Commencer par Définir', desc: 'Créer un « Document de Paramètres » : objectif, audience, ton.' },
+            { step: 2, title: 'Exécuter la Recherche', desc: "Rassembler les ressources et demander à l’IA de les résumer en un « Artifact de Recherche »." },
+            { step: 3, title: 'Construire la Structure', desc: 'Générer un plan détaillé avec objectifs par section.' },
+            { step: 4, title: 'Créer le Plan', desc: 'CRITIQUE : décider de la stratégie mémoire. « Est-ce que tout tient en un chat ? Où couper ? »' },
+            { step: 5, title: 'Rédiger de façon systématique', desc: 'Rédiger une section à la fois. « En utilisant les instructions de l’Agent Rédacteur, rédige la Section 1… »' },
+            { step: 6, title: 'Affiner', desc: 'Itérer sur des sections précises. « Critique la Section 2 par rapport à notre persona. »' },
+        ],
+        ongoingTitle: 'Pratiques continues',
+        ongoing: [
+            'Citer les instructions d’agent virtuel dans chaque prompt.',
+            'Résumer avant que le contexte ne soit plein (connaître ses limites).',
+            'Mettre à jour les artifacts mémoire au fil de l’avancement.',
+            'Ouvrir un nouveau chat quand le contexte change.',
+        ],
+        project: 'PROJET',
+        kb: '(Base de connaissances)',
+    }
+    : {
+        title: '4.1 Practical Implementation: Step-by-Step Startup Guide',
+        intro: "Theory is useful, but execution is what matters. Here is exactly how to set up your environment and execute your first Context Engineering project.",
+        phase1: 'Phase 1: The Setup (One-Time)',
+        stepsSetup: [
+            { title: 'Create a Project Workspace', desc: 'Use ChatGPT Projects or Claude Projects to create a dedicated container.' },
+            { title: 'Write Master Instructions', desc: 'Define global preferences, brand voice, and formatting rules.' },
+            { title: 'Create "Virtual Agents"', desc: 'Write specific instruction sets (artifacts) for different roles.' },
+            { title: 'Load the Knowledge Base', desc: 'Upload these artifacts to your Project instructions.' },
+        ],
+        phase2: 'Phase 2: Execution (Per Task)',
+        stepsExec: [
+            { step: 1, title: 'Start with Define', desc: "Create a 'Parameters Document' listing goal, audience, tone." },
+            { step: 2, title: 'Execute Research', desc: "Gather materials and ask AI to summarize them into a 'Research Artifact'." },
+            { step: 3, title: 'Build Structure', desc: 'Generate a detailed outline with specific section objectives.' },
+            { step: 4, title: 'Create Plan', desc: "CRITICAL: Decide memory strategy. 'Will this fit in one chat? Where do I split?'" },
+            { step: 5, title: 'Draft Systematically', desc: "Draft one section at a time. 'Using the Writing Agent instructions, draft Section 1...'" },
+            { step: 6, title: 'Refine', desc: "Iterate on specific sections. 'Critique Section 2 against our audience persona.'" },
+        ],
+        ongoingTitle: 'Ongoing Practices',
+        ongoing: [
+            'Reference virtual agent instructions in every prompt.',
+            'Summarize before context gets full (know your limits).',
+            'Update memory artifacts as you progress.',
+            'Create new conversations when context shifts.',
+        ],
+        project: 'PROJECT',
+        kb: '(Knowledge Base)',
+    };
 ---
 
 <section id="implementation" class="pt-8 pb-16 md:pt-12 md:pb-24">
     <div class="max-w-5xl w-full px-6 md:px-12">
         <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
-            4.1 Practical Implementation: Step-by-Step Startup Guide
+            {t.title}
         </h2>
 
         <p class="text-lg text-gray-300 mb-12">
-            Theory is useful, but execution is what matters. Here is exactly how to set up your environment and execute your first Context Engineering project.
+            {t.intro}
         </p>
 
         {/* Phase 1: Setup */}
         <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8 mb-12">
             <h3 class="text-xl font-bold text-white mb-8 border-b border-gray-800 pb-4">
-                Phase 1: The Setup (One-Time)
+                {t.phase1}
             </h3>
             
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <ol class="space-y-6 list-decimal list-inside text-gray-300">
-                    <li class="pl-2">
-                        <strong class="text-blue-400">Create a Project Workspace</strong>
-                        <p class="text-sm text-gray-400 mt-1 ml-6">Use ChatGPT Projects or Claude Projects to create a dedicated container.</p>
-                    </li>
-                    <li class="pl-2">
-                        <strong class="text-blue-400">Write Master Instructions</strong>
-                        <p class="text-sm text-gray-400 mt-1 ml-6">Define global preferences, brand voice, and formatting rules.</p>
-                    </li>
-                    <li class="pl-2">
-                        <strong class="text-blue-400">Create "Virtual Agents"</strong>
-                        <p class="text-sm text-gray-400 mt-1 ml-6">Write specific instruction sets (artifacts) for different roles.</p>
-                    </li>
-                    <li class="pl-2">
-                        <strong class="text-blue-400">Load the Knowledge Base</strong>
-                        <p class="text-sm text-gray-400 mt-1 ml-6">Upload these artifacts to your Project instructions.</p>
-                    </li>
+                    {t.stepsSetup.map((item) => (
+                        <li class="pl-2">
+                            <strong class="text-blue-400">{item.title}</strong>
+                            <p class="text-sm text-gray-400 mt-1 ml-6">{item.desc}</p>
+                        </li>
+                    ))}
                 </ol>
 
                 {/* Virtual Agents Diagram */}
                 <div class="relative w-full h-64 bg-gray-900 border border-gray-800 rounded-xl overflow-hidden flex items-center justify-center">
                     {/* Center Node */}
                     <div class="z-20 w-24 h-24 bg-blue-600 rounded-full flex flex-col items-center justify-center text-center p-2 shadow-lg shadow-blue-500/20">
-                        <span class="text-white font-bold text-xs">PROJECT</span>
-                        <span class="text-[10px] text-blue-200">(Knowledge Base)</span>
+                        <span class="text-white font-bold text-xs">{t.project}</span>
+                        <span class="text-[10px] text-blue-200">{t.kb}</span>
                     </div>
 
                     {/* Satellites */}
@@ -70,18 +120,11 @@ const { lang = 'en' } = Astro.props;
         {/* Phase 2: Execution */}
         <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8 mb-12">
              <h3 class="text-xl font-bold text-white mb-8 border-b border-gray-800 pb-4">
-                Phase 2: Execution (Per Task)
+                {t.phase2}
             </h3>
             
             <div class="space-y-6">
-                {[
-                    { step: 1, title: "Start with Define", desc: "Create a 'Parameters Document' listing goal, audience, tone." },
-                    { step: 2, title: "Execute Research", desc: "Gather materials and ask AI to summarize them into a 'Research Artifact'." },
-                    { step: 3, title: "Build Structure", desc: "Generate a detailed outline with specific section objectives." },
-                    { step: 4, title: "Create Plan", desc: "CRITICAL: Decide memory strategy. 'Will this fit in one chat? Where do I split?'" },
-                    { step: 5, title: "Draft Systematically", desc: "Draft one section at a time. 'Using the Writing Agent instructions, draft Section 1...'" },
-                    { step: 6, title: "Refine", desc: "Iterate on specific sections. 'Critique Section 2 against our audience persona.'" }
-                ].map((item) => (
+                {t.stepsExec.map((item) => (
                     <div class="flex gap-4">
                         <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gray-800 border border-gray-700 flex items-center justify-center font-bold text-sm text-gray-400">
                             {item.step}
@@ -97,24 +140,14 @@ const { lang = 'en' } = Astro.props;
 
         {/* Ongoing Practices */}
         <div class="bg-blue-900/10 border-l-4 border-blue-500 p-6 rounded-r-lg">
-            <h4 class="text-lg font-bold text-white mb-4">Ongoing Practices</h4>
+            <h4 class="text-lg font-bold text-white mb-4">{t.ongoingTitle}</h4>
             <ul class="grid md:grid-cols-2 gap-4 text-sm text-gray-300">
-                <li class="flex items-start gap-2">
-                    <span class="text-blue-500">•</span>
-                    Reference virtual agent instructions in every prompt.
-                </li>
-                 <li class="flex items-start gap-2">
-                    <span class="text-blue-500">•</span>
-                    Summarize before context gets full (know your limits).
-                </li>
-                 <li class="flex items-start gap-2">
-                    <span class="text-blue-500">•</span>
-                    Update memory artifacts as you progress.
-                </li>
-                 <li class="flex items-start gap-2">
-                    <span class="text-blue-500">•</span>
-                    Create new conversations when context shifts.
-                </li>
+                {t.ongoing.map((item) => (
+                    <li class="flex items-start gap-2">
+                        <span class="text-blue-500">•</span>
+                        {item}
+                    </li>
+                ))}
             </ul>
         </div>
 

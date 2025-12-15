@@ -5,27 +5,33 @@ import PartSeparator from '../components/blueprint/PartSeparator.astro';
 
 // Section Components
 import BlueprintHero from '../components/blueprint/sections/BlueprintHero.astro';
+import WhatYouWillLearn from '../components/blueprint/sections/WhatYouWillLearn.astro';
 import Frustration from '../components/blueprint/sections/Frustration.astro';
 import TechnicalReality from '../components/blueprint/sections/TechnicalReality.astro';
+import HowLLMsWork from '../components/blueprint/sections/HowLLMsWork.astro';
 import TheSolution from '../components/blueprint/sections/TheSolution.astro';
 import CorePrinciple from '../components/blueprint/sections/CorePrinciple.astro';
 import Methodology from '../components/blueprint/sections/Methodology.astro';
 import TechniquesLibrary from '../components/blueprint/sections/TechniquesLibrary.astro';
 import Implementation from '../components/blueprint/sections/Implementation.astro';
 import RealExamples from '../components/blueprint/sections/RealExamples.astro';
+import QuickWin from '../components/blueprint/sections/QuickWin.astro';
 import Instructor from '../components/blueprint/sections/Instructor.astro';
 import CourseExperience from '../components/blueprint/sections/CourseExperience.astro';
+import FAQ from '../components/blueprint/sections/FAQ.astro';
 import RegistrationContact from '../components/blueprint/sections/RegistrationContact.astro';
 
 // Define Table of Contents Structure (5 Parts)
 const tocItems = [
   { id: 'intro', text: 'Introduction' },
+  { id: 'what-you-will-learn', text: 'What You Will Learn' },
   { 
     id: 'part-1', 
     text: 'Part 1: The Problem',
     subItems: [
       { id: 'frustration', text: '1.1 The Frustration' },
       { id: 'technical-reality', text: '1.2 Technical Reality' },
+      { id: 'how-llms-work', text: '1.3 How LLMs Work' },
     ]
   },
   { 
@@ -50,6 +56,7 @@ const tocItems = [
     subItems: [
       { id: 'implementation', text: '4.1 Practical Implementation' },
       { id: 'examples', text: '4.2 Real Examples' },
+      { id: 'quick-win', text: '4.3 Bonus: Quick Win' },
     ]
   },
   { 
@@ -58,7 +65,8 @@ const tocItems = [
     subItems: [
       { id: 'instructor', text: '5.1 About the Instructor' },
       { id: 'experience', text: '5.2 Course Outline' },
-      { id: 'register', text: '5.3 Registration & Contact' },
+      { id: 'faq', text: '5.3 FAQ' },
+      { id: 'register', text: '5.4 Registration & Contact' },
     ]
   }
 ];
@@ -78,11 +86,13 @@ const tocItems = [
     <div class="space-y-0 bg-gray-900/30 min-h-screen">
         
         <BlueprintHero />
+        <WhatYouWillLearn />
 
         {/* Part 1: The Problem */}
         <PartSeparator id="part-1" partNumber="Part 1" title="The Problem" color="blue" />
         <Frustration />
         <TechnicalReality />
+        <HowLLMsWork />
 
         {/* Part 2: The Solution */}
         <PartSeparator id="part-2" partNumber="Part 2" title="The Solution" color="blue" />
@@ -98,11 +108,13 @@ const tocItems = [
         <PartSeparator id="part-4" partNumber="Part 4" title="Implementation & Proof" color="purple" />
         <Implementation />
         <RealExamples />
+        <QuickWin />
 
         {/* Part 5: Course & Registration */}
         <PartSeparator id="part-5" partNumber="Part 5" title="Course & Registration" color="green" />
         <Instructor />
         <CourseExperience />
+        <FAQ />
         <RegistrationContact />
 
     </div>

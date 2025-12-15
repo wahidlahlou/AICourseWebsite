@@ -4,64 +4,152 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const isFr = lang === 'fr';
 
-const categories = [
-    {
-        title: "Project / Conversation Setup",
-        techniques: [
-            { name: "Master Instructions", desc: "Create a Project/GPT with global preferences.", example: "Brand consistency rules." },
-            { name: "PRD Document", desc: "Write a project overview with goals and tone.", example: "Marketing campaign brief." },
-            { name: "Virtual Agents", desc: "Set up instruction sets as artifacts.", example: "Research Agent artifact." }
-        ]
-    },
-    {
-        title: "Memory Management",
-        techniques: [
-            { name: "Research Summary", desc: "Summarize research into a portable document.", example: "Handoff summary for drafting." },
-            { name: "Artifact Index", desc: "Create an index of reference materials.", example: "Project Knowledge Map." },
-            { name: "Memory Update", desc: "Explicitly ask AI to update memory artifacts.", example: "'Update the Project Memory with...'" }
-        ]
-    },
-    {
-        title: "Task & Workflow",
-        techniques: [
-            { name: "Task Workflow", desc: "Create a task list with milestones.", example: "5-section proposal breakdown." },
-            { name: "Progress Tracking", desc: "Track completion status systematically.", example: "Progress tracking artifact." },
-            { name: "Checkpoints", desc: "Build mandatory review points.", example: "Review after research phase." }
-        ]
-    },
-    {
-        title: "Content Development",
-        techniques: [
-            { name: "Outline First", desc: "Write structure before drafting prose.", example: "Detailed skeleton outline." },
-            { name: "Sectional Drafting", desc: "Draft one section at a time.", example: "'Draft Section 2 using...'" },
-            { name: "Critique Loops", desc: "Ask for critique before finalizing.", example: "'Critique this against persona...'" }
-        ]
-    },
-    {
-        title: "Context Compartmentalization",
-        techniques: [
-            { name: "Split Conversations", desc: "Separate research from drafting.", example: "Research Chat -> Drafting Chat." },
-            { name: "Handoff Summaries", desc: "Document context when switching chats.", example: "Summary for next conversation." },
-            { name: "Fresh Start", desc: "Know when to clear context.", example: "New chat for different deliverables." }
-        ]
-    },
-    {
-        title: "Quality Control",
-        techniques: [
-            { name: "Milestone Review", desc: "Recap and review at key points.", example: "Review completed sections." },
-            { name: "Alignment Check", desc: "Verify against original parameters.", example: "Does this match the PRD?" },
-            { name: "Integration Check", desc: "Final consistency review.", example: "Check flow between sections." }
-        ]
+const categories = isFr
+    ? [
+        {
+            title: "Mise en place du projet / de la conversation",
+            techniques: [
+                { name: "Instructions maîtres", desc: "Créer un Projet/GPT avec des préférences globales.", example: "Règles de cohérence de marque." },
+                { name: "Document PRD", desc: "Rédiger une vue d’ensemble avec objectifs et ton.", example: "Brief de campagne marketing." },
+                { name: "Agents virtuels", desc: "Configurer des jeux d’instructions sous forme d’artifacts.", example: "Artifact Agent de recherche." }
+            ]
+        },
+        {
+            title: "Gestion de la mémoire",
+            techniques: [
+                { name: "Résumé de recherche", desc: "Condense la recherche dans un document portable.", example: "Résumé de passation pour la rédaction." },
+                { name: "Index d’artifacts", desc: "Créer un index des supports de référence.", example: "Carte de connaissances du projet." },
+                { name: "Mise à jour mémoire", desc: "Demander explicitement à l’IA de mettre à jour les artifacts.", example: "« Mets à jour la Mémoire Projet avec… »" }
+            ]
+        },
+        {
+            title: "Tâches & workflow",
+            techniques: [
+                { name: "Workflow de tâches", desc: "Créer une liste de tâches avec jalons.", example: "Découpage d’une proposition en 5 sections." },
+                { name: "Suivi d’avancement", desc: "Suivre l’état d’avancement de façon structurée.", example: "Artifact de suivi de progression." },
+                { name: "Points de contrôle", desc: "Prévoir des revues obligatoires.", example: "Revue après la phase de recherche." }
+            ]
+        },
+        {
+            title: "Développement de contenu",
+            techniques: [
+                { name: "Plan d’abord", desc: "Écrire la structure avant la prose.", example: "Squelette détaillé." },
+                { name: "Rédaction par section", desc: "Rédiger une section à la fois.", example: "« Rédige la Section 2 en utilisant… »" },
+                { name: "Boucles de critique", desc: "Demander une critique avant de finaliser.", example: "« Critique ceci par rapport à la persona… »" }
+            ]
+        },
+        {
+            title: "Compartimentation du contexte",
+            techniques: [
+                { name: "Chats séparés", desc: "Séparer recherche et rédaction.", example: "Chat Recherche -> Chat Rédaction." },
+                { name: "Résumé de passation", desc: "Documenter le contexte lors des changements de chat.", example: "Résumé pour la conversation suivante." },
+                { name: "Nouveau départ", desc: "Savoir quand nettoyer le contexte.", example: "Nouveau chat pour des livrables différents." }
+            ]
+        },
+        {
+            title: "Contrôle qualité",
+            techniques: [
+                { name: "Revue jalon", desc: "Recap et revue aux points clés.", example: "Revue des sections terminées." },
+                { name: "Vérif. d’alignement", desc: "Valider par rapport aux paramètres initiaux.", example: "Est-ce aligné avec le PRD ?" },
+                { name: "Vérif. d’intégration", desc: "Revue finale de cohérence.", example: "Vérifier le flux entre les sections." }
+            ]
+        }
+    ]
+    : [
+        {
+            title: "Project / Conversation Setup",
+            techniques: [
+                { name: "Master Instructions", desc: "Create a Project/GPT with global preferences.", example: "Brand consistency rules." },
+                { name: "PRD Document", desc: "Write a project overview with goals and tone.", example: "Marketing campaign brief." },
+                { name: "Virtual Agents", desc: "Set up instruction sets as artifacts.", example: "Research Agent artifact." }
+            ]
+        },
+        {
+            title: "Memory Management",
+            techniques: [
+                { name: "Research Summary", desc: "Summarize research into a portable document.", example: "Handoff summary for drafting." },
+                { name: "Artifact Index", desc: "Create an index of reference materials.", example: "Project Knowledge Map." },
+                { name: "Memory Update", desc: "Explicitly ask AI to update memory artifacts.", example: "'Update the Project Memory with...'" }
+            ]
+        },
+        {
+            title: "Task & Workflow",
+            techniques: [
+                { name: "Task Workflow", desc: "Create a task list with milestones.", example: "5-section proposal breakdown." },
+                { name: "Progress Tracking", desc: "Track completion status systematically.", example: "Progress tracking artifact." },
+                { name: "Checkpoints", desc: "Build mandatory review points.", example: "Review after research phase." }
+            ]
+        },
+        {
+            title: "Content Development",
+            techniques: [
+                { name: "Outline First", desc: "Write structure before drafting prose.", example: "Detailed skeleton outline." },
+                { name: "Sectional Drafting", desc: "Draft one section at a time.", example: "'Draft Section 2 using...'" },
+                { name: "Critique Loops", desc: "Ask for critique before finalizing.", example: "'Critique this against persona...'" }
+            ]
+        },
+        {
+            title: "Context Compartmentalization",
+            techniques: [
+                { name: "Split Conversations", desc: "Separate research from drafting.", example: "Research Chat -> Drafting Chat." },
+                { name: "Handoff Summaries", desc: "Document context when switching chats.", example: "Summary for next conversation." },
+                { name: "Fresh Start", desc: "Know when to clear context.", example: "New chat for different deliverables." }
+            ]
+        },
+        {
+            title: "Quality Control",
+            techniques: [
+                { name: "Milestone Review", desc: "Recap and review at key points.", example: "Review completed sections." },
+                { name: "Alignment Check", desc: "Verify against original parameters.", example: "Does this match the PRD?" },
+                { name: "Integration Check", desc: "Final consistency review.", example: "Check flow between sections." }
+            ]
+        }
+    ];
+
+const t = isFr
+    ? {
+        title: '3.2 Bibliothèque de techniques',
+        intro: "Voici les briques du système de Context Engineering. Au lieu d’astuces isolées, nous organisons les techniques en 6 catégories qui reflètent un cycle de développement logiciel. Chaque technique traite un mode d’échec précis des LLM.",
+        techniqueInAction: 'Technique en action : le prompt de rédaction',
+        ineffective: 'Inefficace',
+        effective: 'Efficace',
+        ineffectiveText: '"Écris un article de blog sur les fenêtres de contexte IA. Fais-le professionnel avec des exemples."',
+        ineffectiveWhy: "Pourquoi ça échoue : consignes vagues, aucune structure, audience non définie, dépend du « moyen » des données d’entraînement.",
+        effectiveText: `"En utilisant le <span class="text-blue-400">@Resume_Recherche</span> et le <span class="text-blue-400">@Plan</span>, rédige <strong>la Section 2 (Réalité technique)</strong>.<br/><br/>
+                        <strong>Contraintes :</strong><br/>
+                        - Ton : autoritaire mais accessible (voir <span class="text-blue-400">@Voix_Marque</span>)<br/>
+                        - Longueur : ~400 mots<br/>
+                        - Focus : Expliquer les « tokens » avec l’analogie du seau."`,
+        effectiveWhy: "Pourquoi ça marche : contexte contraint, sources précises, paramètres d’output définis, artifacts de référence clairs.",
     }
-];
+    : {
+        title: '3.2 Techniques Library',
+        intro: 'These are the building blocks of the Context Engineering system. Instead of random tips, we organize techniques into 6 categories that map to the software development lifecycle. Each technique resolves a specific failure mode of LLMs.',
+        techniqueInAction: 'Technique in Action: The Drafting Prompt',
+        ineffective: 'Ineffective',
+        effective: 'Effective',
+        ineffectiveText: '"Write a blog post about AI context windows. Make it professional and include examples."',
+        ineffectiveWhy: "Why it fails: Vague instructions, no structure, no defined audience, relies on AI's \"average\" training data.",
+        effectiveText: `"Using the <span class="text-blue-400">@Research_Summary</span> and the <span class="text-blue-400">@Outline</span>, draft <strong>Section 2 (Technical Reality)</strong>.<br/><br/>
+                        <strong>Constraints:</strong><br/>
+                        - Tone: authoritative but accessible (refer to <span class="text-blue-400">@Brand_Voice</span>)<br/>
+                        - Length: ~400 words<br/>
+                        - Focus: Explain 'tokens' using the bucket analogy."`,
+        effectiveWhy: 'Why it works: Constrained context, specific source material, defined output parameters, clear reference artifacts.',
+    };
 ---
 
 <section id="techniques" class="py-16 md:py-24 border-t border-gray-800">
     <div class="max-w-6xl w-full px-6 md:px-12">
         <h2 class="text-3xl md:text-4xl font-bold mb-12 text-left text-white">
-            3.2 Techniques Library
+            {t.title}
         </h2>
+
+        <p class="text-lg text-gray-300 mb-12">
+            {t.intro}
+        </p>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {categories.map((cat, idx) => (
@@ -85,32 +173,28 @@ const categories = [
 
         {/* Prompt Comparison Visual */}
         <div class="max-w-4xl">
-            <h3 class="text-xl font-bold text-white mb-8 text-left">Technique in Action: The Drafting Prompt</h3>
+            <h3 class="text-xl font-bold text-white mb-8 text-left">{t.techniqueInAction}</h3>
             
             <div class="grid md:grid-cols-2 gap-8">
                 {/* Ineffective */}
                 <div class="bg-red-900/10 border border-red-900/30 rounded-lg p-6 relative">
-                    <div class="absolute -top-3 left-4 bg-gray-900 text-red-500 text-xs font-bold px-2 uppercase border border-red-900/30">Ineffective</div>
+                    <div class="absolute -top-3 left-4 bg-gray-900 text-red-500 text-xs font-bold px-2 uppercase border border-red-900/30">{t.ineffective}</div>
                     <p class="font-mono text-sm text-red-200/70">
-                        "Write a blog post about AI context windows. Make it professional and include examples."
+                        {t.ineffectiveText}
                     </p>
                     <div class="mt-4 text-xs text-red-400">
-                        <strong>Why it fails:</strong> Vague instructions, no structure, no defined audience, relies on AI's "average" training data.
+                        <strong>{isFr ? 'Pourquoi ça échoue :' : 'Why it fails:'}</strong> {t.ineffectiveWhy}
                     </div>
                 </div>
 
                 {/* Effective */}
                 <div class="bg-green-900/10 border border-green-900/30 rounded-lg p-6 relative">
-                    <div class="absolute -top-3 left-4 bg-gray-900 text-green-500 text-xs font-bold px-2 uppercase border border-green-900/30">Effective</div>
+                    <div class="absolute -top-3 left-4 bg-gray-900 text-green-500 text-xs font-bold px-2 uppercase border border-green-900/30">{t.effective}</div>
                     <p class="font-mono text-sm text-green-200/70">
-                        "Using the <span class="text-blue-400">@Research_Summary</span> and the <span class="text-blue-400">@Outline</span>, draft <strong>Section 2 (Technical Reality)</strong>.<br/><br/>
-                        <strong>Constraints:</strong><br/>
-                        - Tone: authoritative but accessible (refer to <span class="text-blue-400">@Brand_Voice</span>)<br/>
-                        - Length: ~400 words<br/>
-                        - Focus: Explain 'tokens' using the bucket analogy."
+                        {t.effectiveText}
                     </p>
                     <div class="mt-4 text-xs text-green-400">
-                        <strong>Why it works:</strong> Constrained context, specific source material, defined output parameters, clear reference artifacts.
+                        <strong>{isFr ? 'Pourquoi ça marche :' : 'Why it works:'}</strong> {t.effectiveWhy}
                     </div>
                 </div>
             </div>

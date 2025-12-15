@@ -1,0 +1,74 @@
+---
+interface Props {
+    lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const t = lang === 'fr'
+  ? {
+      title: 'Ce que vous allez apprendre dans ce blueprint',
+      why: 'Pourquoi c’est crucial maintenant :',
+      whyBody: "Avec les fenêtres de contexte géantes (500k+ tokens pour GPT‑5.2), le “problème de l’aiguille dans la botte de foin” explose. La structure devient plus importante, pas moins. Ce blueprint vous apprend l’architecture, pas seulement des prompts.",
+      points: [
+        { icon: "🧠", title: "La contrainte technique clé", desc: "Comprendre la « fenêtre de contexte » — la limite mathématique qui provoque 90 % des erreurs d’IA. Savoir pourquoi les modèles « dérivent » et comment calculer votre budget avant de commencer." },
+        { icon: "🏗️", title: "Le cadre en 6 étapes", desc: "Aller au-delà des prompts aléatoires. Maîtriser la méthodologie d’ingénierie (Définir, Rechercher, Structurer, Planifier, Rédiger, Affiner) pour produire des livrables complexes de façon fiable." },
+        { icon: "🤖", title: "L’architecture des agents virtuels", desc: "Cesser de traiter l’IA comme un chatbot. Configurer des « Agents » avec des jeux d’instructions persistants (artifacts) qui conservent rôle et cohérence sur des projets longs." },
+        { icon: "🔄", title: "La compartimentation du contexte", desc: "Maîtriser la technique avancée des « conversations séparées » pour découper un projet en chats modulaires, garder la fenêtre fraîche et la sortie précise." },
+        { icon: "📝", title: "La gestion des artifacts", desc: "Créer et utiliser des « documents vivants » (cartes de connaissances, guides de style, résumés de recherche) qui servent de mémoire externe aux sessions IA." },
+        { icon: "⚡", title: "Prompting vs. Context Engineering", desc: "Comprendre la différence entre rédiger une bonne phrase (prompt) et architecturer un système (contexte) — le second passe à l’échelle, le premier non." }
+      ]
+    }
+  : {
+      title: 'What You Will Learn in This Blueprint',
+      why: 'Why this matters now:',
+      whyBody: 'As AI models get larger context windows (1M+ tokens), "needle in a haystack" problems increase. Structure is becoming more important, not less. This blueprint teaches you the timeless logic of system architecture applied to content.',
+      points: [
+        { icon: "🧠", title: "The Core Technical Constraint", desc: "Understand the 'Context Window'—the mathematical limit that causes 90% of AI errors. Learn why models 'drift' and how to calculate your context budget before you start." },
+        { icon: "🏗️", title: "The 6-Step Framework", desc: "Move beyond random prompting. Master the developer-grade methodology (Define, Research, Structure, Plan, Draft, Refine) to build complex assets reliably." },
+        { icon: "🤖", title: "Virtual Agent Architecture", desc: "Stop treating AI as a chatbot. Learn to configure specific 'Agents' with persistent instruction sets (Artifacts) that maintain role and consistency across long projects." },
+        { icon: "🔄", title: "Context Compartmentalization", desc: "Learn the advanced technique of 'Split Conversations'. How to break a large project into modular chats to keep the context window fresh and the output sharp." },
+        { icon: "📝", title: "Artifact Management", desc: "How to create and use 'Living Documents' (Knowledge Maps, Style Guides, Research Summaries) that serve as external memory for your AI sessions." },
+        { icon: "⚡", title: "Prompt Engineering vs. Context Engineering", desc: "Understand the difference between writing a good sentence (prompting) and architecting a good system (context engineering)—and why the latter scales while the former fails." }
+      ]
+    };
+
+const learningPoints = t.points;
+---
+
+<section id="what-you-will-learn" class="py-16 md:py-24 bg-gray-900/30 border-b border-gray-800">
+    <div class="max-w-6xl w-full px-6 md:px-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-12 text-left text-white">
+            {t.title}
+        </h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {learningPoints.map((point, idx) => (
+                <div class="bg-gray-950 border border-gray-800 p-8 rounded-xl hover:border-blue-500/30 transition-colors group">
+                    <div class="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300 w-12 h-12 flex items-center justify-center bg-gray-900 rounded-lg">
+                        {point.icon}
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
+                        {point.title}
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        {point.desc}
+                    </p>
+                </div>
+            ))}
+        </div>
+
+        <div class="mt-12 p-6 bg-blue-900/10 border border-blue-900/30 rounded-lg flex items-start gap-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400 flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+                <strong class="text-blue-300 block mb-1">{t.why}</strong>
+                <p class="text-sm text-gray-400">
+                    {t.whyBody}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+

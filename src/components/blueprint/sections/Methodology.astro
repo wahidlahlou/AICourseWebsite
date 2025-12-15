@@ -4,89 +4,217 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const isFr = lang === 'fr';
 
-const steps = [
-    {
-        num: 1,
-        title: "Define",
-        desc: "Establish all parameters upfront. Before opening any chat, you define the 'rules of engagement' for the project.",
-        details: [
-            "Audience Persona (Who is this for?)",
-            "Goal/Objective (What must this achieve?)",
-            "Tone/Voice (Brand guidelines)",
-            "Format Specs (Length, structure, file type)"
-        ],
-        example: "Defining a 'Proposal' vs. defining a 'Consulting Report'."
-    },
-    {
-        num: 2,
-        title: "Research",
-        desc: "Gather, organize, and prepare resources before the AI sees them. Don't rely on the AI's training data alone.",
-        details: [
-            "Collect source documents",
-            "Summarize long PDFs into 'Context Artifacts'",
-            "Sanitize sensitive data",
-            "Create a 'Knowledge Map' for the project"
-        ],
-        example: "Compiling research for a presentation vs. for deep analysis."
-    },
-    {
-        num: 3,
-        title: "Structure",
-        desc: "Build the content architecture (outline) independent of the prose. The AI needs a skeleton to hang the words on.",
-        details: [
-            "Create a bulleted outline",
-            "Define the objective of EACH section",
-            "Estimate length per section",
-            "Identify required data points per section"
-        ],
-        example: "Creating the skeleton for a 5-section document."
-    },
-    {
-        num: 4,
-        title: "Plan",
-        isCritical: true,
-        desc: "CRITICAL: Plan the process, not just the document. This is where you engineer the context window usage.",
-        details: [
-            "Decide: One chat or multiple?",
-            "Identify Context Checkpoints (when to summarize)",
-            "Plan the Handoffs (Artifact creation)",
-            "Assign 'Virtual Agents' to steps"
-        ],
-        example: "Deciding where to split conversations to avoid drift."
-    },
-    {
-        num: 5,
-        title: "Draft",
-        desc: "Generate content section by section with controlled context injections. Never ask for the whole document at once.",
-        details: [
-            "Load specific context for Section 1",
-            "Draft Section 1",
-            "Clear context / Open new chat",
-            "Load context for Section 2",
-            "Draft Section 2"
-        ],
-        example: "Drafting Section 2 using only the relevant research."
-    },
-    {
-        num: 6,
-        title: "Refine",
-        desc: "Iterate with focused feedback loops. Don't say 'make it better'—give engineering feedback.",
-        details: [
-            "Critique against the 'Define' parameters",
-            "Check for 'AI-isms' and repetitive patterns",
-            "Verify factual accuracy against Research",
-            "Final polish for tone and flow"
-        ],
-        example: "Critiquing against the specific persona defined in Step 1."
+const steps = isFr
+    ? [
+        {
+            num: 1,
+            title: 'Définir',
+            desc: "Établir tous les paramètres en amont. Avant d’ouvrir un chat, vous définissez les « règles du jeu » du projet.",
+            goal: 'Poser les contraintes qui empêcheront le modèle de deviner.',
+            howTo: "Créer un « Document de Paramètres » listant Audience, Objectif, Ton et Format. Considérez-le comme votre « contrat » avec l’IA.",
+            details: [
+                'Persona de l’audience (Pour qui est-ce ?)',
+                'But/Objectif (Que doit-on obtenir ?)',
+                'Ton/Voix (Guidelines de marque)',
+                'Spécifications de format (longueur, structure, type de fichier)'
+            ],
+            example: "Définir une « Proposition » vs. définir un « Rapport de conseil »."
+        },
+        {
+            num: 2,
+            title: 'Rechercher',
+            desc: "Rassembler, organiser et préparer les ressources avant que l’IA ne les voie. Ne comptez pas uniquement sur les données d’entraînement.",
+            goal: "Nourrir la fenêtre de contexte avec du contenu source de qualité pour éviter les hallucinations.",
+            howTo: "Rassembler PDFs, URLs et notes. Demander à l’IA de « nettoyer » et résumer en un « Artifact de Contexte » dense avant la rédaction.",
+            details: [
+                'Collecter les documents sources',
+                'Résumer les longs PDFs en « Artifacts de Contexte »',
+                'Nettoyer les données sensibles',
+                'Créer une « Carte de Connaissances » du projet'
+            ],
+            example: "Compiler la recherche pour une présentation vs. pour une analyse approfondie."
+        },
+        {
+            num: 3,
+            title: 'Structurer',
+            desc: "Construire l’architecture du contenu (plan) indépendamment du texte. L’IA a besoin d’un squelette pour y accrocher les mots.",
+            goal: 'Définir le flux logique indépendamment de la génération de prose.',
+            howTo: "Générer un plan imbriqué (H2, H3). Relire et valider le squelette avant de générer un seul paragraphe.",
+            details: [
+                'Créer un plan à puces',
+                'Définir l’objectif de CHAQUE section',
+                'Estimer la longueur par section',
+                'Identifier les données requises par section'
+            ],
+            example: "Créer le squelette d’un document en 5 sections."
+        },
+        {
+            num: 4,
+            title: 'Planifier',
+            isCritical: true,
+            desc: "CRITIQUE : planifier le processus, pas seulement le document. C’est ici que vous concevez l’usage de la fenêtre de contexte.",
+            goal: 'Architecturer le flux de conversation pour maîtriser le budget de tokens.',
+            howTo: "Décider si cela tient dans un seul chat ou s’il faut découper. Créer un « Plan d’Exécution » étape par étape listant les artifacts nécessaires à chaque phase.",
+            details: [
+                'Décider : un chat ou plusieurs ?',
+                'Identifier les points de contrôle de contexte (quand résumer)',
+                'Planifier les passages de relais (création d’artifacts)',
+                'Assigner des « Agents Virtuels » aux étapes'
+            ],
+            example: "Décider où scinder les conversations pour éviter la dérive."
+        },
+        {
+            num: 5,
+            title: 'Rédiger',
+            desc: "Générer le contenu section par section avec des injections de contexte contrôlées. Ne demandez jamais tout le document d’un coup.",
+            goal: 'Exécuter la génération en blocs isolés et précis.',
+            howTo: "Lancer le prompt pour la Section 1. Stop. Relire. Nettoyer le contexte si besoin. Lancer le prompt pour la Section 2. Ne jamais tout demander en une fois.",
+            details: [
+                'Charger le contexte spécifique de la Section 1',
+                'Rédiger la Section 1',
+                'Nettoyer le contexte / Ouvrir un nouveau chat',
+                'Charger le contexte de la Section 2',
+                'Rédiger la Section 2'
+            ],
+            example: "Rédiger la Section 2 en n’utilisant que la recherche pertinente."
+        },
+        {
+            num: 6,
+            title: 'Affiner',
+            desc: "Itérer avec des boucles de feedback ciblées. Ne dites pas « améliore » — donnez un feedback d’ingénierie.",
+            goal: 'Polir la sortie avec des critères précis plutôt qu’un feedback flou.',
+            howTo: "Utiliser une « Persona Éditeur » séparée. Lui demander de critiquer le brouillon par rapport au « Document de Paramètres » de l’étape 1.",
+            details: [
+                'Critiquer par rapport aux paramètres « Définir »',
+                'Vérifier les « AI-ismes » et répétitions',
+                'Vérifier l’exactitude factuelle via la Recherche',
+                'Finition sur le ton et le flux'
+            ],
+            example: "Critiquer en fonction de la persona spécifique définie en étape 1."
+        }
+    ]
+    : [
+        {
+            num: 1,
+            title: "Define",
+            desc: "Establish all parameters upfront. Before opening any chat, you define the 'rules of engagement' for the project.",
+            goal: "Establish the constraints that will prevent the model from guessing.",
+            howTo: "Create a 'Parameters Document' listing Audience, Objective, Tone, and Format. Treat this as your 'contract' with the AI.",
+            details: [
+                "Audience Persona (Who is this for?)",
+                "Goal/Objective (What must this achieve?)",
+                "Tone/Voice (Brand guidelines)",
+                "Format Specs (Length, structure, file type)"
+            ],
+            example: "Defining a 'Proposal' vs. defining a 'Consulting Report'."
+        },
+        {
+            num: 2,
+            title: "Research",
+            desc: "Gather, organize, and prepare resources before the AI sees them. Don't rely on the AI's training data alone.",
+            goal: "Feed the context window with high-quality source material so it doesn't hallucinate.",
+            howTo: "Gather PDFs, URLs, and notes. Ask an AI to 'clean' and summarize them into a dense 'Context Artifact' before using them in drafting.",
+            details: [
+                "Collect source documents",
+                "Summarize long PDFs into 'Context Artifacts'",
+                "Sanitize sensitive data",
+                "Create a 'Knowledge Map' for the project"
+            ],
+            example: "Compiling research for a presentation vs. for deep analysis."
+        },
+        {
+            num: 3,
+            title: "Structure",
+            desc: "Build the content architecture (outline) independent of the prose. The AI needs a skeleton to hang the words on.",
+            goal: "Define the logical flow independent of the prose generation.",
+            howTo: "Generate a nested outline (H2s, H3s). Review and approve the skeleton *before* generating a single paragraph of text.",
+            details: [
+                "Create a bulleted outline",
+                "Define the objective of EACH section",
+                "Estimate length per section",
+                "Identify required data points per section"
+            ],
+            example: "Creating the skeleton for a 5-section document."
+        },
+        {
+            num: 4,
+            title: "Plan",
+            isCritical: true,
+            desc: "CRITICAL: Plan the process, not just the document. This is where you engineer the context window usage.",
+            goal: "Architect the conversation flow to manage the token budget.",
+            howTo: "Determine if this fits in one chat or needs splitting. Create a step-by-step 'Execution Plan' listing which artifacts are needed at each stage.",
+            details: [
+                "Decide: One chat or multiple?",
+                "Identify Context Checkpoints (when to summarize)",
+                "Plan the Handoffs (Artifact creation)",
+                "Assign 'Virtual Agents' to steps"
+            ],
+            example: "Deciding where to split conversations to avoid drift."
+        },
+        {
+            num: 5,
+            title: "Draft",
+            desc: "Generate content section by section with controlled context injections. Never ask for the whole document at once.",
+            goal: "Execute the content generation in isolated, high-focus chunks.",
+            howTo: "Run the prompt for Section 1. Stop. Review. Clear context if needed. Run prompt for Section 2. Never ask for the whole thing at once.",
+            details: [
+                "Load specific context for Section 1",
+                "Draft Section 1",
+                "Clear context / Open new chat",
+                "Load context for Section 2",
+                "Draft Section 2"
+            ],
+            example: "Drafting Section 2 using only the relevant research."
+        },
+        {
+            num: 6,
+            title: "Refine",
+            desc: "Iterate with focused feedback loops. Don't say 'make it better'—give engineering feedback.",
+            goal: "Polish the output using specific criteria rather than vague feedback.",
+            howTo: "Use a separate 'Editor Persona'. Ask it to critique the draft against the original 'Parameters Document' from Step 1.",
+            details: [
+                "Critique against the 'Define' parameters",
+                "Check for 'AI-isms' and repetitive patterns",
+                "Verify factual accuracy against Research",
+                "Final polish for tone and flow"
+            ],
+            example: "Critiquing against the specific persona defined in Step 1."
+        }
+    ];
+
+const t = isFr
+    ? {
+        title: '3.1 La méthodologie en 6 étapes',
+        checklist: 'Checklist',
+        example: 'Exemple',
+        critical: 'Phase la plus critique',
+        beforeLabel: 'Avant',
+        beforeText: 'Prompting aléatoire',
+        beforeDesc: '« Voici des infos, écris un rapport. »',
+        afterLabel: 'Après',
+        afterText: 'Méthodologie systématique',
+        afterDesc: '« En suivant la structure définie, rédige la Section 1 en utilisant le résumé de recherche… »'
     }
-];
+    : {
+        title: '3.1 The 6-Step Methodology',
+        checklist: 'Checklist',
+        example: 'Example',
+        critical: 'Most Critical Phase',
+        beforeLabel: 'Before',
+        beforeText: 'Random Prompting',
+        beforeDesc: '"Here is some info, please write a report about it."',
+        afterLabel: 'After',
+        afterText: 'Systematic Methodology',
+        afterDesc: '"Following the defined structure, draft Section 1 using the attached research summary..."'
+    };
 ---
 
 <section id="methodology" class="pt-8 pb-16 md:pt-12 md:pb-24">
     <div class="max-w-6xl w-full px-6 md:px-12">
         <h2 class="text-3xl md:text-4xl font-bold mb-16 text-left text-white">
-            3.1 The 6-Step Methodology
+            {t.title}
         </h2>
 
         {/* Tab Navigation */}
@@ -101,7 +229,7 @@ const steps = [
                     </div>
                     <span class={`font-bold text-sm ${step.num === 1 ? 'text-blue-400' : 'text-gray-400 group-hover:text-gray-200'}`}>
                         {step.title}
-                        {step.isCritical && <span class="block text-[10px] text-purple-400 font-normal mt-1">(Critical)</span>}
+                        {step.isCritical && <span class="block text-[10px] text-purple-400 font-normal mt-1">{isFr ? '(Critique)' : '(Critical)'}</span>}
                     </span>
                     
                     {/* Active Indicator Arrow */}
@@ -111,46 +239,67 @@ const steps = [
         </div>
 
         {/* Main Content Area */}
-        <div class="relative bg-gray-900 border border-gray-800 rounded-2xl p-8 md:p-12 shadow-2xl min-h-[400px]">
+        <div class="relative bg-gray-900 border border-gray-800 rounded-2xl p-8 md:p-12 shadow-2xl min-h-[500px]">
             {steps.map((step) => (
                 <div 
                     class={`step-content transition-opacity duration-300 p-8 md:p-12 ${step.num === 1 ? 'block opacity-100' : 'hidden opacity-0 absolute inset-0'}`}
                     data-step={step.num}
                 >
-                    <div class="flex items-center gap-4 mb-6">
+                    <div class="flex items-center gap-4 mb-8">
                         <span class="text-6xl font-bold text-gray-800 select-none">{step.num}</span>
                         <div>
                             <h3 class="text-2xl font-bold text-white">{step.title}</h3>
-                            {step.isCritical && <span class="inline-block px-2 py-0.5 bg-purple-900/30 text-purple-400 text-xs rounded border border-purple-500/30">Most Critical Phase</span>}
+                            {step.isCritical && <span class="inline-block px-2 py-0.5 bg-purple-900/30 text-purple-400 text-xs rounded border border-purple-500/30">{t.critical}</span>}
                         </div>
                     </div>
 
-                    <div class="grid md:grid-cols-2 gap-12">
-                        <div>
-                            <p class="text-lg text-gray-300 mb-6 leading-relaxed">
-                                {step.desc}
-                            </p>
-                            <div class="p-4 bg-blue-900/10 border border-blue-500/20 rounded-lg">
-                                <strong class="text-blue-400 text-sm uppercase tracking-wider block mb-2">Example Scenario</strong>
-                                <p class="text-gray-400 text-sm italic">"{step.example}"</p>
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        {/* Left Column */}
+                        <div class="space-y-8">
+                            <div>
+                                <p class="text-lg text-gray-300 leading-relaxed">
+                                    {step.desc}
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <strong class="text-blue-400 text-sm uppercase tracking-wider block mb-2">{isFr ? 'Objectif' : 'The Goal'}</strong>
+                                <p class="text-gray-400 text-sm border-l-2 border-blue-500/30 pl-4">
+                                    {step.goal}
+                                </p>
+                            </div>
+
+                            <div>
+                                <strong class="text-green-400 text-sm uppercase tracking-wider block mb-2">{isFr ? 'Comment faire' : 'How To Do It'}</strong>
+                                <p class="text-gray-400 text-sm border-l-2 border-green-500/30 pl-4">
+                                    {step.howTo}
+                                </p>
                             </div>
                         </div>
 
-                        <div class="bg-gray-950/50 rounded-xl p-6 border border-gray-800">
-                            <h4 class="font-bold text-gray-400 mb-4 flex items-center gap-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                                </svg>
-                                Key Actions
-                            </h4>
-                            <ul class="space-y-3">
-                                {step.details.map((detail) => (
-                                    <li class="flex items-start gap-3 text-sm text-gray-300">
-                                        <div class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
-                                        {detail}
-                                    </li>
-                                ))}
-                            </ul>
+                        {/* Right Column */}
+                        <div class="space-y-6">
+                            <div class="bg-gray-950/50 rounded-xl p-6 border border-gray-800">
+                                <h4 class="font-bold text-gray-400 mb-4 flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                    </svg>
+                                    {t.checklist}
+                                </h4>
+                                <ul class="space-y-3">
+                                    {step.details.map((detail) => (
+                                        <li class="flex items-start gap-3 text-sm text-gray-300">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 flex-shrink-0"></div>
+                                            {detail}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div class="p-4 bg-blue-900/10 border border-blue-500/20 rounded-lg">
+                                <strong class="text-blue-400 text-xs uppercase tracking-wider block mb-1">{t.example}</strong>
+                                <p class="text-gray-400 text-xs italic">"{step.example}"</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -161,14 +310,14 @@ const steps = [
         <div class="mt-16 bg-gradient-to-r from-gray-900 to-gray-800 rounded-xl p-1 border border-gray-700">
             <div class="grid md:grid-cols-2">
                 <div class="p-8 text-left border-b md:border-b-0 md:border-r border-gray-700">
-                    <h4 class="text-gray-400 font-bold uppercase tracking-wider mb-2">Before</h4>
-                    <div class="text-xl text-red-400 font-medium mb-4">Random Prompting</div>
-                    <p class="text-sm text-gray-500">"Here is some info, please write a report about it."</p>
+                    <h4 class="text-gray-400 font-bold uppercase tracking-wider mb-2">{t.beforeLabel}</h4>
+                    <div class="text-xl text-red-400 font-medium mb-4">{t.beforeText}</div>
+                    <p class="text-sm text-gray-500">{t.beforeDesc}</p>
                 </div>
                 <div class="p-8 text-left bg-gray-800/50 rounded-r-xl">
-                    <h4 class="text-gray-400 font-bold uppercase tracking-wider mb-2">After</h4>
-                    <div class="text-xl text-green-400 font-medium mb-4">Systematic Methodology</div>
-                    <p class="text-sm text-gray-400">"Following the defined structure, draft Section 1 using the attached research summary..."</p>
+                    <h4 class="text-gray-400 font-bold uppercase tracking-wider mb-2">{t.afterLabel}</h4>
+                    <div class="text-xl text-green-400 font-medium mb-4">{t.afterText}</div>
+                    <p class="text-sm text-gray-400">{t.afterDesc}</p>
                 </div>
             </div>
         </div>

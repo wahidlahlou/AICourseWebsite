@@ -6,111 +6,245 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const isFr = lang === 'fr';
 
-const examples = [
-    {
-        id: 1,
-        title: "Executive Business Proposal",
-        subtitle: "B2B Sales • 15 Pages",
-        techniques: ['PRD Creation', 'Research Artifacts', 'Process Plan', 'Conversation Splits'],
-        result: "Professional proposal completed in 4 hours (vs typical 12+ hours). No 'AI drift' in later sections because context was compartmentalized.",
-        visual: "timeline",
-        methodology: {
-            define: "Created a 'Proposal Parameters' document defining the client pain points, our solution stack, and the required 'Consultative/Authoritative' tone.",
-            research: "Ingested client's RFP and our product specs. Asked AI to generate a 'Gap Analysis' artifact to use as the core logic.",
-            structure: "Designed a 5-section outline: Executive Summary, Problem Statement, Solution Architecture, Implementation Plan, Pricing.",
-            plan: "Splitting Strategy: Chat 1 for Sections 1-3 (Strategic). Chat 2 for Sections 4-5 (Technical/Pricing).",
-            draft: "Drafted Section 1 using the Gap Analysis artifact. Validated tone. Then drafted Section 2.",
-            refine: "Critiqued the Executive Summary against the 'C-Suite Persona' to ensure brevity and impact."
+const examples = isFr
+    ? [
+        {
+            id: 1,
+            title: "Proposition commerciale exécutive",
+            subtitle: "Vente B2B • 15 pages",
+            techniques: ['Création PRD', 'Artifacts de recherche', 'Plan de processus', 'Chats séparés'],
+            result: "Proposition professionnelle finalisée en 4 heures (vs 12+ habituellement). Aucune dérive en fin de document grâce à la compartimentation du contexte.",
+            visual: "timeline",
+            methodology: {
+                define: "Création d’un document « Paramètres de proposition » : douleurs client, notre stack solution, ton « Consultatif/Autoritaire » requis.",
+                research: "Ingestion du RFP client et de nos specs produit. Demande à l’IA de générer un artifact « Gap Analysis » comme logique centrale.",
+                structure: "Plan en 5 sections : Résumé exécutif, Problème, Architecture solution, Plan de mise en œuvre, Pricing.",
+                plan: "Stratégie de split : Chat 1 pour Sections 1-3 (strat). Chat 2 pour Sections 4-5 (tech/prix).",
+                draft: "Rédaction de la Section 1 avec l’artifact Gap Analysis. Validation du ton. Puis rédaction de la Section 2.",
+                refine: "Critique du Résumé exécutif versus la « Persona C-Suite » pour concision et impact."
+            }
+        },
+        {
+            id: 2,
+            title: "Rapport business trimestriel",
+            subtitle: "Corporate • Analyse de données",
+            techniques: ['Artifacts mémoire', 'Isolation des données', 'Ton exécutif'],
+            result: "Rapport piloté par la donnée avec narration cohérente et ton exécutif constant. Zéro chiffre halluciné.",
+            visual: "none",
+            methodology: {
+                define: "Objectif : résumer la performance T3. Audience : Conseil d’administration. Ton : objectif, data-first.",
+                research: "Upload des CSV du T3. Création d’un artifact « Indicateurs clés » listant les faits indéniables.",
+                structure: "Plan : KPIs globaux -> Déclinaison par département -> Analyse de risque -> Guidance future.",
+                plan: "Étape critique : l’artifact « Indicateurs clés » doit être réinjecté dans chaque prompt pour éviter la dérive des chiffres.",
+                draft: "Rédaction de « Déclinaison par département » en itérant et en vérifiant les CSV à chaque passage.",
+                refine: "Chasse au « fluff ». Suppression des adjectifs. Chaque affirmation renvoie à un indicateur précis."
+            }
+        },
+        {
+            id: 3,
+            title: "Kit de campagne marketing",
+            subtitle: "Multi-canal • 12 livrables",
+            techniques: ['Artifact Voix de marque', 'Rédaction parallèle', 'Cohérence des assets'],
+            result: "Campagne cohérente avec un message aligné sur 12+ contenus, générés en parallèle.",
+            visual: "brand",
+            methodology: {
+                define: "Objectif : lancement Produit X. Voix de marque : « Esprit mais professionnel ».",
+                research: "Synthèse d’analyse concurrentielle. Liste des USP produit.",
+                structure: "Liste des assets : 5 emails, 1 landing page, 10 posts sociaux, 1 communiqué.",
+                plan: "Création d’un artifact « Voix de marque ». Chats séparés Emails vs Social, tous deux référencent le MÊME artifact de voix.",
+                draft: "Rédaction des emails en premier pour verrouiller la narration. Puis adaptation pour les posts sociaux.",
+                refine: "Revue croisée de tous les assets : « Est-ce que tout semble écrit par la même personne ? »"
+            }
+        },
+        {
+            id: 4,
+            title: "Pitch deck investisseur",
+            subtitle: "Series A • 15 slides",
+            techniques: ['Flux narratif', 'Boucles de critique', 'Descriptions visuelles'],
+            result: "Narratif convaincant équilibrant vision et traction. Visuels générés via prompts Midjourney.",
+            visual: "none",
+            methodology: {
+                define: "Audience : VCs. Objectif : obtenir un deuxième meeting. Ton : confiant, urgent.",
+                research: "Données de taille de marché. Matrice concurrentielle.",
+                structure: "Flow standard 15 slides (Problème, Solution, Marché, Traction, Équipe).",
+                plan: "Focus sur le « script » d’abord, visuels ensuite. Une slide par prompt pour garder la focalisation.",
+                draft: "Rédaction du script narratif pour chaque slide. Puis demande de « prompts DALL-E » pour les visuels.",
+                refine: "Simulation Q&R VC : « Agis en investisseur sceptique et démonte cette slide. »"
+            }
+        },
+        {
+            id: 5,
+            title: "Livre blanc long format",
+            subtitle: "Thought leadership • 3 000 mots",
+            techniques: ['Intégration SEO', 'Recherche poussée', 'Rédaction par section'],
+            result: "Contenu SEO bien classé qui lit comme une analyse experte, pas du « texte IA ».",
+            visual: "none",
+            methodology: {
+                define: "Sujet : futur de la fintech. Audience : CTO. Mots-clés SEO : « Finance embarquée », « API-first ».",
+                research: "Synthèse de 5 rapports récents en une « Base de connaissances ».",
+                structure: "Plan imbriqué profond (H2/H3).",
+                plan: "Un chat par grande section (Intro, Corps 1, Corps 2, Conclusion).",
+                draft: "Rédaction de la Section 1. Résumé. Passage du résumé au Chat 2 pour maintenir le flux.",
+                refine: "Édition manuelle pour varier le rythme et la longueur des phrases."
+            }
+        },
+        {
+            id: 6,
+            title: "Proposition client",
+            subtitle: "Services pro • Sur-mesure",
+            techniques: ['Templates réutilisables', 'Variables de personnalisation', 'Tableaux de prix'],
+            result: "Propositions standardisées et qualitatives générées en minutes, fortement personnalisées au client.",
+            visual: "none",
+            methodology: {
+                define: "Client : Acme Corp. Besoin : refonte de site.",
+                research: "Audit du site actuel. Notes de réunion.",
+                structure: "Template standard de proposition d’agence.",
+                plan: "Injecter les données d’audit dans la section « Problématique » du template.",
+                draft: "Remplissage des sections variables avec les notes de meeting.",
+                refine: "Vérification des prix et des timelines."
+            }
         }
-    },
-    {
-        id: 2,
-        title: "Quarterly Business Report",
-        subtitle: "Corporate • Data Analysis",
-        techniques: ['Memory Artifacts', 'Data Isolation', 'Executive Tone'],
-        result: "Data-driven report with consistent narrative and executive-level tone throughout. Zero hallucinated numbers.",
-        visual: "none",
-        methodology: {
-            define: "Goal: Summarize Q3 performance. Audience: Board of Directors. Tone: Objective, data-first.",
-            research: "Uploaded CSVs of Q3 metrics. Created a 'Key Metrics' artifact (text file) listing the undeniable facts.",
-            structure: "Outline: High-level KPIs -> Department Breakdown -> Risk Analysis -> Forward Guidance.",
-            plan: "Critical Step: The 'Key Metrics' artifact must be re-injected in every single prompt to prevent number drift.",
-            draft: "Drafted the 'Department Breakdown' iteratively, checking against the CSV data at each turn.",
-            refine: "Checked for 'fluff'. Removed adjectives. Ensured every claim referenced a specific metric."
+    ]
+    : [
+        {
+            id: 1,
+            title: "Executive Business Proposal",
+            subtitle: "B2B Sales • 15 Pages",
+            techniques: ['PRD Creation', 'Research Artifacts', 'Process Plan', 'Conversation Splits'],
+            result: "Professional proposal completed in 4 hours (vs typical 12+ hours). No 'AI drift' in later sections because context was compartmentalized.",
+            visual: "timeline",
+            methodology: {
+                define: "Created a 'Proposal Parameters' document defining the client pain points, our solution stack, and the required 'Consultative/Authoritative' tone.",
+                research: "Ingested client's RFP and our product specs. Asked AI to generate a 'Gap Analysis' artifact to use as the core logic.",
+                structure: "Designed a 5-section outline: Executive Summary, Problem Statement, Solution Architecture, Implementation Plan, Pricing.",
+                plan: "Splitting Strategy: Chat 1 for Sections 1-3 (Strategic). Chat 2 for Sections 4-5 (Technical/Pricing).",
+                draft: "Drafted Section 1 using the Gap Analysis artifact. Validated tone. Then drafted Section 2.",
+                refine: "Critiqued the Executive Summary against the 'C-Suite Persona' to ensure brevity and impact."
+            }
+        },
+        {
+            id: 2,
+            title: "Quarterly Business Report",
+            subtitle: "Corporate • Data Analysis",
+            techniques: ['Memory Artifacts', 'Data Isolation', 'Executive Tone'],
+            result: "Data-driven report with consistent narrative and executive-level tone throughout. Zero hallucinated numbers.",
+            visual: "none",
+            methodology: {
+                define: "Goal: Summarize Q3 performance. Audience: Board of Directors. Tone: Objective, data-first.",
+                research: "Uploaded CSVs of Q3 metrics. Created a 'Key Metrics' artifact (text file) listing the undeniable facts.",
+                structure: "Outline: High-level KPIs -> Department Breakdown -> Risk Analysis -> Forward Guidance.",
+                plan: "Critical Step: The 'Key Metrics' artifact must be re-injected in every single prompt to prevent number drift.",
+                draft: "Drafted the 'Department Breakdown' iteratively, checking against the CSV data at each turn.",
+                refine: "Checked for 'fluff'. Removed adjectives. Ensured every claim referenced a specific metric."
+            }
+        },
+        {
+            id: 3,
+            title: "Marketing Campaign Package",
+            subtitle: "Multi-Channel • 12 Pieces",
+            techniques: ['Brand Voice Artifact', 'Parallel Drafting', 'Asset Consistency'],
+            result: "Cohesive campaign with consistent messaging across 12+ distinct content pieces, generated in parallel.",
+            visual: "brand",
+            methodology: {
+                define: "Campaign Goal: Launch Product X. Brand Voice: 'Witty but Professional'.",
+                research: "Competitor analysis summary. Product USP list.",
+                structure: "Asset List: 5 Emails, 1 Landing Page, 10 Social Posts, 1 Press Release.",
+                plan: "Created a 'Brand Voice' artifact. Used separate chats for Emails vs Social, but both referenced the SAME Voice Artifact.",
+                draft: "Drafted emails first to establish the narrative. Then drafted social posts adapting that narrative.",
+                refine: "Cross-checked all assets: 'Do they sound like they came from the same person?'"
+            }
+        },
+        {
+            id: 4,
+            title: "Investor Pitch Deck",
+            subtitle: "Series A • 15 Slides",
+            techniques: ['Narrative Flow', 'Critique Loops', 'Visual Descriptions'],
+            result: "Compelling narrative that balanced vision with traction. Visuals generated via Midjourney prompts.",
+            visual: "none",
+            methodology: {
+                define: "Audience: VCs. Goal: Get the second meeting. Tone: Confident, Urgent.",
+                research: "Market sizing data. Competitor matrix.",
+                structure: "15-slide standard flow (Problem, Solution, Market, Traction, Team).",
+                plan: "Focus on the 'Script' first, visuals second. One slide per prompt to maintain focus.",
+                draft: "Drafted the narrative script for each slide. Then asked for 'DALL-E image prompts' for the visual side.",
+                refine: "Simulated a VC Q&A: 'Act as a skeptical investor and tear this slide apart.'"
+            }
+        },
+        {
+            id: 5,
+            title: "Long-Form White Paper",
+            subtitle: "Thought Leadership • 3,000 Words",
+            techniques: ['SEO Integration', 'Deep Research', 'Sectional Drafting'],
+            result: "High-ranking SEO content that reads like expert analysis, not 'AI slop'.",
+            visual: "none",
+            methodology: {
+                define: "Topic: Future of Fintech. Audience: CTOs. SEO Keywords: 'Embedded Finance', 'API-first'.",
+                research: "Summarized 5 recent industry reports into a 'Knowledge Base'.",
+                structure: "Deep nested outline (H2s and H3s).",
+                plan: "One chat per major section (Introduction, Body Part 1, Body Part 2, Conclusion).",
+                draft: "Drafted Section 1. Summarized it. Passed summary to Chat 2 for Section 2 to maintain flow.",
+                refine: "Manual edit for 'burstiness' and sentence variety."
+            }
+        },
+        {
+            id: 6,
+            title: "Client Proposal",
+            subtitle: "Professional Services • Custom",
+            techniques: ['Reusable Templates', 'Customization Variables', 'Pricing Tables'],
+            result: "Standardized high-quality proposals generated in minutes, highly personalized to the client.",
+            visual: "none",
+            methodology: {
+                define: "Client: Acme Corp. Need: Website Redesign.",
+                research: "Client's current site audit. Meeting notes.",
+                structure: "Standard Agency Proposal Template.",
+                plan: "Inject Client Audit data into the 'Problem Statement' section of the template.",
+                draft: "Filled in the variable sections of the template using the meeting notes.",
+                refine: "Price check and timeline verification."
+            }
         }
-    },
-    {
-        id: 3,
-        title: "Marketing Campaign Package",
-        subtitle: "Multi-Channel • 12 Pieces",
-        techniques: ['Brand Voice Artifact', 'Parallel Drafting', 'Asset Consistency'],
-        result: "Cohesive campaign with consistent messaging across 12+ distinct content pieces, generated in parallel.",
-        visual: "brand",
-        methodology: {
-            define: "Campaign Goal: Launch Product X. Brand Voice: 'Witty but Professional'.",
-            research: "Competitor analysis summary. Product USP list.",
-            structure: "Asset List: 5 Emails, 1 Landing Page, 10 Social Posts, 1 Press Release.",
-            plan: "Created a 'Brand Voice' artifact. Used separate chats for Emails vs Social, but both referenced the SAME Voice Artifact.",
-            draft: "Drafted emails first to establish the narrative. Then drafted social posts adapting that narrative.",
-            refine: "Cross-checked all assets: 'Do they sound like they came from the same person?'"
-        }
-    },
-    {
-        id: 4,
-        title: "Investor Pitch Deck",
-        subtitle: "Series A • 15 Slides",
-        techniques: ['Narrative Flow', 'Critique Loops', 'Visual Descriptions'],
-        result: "Compelling narrative that balanced vision with traction. Visuals generated via Midjourney prompts.",
-        visual: "none",
-        methodology: {
-            define: "Audience: VCs. Goal: Get the second meeting. Tone: Confident, Urgent.",
-            research: "Market sizing data. Competitor matrix.",
-            structure: "15-slide standard flow (Problem, Solution, Market, Traction, Team).",
-            plan: "Focus on the 'Script' first, visuals second. One slide per prompt to maintain focus.",
-            draft: "Drafted the narrative script for each slide. Then asked for 'DALL-E image prompts' for the visual side.",
-            refine: "Simulated a VC Q&A: 'Act as a skeptical investor and tear this slide apart.'"
-        }
-    },
-    {
-        id: 5,
-        title: "Long-Form White Paper",
-        subtitle: "Thought Leadership • 3,000 Words",
-        techniques: ['SEO Integration', 'Deep Research', 'Sectional Drafting'],
-        result: "High-ranking SEO content that reads like expert analysis, not 'AI slop'.",
-        visual: "none",
-        methodology: {
-            define: "Topic: Future of Fintech. Audience: CTOs. SEO Keywords: 'Embedded Finance', 'API-first'.",
-            research: "Summarized 5 recent industry reports into a 'Knowledge Base'.",
-            structure: "Deep nested outline (H2s and H3s).",
-            plan: "One chat per major section (Introduction, Body Part 1, Body Part 2, Conclusion).",
-            draft: "Drafted Section 1. Summarized it. Passed summary to Chat 2 for Section 2 to maintain flow.",
-            refine: "Manual edit for 'burstiness' and sentence variety."
-        }
-    },
-    {
-        id: 6,
-        title: "Client Proposal",
-        subtitle: "Professional Services • Custom",
-        techniques: ['Reusable Templates', 'Customization Variables', 'Pricing Tables'],
-        result: "Standardized high-quality proposals generated in minutes, highly personalized to the client.",
-        visual: "none",
-        methodology: {
-            define: "Client: Acme Corp. Need: Website Redesign.",
-            research: "Client's current site audit. Meeting notes.",
-            structure: "Standard Agency Proposal Template.",
-            plan: "Inject Client Audit data into the 'Problem Statement' section of the template.",
-            draft: "Filled in the variable sections of the template using the meeting notes.",
-            refine: "Price check and timeline verification."
-        }
+    ];
+
+const t = isFr
+    ? {
+        title: '4.2 Exemples réels : la méthodologie en action',
+        techniques: 'Techniques',
+        result: 'Résultat',
+        view: 'Voir la méthodologie complète',
+        modalTitle: 'Détail de la méthodologie',
+        contextSplit: 'Stratégie de split de contexte',
+        researchChat: 'Chat Recherche',
+        drafting1: 'Chat Rédaction 1',
+        drafting2: 'Chat Rédaction 2',
+        sections13: 'Sections 1-3',
+        sections45: 'Sections 4-5',
+        output: 'Sortie : summary artifact',
+        close: 'Fermer',
+        steps: ['Définir', 'Rechercher', 'Structurer', 'Planifier', 'Rédiger', 'Affiner'],
     }
-];
+    : {
+        title: '4.2 Real Examples: Methodology in Action',
+        techniques: 'Techniques',
+        result: 'Result',
+        view: 'View Full Methodology',
+        modalTitle: 'Methodology Breakdown',
+        contextSplit: 'Context Split Strategy',
+        researchChat: 'Research Chat',
+        drafting1: 'Drafting Chat 1',
+        drafting2: 'Drafting Chat 2',
+        sections13: 'Sections 1-3',
+        sections45: 'Sections 4-5',
+        output: 'Output: Summary Artifact',
+        close: 'Close',
+        steps: ['Define', 'Research', 'Structure', 'Plan', 'Draft', 'Refine'],
+    };
 ---
 
 <section id="examples" class="py-16 md:py-24 border-t border-gray-800">
     <div class="max-w-6xl w-full px-6 md:px-12">
         <h2 class="text-3xl md:text-4xl font-bold mb-12 text-left text-white">
-            4.2 Real Examples: Methodology in Action
+            {t.title}
         </h2>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -124,7 +258,7 @@ const examples = [
                     
                     <div class="p-6 flex-grow flex flex-col">
                         <div class="mb-4 flex-grow">
-                            <strong class="text-gray-300 text-xs block mb-2 uppercase tracking-wider">Techniques</strong>
+                            <strong class="text-gray-300 text-xs block mb-2 uppercase tracking-wider">{t.techniques}</strong>
                             <div class="flex flex-wrap gap-2">
                                 {ex.techniques.slice(0, 3).map(t => (
                                     <span class="px-2 py-1 bg-blue-900/20 text-blue-300 text-[10px] rounded border border-blue-900/30">{t}</span>
@@ -133,7 +267,7 @@ const examples = [
                         </div>
                         
                         <div class="mb-6">
-                            <strong class="text-gray-300 text-xs block mb-2 uppercase tracking-wider">Result</strong>
+                            <strong class="text-gray-300 text-xs block mb-2 uppercase tracking-wider">{t.result}</strong>
                             <p class="text-sm text-gray-400 line-clamp-3">{ex.result}</p>
                         </div>
 
@@ -141,7 +275,7 @@ const examples = [
                             class="w-full py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm text-white transition-colors flex items-center justify-center gap-2 open-modal-btn"
                             data-target={`modal-${ex.id}`}
                         >
-                            View Full Methodology
+                            {t.view}
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -154,11 +288,11 @@ const examples = [
 
         {/* Modals */}
         {examples.map((ex) => (
-            <dialog id={`modal-${ex.id}`} class="bg-transparent p-0 w-full max-w-4xl h-full md:h-auto md:max-h-[90vh] backdrop:bg-black/80 backdrop:backdrop-blur-sm">
+            <dialog id={`modal-${ex.id}`} class="m-auto bg-transparent p-0 w-full max-w-4xl h-full md:h-auto md:max-h-[90vh] backdrop:bg-black/80 backdrop:backdrop-blur-sm">
                 <div class="bg-gray-900 border border-gray-700 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-full">
                     <div class="p-6 border-b border-gray-800 flex justify-between items-center bg-gray-950">
                         <div>
-                            <span class="text-blue-500 text-xs font-bold uppercase tracking-wider">Methodology Breakdown</span>
+                            <span class="text-blue-500 text-xs font-bold uppercase tracking-wider">{t.modalTitle}</span>
                             <h3 class="text-2xl font-bold text-white">{ex.title}</h3>
                         </div>
                         <button class="text-gray-400 hover:text-white close-modal-btn p-2">
@@ -172,21 +306,21 @@ const examples = [
                         {/* Visuals for specific examples */}
                         {ex.visual === 'timeline' && (
                             <div class="mb-8 p-6 bg-gray-950 rounded-lg border border-gray-800">
-                                <h4 class="text-xs text-gray-500 uppercase mb-4 text-center">Context Split Strategy</h4>
+                                <h4 class="text-xs text-gray-500 uppercase mb-4 text-center">{t.contextSplit}</h4>
                                 <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                                     <div class="text-center p-3 bg-gray-800 rounded border border-gray-700 w-full">
-                                        <div class="text-xs text-gray-300 font-bold">Research Chat</div>
-                                        <div class="text-[10px] text-gray-500">Output: Summary Artifact</div>
+                                        <div class="text-xs text-gray-300 font-bold">{t.researchChat}</div>
+                                        <div class="text-[10px] text-gray-500">{t.output}</div>
                                     </div>
                                     <div class="hidden md:block text-gray-600">→</div>
                                     <div class="text-center p-3 bg-blue-900/20 rounded border border-blue-500/30 w-full">
-                                        <div class="text-xs text-blue-300 font-bold">Drafting Chat 1</div>
-                                        <div class="text-[10px] text-gray-500">Sections 1-3</div>
+                                        <div class="text-xs text-blue-300 font-bold">{t.drafting1}</div>
+                                        <div class="text-[10px] text-gray-500">{t.sections13}</div>
                                     </div>
                                     <div class="hidden md:block text-gray-600">→</div>
                                     <div class="text-center p-3 bg-purple-900/20 rounded border border-purple-500/30 w-full">
-                                        <div class="text-xs text-purple-300 font-bold">Drafting Chat 2</div>
-                                        <div class="text-[10px] text-gray-500">Sections 4-5</div>
+                                        <div class="text-xs text-purple-300 font-bold">{t.drafting2}</div>
+                                        <div class="text-[10px] text-gray-500">{t.sections45}</div>
                                     </div>
                                 </div>
                             </div>
@@ -194,12 +328,12 @@ const examples = [
 
                         <div class="space-y-6">
                             {[
-                                { step: 1, title: "Define", content: ex.methodology.define },
-                                { step: 2, title: "Research", content: ex.methodology.research },
-                                { step: 3, title: "Structure", content: ex.methodology.structure },
-                                { step: 4, title: "Plan", content: ex.methodology.plan, isCritical: true },
-                                { step: 5, title: "Draft", content: ex.methodology.draft },
-                                { step: 6, title: "Refine", content: ex.methodology.refine }
+                                { step: 1, title: t.steps[0], content: ex.methodology.define },
+                                { step: 2, title: t.steps[1], content: ex.methodology.research },
+                                { step: 3, title: t.steps[2], content: ex.methodology.structure },
+                                { step: 4, title: t.steps[3], content: ex.methodology.plan, isCritical: true },
+                                { step: 5, title: t.steps[4], content: ex.methodology.draft },
+                                { step: 6, title: t.steps[5], content: ex.methodology.refine }
                             ].map((step) => (
                                 <div class={`flex gap-4 ${step.isCritical ? 'bg-purple-900/10 p-4 rounded-lg border border-purple-500/20' : ''}`}>
                                     <div class={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${step.isCritical ? 'bg-purple-600 text-white' : 'bg-gray-800 text-gray-400'}`}>
@@ -218,7 +352,7 @@ const examples = [
                     
                     <div class="p-6 border-t border-gray-800 bg-gray-950 flex justify-end">
                         <button class="px-6 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors close-modal-btn">
-                            Close
+                            {t.close}
                         </button>
                     </div>
                 </div>

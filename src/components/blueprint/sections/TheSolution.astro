@@ -4,55 +4,122 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const isFr = lang === 'fr';
+
+const t = isFr
+    ? {
+        title: '2.1 Cadre du Context Engineering',
+        intro: "Si le problème est mathématique (la fenêtre de contexte), la solution doit être structurelle. Vous ne pouvez pas « prompt-er » pour dépasser une limite mémoire — vous devez l'ingénier.",
+        hierarchy: 'La hiérarchie du contrôle',
+        frameworkLabel: 'Le Framework',
+        frameworkTitle: 'Context Engineering',
+        frameworkDesc: 'La stratégie globale pour gérer la mémoire et le contexte des IA.',
+        methodologyLabel: 'Votre méthodologie',
+        methodologyTitle: 'Le processus en 6 étapes',
+        methodologyDesc: 'Définir • Rechercher • Structurer • Planifier • Rédiger • Affiner',
+        insightTitle: 'Insight clé',
+        insightQuote: 'Les développeurs sont déjà des power users de l’IA car ils ont dû bâtir des méthodologies pour générer du code. Le code est impitoyable : une erreur casse tout. Ce cours transpose cet état d’esprit d’ingénierie vers la création de contenu.',
+        shiftTitle: 'Le changement fondamental',
+        shiftBody: 'Nous passons de « l’IA conversationnelle » (discuter et espérer) à « l’IA conçue » (planifier et exécuter).',
+        beforeTitle: 'Approche utilisateur typique',
+        beforeItems: [
+            'Ouvre un chat et commence à taper immédiatement.',
+            'Stratégie de l’espoir : prie pour que l’IA comprenne la nuance.',
+            'Réagit aux mauvaises sorties en discutant avec l’IA.',
+            'Traite l’IA comme une boîte noire magique.',
+        ],
+        afterTitle: 'Approche Context Engineer',
+        afterItems: [
+            'Prépare la structure avant d’ouvrir le chat.',
+            'Stratégie de contrôle : garantit le résultat via des contraintes.',
+            'Empêche les mauvaises sorties en gérant la fenêtre de contexte.',
+            'Traite l’IA comme un outil probabiliste.',
+        ],
+    }
+    : {
+        title: '2.1 Context Engineering Framework',
+        intro: "If the problem is mathematical (the context window), the solution must be structural. You can't \"prompt\" your way out of a memory limit—you have to engineer around it.",
+        hierarchy: 'The Hierarchy of Control',
+        frameworkLabel: 'The Framework',
+        frameworkTitle: 'Context Engineering',
+        frameworkDesc: 'The overarching strategy for managing AI memory and context.',
+        methodologyLabel: 'Your Methodology',
+        methodologyTitle: 'The 6-Step Process',
+        methodologyDesc: 'Define • Research • Structure • Plan • Draft • Refine',
+        insightTitle: 'Key Insight',
+        insightQuote: 'Developers are already AI power users because they had to build methodologies for code generation. Code is unforgiving—one error breaks everything. This course translates that rigorous, developer-level engineering mindset into a system for content creators.',
+        shiftTitle: 'The Fundamental Shift',
+        shiftBody: 'We are moving from "Conversational AI" (chatting and hoping) to "Engineered AI" (planning and executing).',
+        beforeTitle: 'Typical User Approach',
+        beforeItems: [
+            'Opens a chat and starts typing immediately.',
+            'Hope strategy: Prays the AI understands the nuance.',
+            'Reacts to bad output by arguing with the AI.',
+            'Treats AI as a magic black box.',
+        ],
+        afterTitle: 'Context Engineer Approach',
+        afterItems: [
+            'Prepares structure before opening the chat.',
+            'Control strategy: Guarantees results via constraints.',
+            'Prevents bad output by managing the context window.',
+            'Treats AI as a probabilistic tool.',
+        ],
+    };
 ---
 
 <section id="solution" class="pt-8 pb-16 md:pt-12 md:pb-24">
     <div class="max-w-5xl w-full px-6 md:px-12">
         <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">
-            2.1 Context Engineering Framework
+            {t.title}
         </h2>
         
         <p class="text-lg text-gray-300 mb-12 leading-relaxed">
-            If the problem is mathematical (the context window), the solution must be structural. You can't "prompt" your way out of a memory limit—you have to engineer around it.
+            {t.intro}
         </p>
 
         {/* Framework Visual */}
         <div class="bg-gray-800/30 border border-gray-700 rounded-xl p-10 mb-16 relative">
-            <h3 class="text-center text-sm uppercase tracking-wider text-gray-400 mb-8">The Hierarchy of Control</h3>
+            <h3 class="text-center text-sm uppercase tracking-wider text-gray-400 mb-8">{t.hierarchy}</h3>
             
             <div class="flex flex-col items-center">
                 {/* Level 1: The Framework */}
                 <div class="w-full max-w-lg border-2 border-blue-500 rounded-lg p-6 text-center bg-blue-900/10 mb-8 relative">
-                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gray-900 px-4 text-blue-400 font-bold uppercase text-xs">The Framework</div>
-                    <h4 class="text-2xl font-bold text-white mb-2">Context Engineering</h4>
-                    <p class="text-sm text-gray-400">The overarching strategy for managing AI memory and context.</p>
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gray-900 px-4 text-blue-400 font-bold uppercase text-xs">{t.frameworkLabel}</div>
+                    <h4 class="text-2xl font-bold text-white mb-2">{t.frameworkTitle}</h4>
+                    <p class="text-sm text-gray-400">{t.frameworkDesc}</p>
                 </div>
 
                 {/* Connector */}
                 <div class="h-8 w-0.5 bg-gray-600 mb-2"></div>
-                <div class="text-xs text-gray-500 mb-2">Implemented via</div>
+                <div class="text-xs text-gray-500 mb-2">{isFr ? 'Mis en œuvre via' : 'Implemented via'}</div>
                 <div class="h-8 w-0.5 bg-gray-600 mb-8"></div>
 
                 {/* Level 2: The Methodology */}
                 <div class="w-full max-w-md border-2 border-purple-500 rounded-lg p-6 text-center bg-purple-900/10">
-                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gray-900 px-4 text-purple-400 font-bold uppercase text-xs">Your Methodology</div>
-                    <h4 class="text-xl font-bold text-white mb-2">The 6-Step Process</h4>
-                    <p class="text-sm text-gray-400">Define • Research • Structure • Plan • Draft • Refine</p>
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gray-900 px-4 text-purple-400 font-bold uppercase text-xs">{t.methodologyLabel}</div>
+                    <h4 class="text-xl font-bold text-white mb-2">{t.methodologyTitle}</h4>
+                    <p class="text-sm text-gray-400">{t.methodologyDesc}</p>
                 </div>
             </div>
             
-            <div class="mt-8 p-4 bg-gray-900/50 rounded-lg border border-gray-800 text-sm text-gray-400 max-w-2xl mx-auto text-center">
-                <p>
-                    <strong>Key Insight:</strong> Developers are already AI power users because they <em>had</em> to build methodologies for code generation. This course translates those developer-level techniques for content creators.
+            <div class="mt-12 bg-gradient-to-r from-blue-900/20 to-purple-900/20 border border-blue-500/30 p-8 rounded-xl relative max-w-3xl mx-auto text-center shadow-[0_0_30px_rgba(59,130,246,0.15)]">
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-gray-950 px-3 py-1 rounded-full border border-blue-500/50 text-blue-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h4 class="text-lg font-bold text-white mb-3 mt-2 uppercase tracking-widest text-xs text-blue-300">Key Insight</h4>
+                <p class="text-gray-200 italic text-lg leading-relaxed font-serif">
+                    {t.insightQuote}
                 </p>
             </div>
         </div>
 
         {/* The Shift */}
         <div class="mb-12">
-            <h3 class="text-xl font-bold text-white mb-6">The Fundamental Shift</h3>
+            <h3 class="text-xl font-bold text-white mb-6">{t.shiftTitle}</h3>
             <p class="text-gray-300 leading-relaxed mb-8">
-                We are moving from "Conversational AI" (chatting and hoping) to "Engineered AI" (planning and executing).
+                {t.shiftBody}
             </p>
 
             {/* Comparison Visual */}
@@ -63,25 +130,15 @@ const { lang = 'en' } = Astro.props;
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
-                        Typical User Approach
+                        {t.beforeTitle}
                     </h4>
                     <ul class="space-y-4 text-sm text-gray-400">
-                        <li class="flex items-start gap-2">
-                            <span class="text-red-500/50">•</span>
-                            <span>Opens a chat and starts typing immediately.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-red-500/50">•</span>
-                            <span>"Hope strategy": Prays the AI understands the nuance.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-red-500/50">•</span>
-                            <span>Reacts to bad output by arguing with the AI.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-red-500/50">•</span>
-                            <span>Treats AI as a magic black box.</span>
-                        </li>
+                        {t.beforeItems.map((item) => (
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500/50">•</span>
+                                <span>{item}</span>
+                            </li>
+                        ))}
                     </ul>
                 </div>
 
@@ -91,25 +148,15 @@ const { lang = 'en' } = Astro.props;
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                         </svg>
-                        Context Engineer Approach
+                        {t.afterTitle}
                     </h4>
                     <ul class="space-y-4 text-sm text-gray-300">
-                         <li class="flex items-start gap-2">
-                            <span class="text-blue-500">•</span>
-                            <span>Prepares structure before opening the chat.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-blue-500">•</span>
-                            <span>"Control strategy": Guarantees results via constraints.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-blue-500">•</span>
-                            <span>Prevents bad output by managing the context window.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-blue-500">•</span>
-                            <span>Treats AI as a probabilistic tool.</span>
-                        </li>
+                        {t.afterItems.map((item) => (
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-500">•</span>
+                                <span>{item}</span>
+                            </li>
+                        ))}
                     </ul>
                 </div>
             </div>

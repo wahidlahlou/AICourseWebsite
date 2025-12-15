@@ -3,59 +3,70 @@ import BlueprintLayout from '../../layouts/BlueprintLayout.astro';
 import TableOfContents from '../../components/blueprint/TableOfContents.astro';
 
 // Components
+import PartSeparator from '../../components/blueprint/PartSeparator.astro';
 import BlueprintHero from '../../components/blueprint/sections/BlueprintHero.astro';
+import WhatYouWillLearn from '../../components/blueprint/sections/WhatYouWillLearn.astro';
 import Frustration from '../../components/blueprint/sections/Frustration.astro';
 import TechnicalReality from '../../components/blueprint/sections/TechnicalReality.astro';
+import HowLLMsWork from '../../components/blueprint/sections/HowLLMsWork.astro';
 import TheSolution from '../../components/blueprint/sections/TheSolution.astro';
-import Methodology from '../../components/blueprint/sections/Methodology.astro';
 import CorePrinciple from '../../components/blueprint/sections/CorePrinciple.astro';
-import Implementation from '../../components/blueprint/sections/Implementation.astro';
+import Methodology from '../../components/blueprint/sections/Methodology.astro';
 import TechniquesLibrary from '../../components/blueprint/sections/TechniquesLibrary.astro';
+import Implementation from '../../components/blueprint/sections/Implementation.astro';
 import RealExamples from '../../components/blueprint/sections/RealExamples.astro';
+import QuickWin from '../../components/blueprint/sections/QuickWin.astro';
 import Instructor from '../../components/blueprint/sections/Instructor.astro';
 import CourseExperience from '../../components/blueprint/sections/CourseExperience.astro';
-import TargetAudience from '../../components/blueprint/sections/TargetAudience.astro';
-import Requirements from '../../components/blueprint/sections/Requirements.astro';
-import LearnMore from '../../components/blueprint/sections/LearnMore.astro';
-import FreeWebinar from '../../components/blueprint/sections/FreeWebinar.astro';
-import Contact from '../../components/blueprint/sections/Contact.astro';
-import NextSteps from '../../components/blueprint/sections/NextSteps.astro';
+import FAQ from '../../components/blueprint/sections/FAQ.astro';
+import RegistrationContact from '../../components/blueprint/sections/RegistrationContact.astro';
 
 // Define Table of Contents Structure (French)
 const tocItems = [
   { id: 'intro', text: 'Introduction' },
+  { id: 'what-you-will-learn', text: 'Ce que vous allez apprendre' },
   { 
     id: 'part-1', 
-    text: 'Partie 1: Le Cadre de Context Engineering',
+    text: 'Partie 1 : Le Problème',
     subItems: [
-        { id: 'frustration', text: '1.1 La Frustration' },
-        { id: 'technical-reality', text: '1.2 Réalité Technique' },
-        { id: 'solution', text: '1.3 La Solution' },
-        { id: 'methodology', text: '1.4 Méthodologie en 6 Étapes' },
-        { id: 'principle', text: '1.5 Principe Fondamental' },
-        { id: 'implementation', text: '1.6 Guide de Mise en Œuvre' },
-        { id: 'techniques', text: '1.7 Bibliothèque de Techniques' },
-        { id: 'examples', text: '1.8 Exemples Réels' },
+        { id: 'frustration', text: '1.1 La frustration' },
+        { id: 'technical-reality', text: '1.2 La réalité technique' },
+        { id: 'how-llms-work', text: '1.3 Comment fonctionnent les LLMs' },
     ]
   },
-  {
-    id: 'part-2',
-    text: 'Partie 2: Pourquoi Suivre ce Cours',
+  { 
+    id: 'part-2', 
+    text: 'Partie 2 : La Solution',
     subItems: [
-        { id: 'instructor', text: '2.1 À propos de l\'Instructeur' },
-        { id: 'experience', text: '2.2 L\'Expérience du Cours' },
-        { id: 'audience', text: '2.3 Pour Qui ?' },
-        { id: 'requirements', text: '2.4 Ce dont vous avez besoin' },
+        { id: 'solution', text: '2.1 Le Context Engineering' },
+        { id: 'principle', text: '2.2 Principe clé' },
     ]
   },
-  {
-    id: 'part-3',
-    text: 'Partie 3: Prochaines Étapes',
+  { 
+    id: 'part-3', 
+    text: 'Partie 3 : La Méthodologie',
     subItems: [
-        { id: 'learn-more', text: '3.1 En Savoir Plus' },
-        { id: 'webinar', text: '3.2 Webinaire Gratuit' },
-        { id: 'contact', text: '3.3 Contact & Questions' },
-        { id: 'next', text: '3.4 La Suite' },
+        { id: 'methodology', text: '3.1 Méthode en 6 étapes' },
+        { id: 'techniques', text: '3.2 Bibliothèque de techniques' },
+    ]
+  },
+  { 
+    id: 'part-4', 
+    text: 'Partie 4 : Mise en œuvre & preuves',
+    subItems: [
+        { id: 'implementation', text: '4.1 Mise en pratique' },
+        { id: 'examples', text: '4.2 Exemples réels' },
+        { id: 'quick-win', text: '4.3 Bonus : Quick Win' },
+    ]
+  },
+  { 
+    id: 'part-5', 
+    text: 'Partie 5 : Cours & inscription',
+    subItems: [
+        { id: 'instructor', text: '5.1 À propos de l’instructeur' },
+        { id: 'experience', text: '5.2 Plan du cours' },
+        { id: 'faq', text: '5.3 FAQ' },
+        { id: 'register', text: '5.4 Inscription & contact' },
     ]
   }
 ];
@@ -72,60 +83,38 @@ const tocItems = [
     <TableOfContents slot="sidebar" items={tocItems} lang="fr" />
 
     {/* Main Content */}
-    <div class="space-y-0">
-        
-        {/* Note: Content is currently in English. Full translation to be implemented. */}
-        <div class="bg-yellow-900/20 border border-yellow-500/30 p-4 mb-8 text-center text-yellow-200 text-sm">
-            Note: Le contenu ci-dessous est actuellement en anglais. La traduction française complète est en cours.
-        </div>
-
+    <div class="space-y-0 bg-gray-900/30 min-h-screen">
         <BlueprintHero lang="fr" />
+        <WhatYouWillLearn lang="fr" />
 
-        {/* Part 1 Header */}
-        <div id="part-1" class="py-8 scroll-mt-24">
-            <div class="flex items-center gap-4 mb-4">
-                <span class="text-xs font-bold uppercase tracking-widest text-blue-500">Partie 1</span>
-                <div class="h-px bg-blue-900/50 flex-grow"></div>
-            </div>
-            <h2 class="text-3xl font-bold text-white">Le Cadre de Context Engineering</h2>
-        </div>
-
+        {/* Partie 1 : Le Problème */}
+        <PartSeparator id="part-1" partNumber="Partie 1" title="Le Problème" color="blue" />
         <Frustration lang="fr" />
         <TechnicalReality lang="fr" />
+        <HowLLMsWork lang="fr" />
+
+        {/* Partie 2 : La Solution */}
+        <PartSeparator id="part-2" partNumber="Partie 2" title="La Solution" color="blue" />
         <TheSolution lang="fr" />
-        <Methodology lang="fr" />
         <CorePrinciple lang="fr" />
-        <Implementation lang="fr" />
+
+        {/* Partie 3 : La Méthodologie */}
+        <PartSeparator id="part-3" partNumber="Partie 3" title="La Méthodologie" color="purple" />
+        <Methodology lang="fr" />
         <TechniquesLibrary lang="fr" />
+
+        {/* Partie 4 : Mise en œuvre & preuves */}
+        <PartSeparator id="part-4" partNumber="Partie 4" title="Mise en œuvre & preuves" color="purple" />
+        <Implementation lang="fr" />
         <RealExamples lang="fr" />
+        <QuickWin lang="fr" />
 
-        {/* Part 2 Header */}
-        <div id="part-2" class="py-12 mt-12 scroll-mt-24">
-            <div class="flex items-center gap-4 mb-4">
-                <span class="text-xs font-bold uppercase tracking-widest text-purple-500">Partie 2</span>
-                <div class="h-px bg-purple-900/50 flex-grow"></div>
-            </div>
-            <h2 class="text-3xl font-bold text-white">Pourquoi Suivre ce Cours</h2>
-        </div>
-
+        {/* Partie 5 : Cours & inscription */}
+        <PartSeparator id="part-5" partNumber="Partie 5" title="Cours & inscription" color="green" />
         <Instructor lang="fr" />
         <CourseExperience lang="fr" />
-        <TargetAudience lang="fr" />
-        <Requirements lang="fr" />
-
-        {/* Part 3 Header */}
-        <div id="part-3" class="py-12 mt-12 scroll-mt-24">
-            <div class="flex items-center gap-4 mb-4">
-                <span class="text-xs font-bold uppercase tracking-widest text-green-500">Partie 3</span>
-                <div class="h-px bg-green-900/50 flex-grow"></div>
-            </div>
-            <h2 class="text-3xl font-bold text-white">Prochaines Étapes</h2>
-        </div>
-
-        <LearnMore lang="fr" />
-        <FreeWebinar lang="fr" />
-        <Contact lang="fr" />
-        <NextSteps lang="fr" />
+        <FAQ lang="fr" />
+        <RegistrationContact lang="fr" />
 
     </div>
 </BlueprintLayout>

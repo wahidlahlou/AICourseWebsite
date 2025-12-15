@@ -4,12 +4,32 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const isFr = lang === 'fr';
+const t = isFr
+    ? {
+        title: '5.1 À propos de l’instructeur',
+        role: 'Développeur & Entrepreneur',
+        quote: 'Je suis développeur. Les développeurs ont dû apprendre à utiliser l’IA pour générer du code — nous avons construit des méthodologies par nécessité. Ce cours transpose ces techniques de power user vers les créateurs de contenu.',
+        expTitle: '20+ ans d’expérience',
+        expBody: 'Solide bagage en ingénierie logicielle, avec une approche « first principles » de la mécanique des LLM.',
+        teachingTitle: 'Philosophie d’enseignement',
+        teachingBody: 'Les fondamentaux avant les fonctionnalités. Les outils changent chaque semaine ; la logique du context engineering, non.',
+    }
+    : {
+        title: '5.1 About the Instructor',
+        role: 'Developer & Entrepreneur',
+        quote: "I'm a developer. Developers had to figure out how to use AI effectively for code generation—we built methodologies by necessity. This course translates those power-user techniques for content creators.",
+        expTitle: '20+ Years Experience',
+        expBody: 'Deep technical background in software engineering, allowing for a "first-principles" understanding of how LLMs actually work under the hood.',
+        teachingTitle: 'Teaching Philosophy',
+        teachingBody: 'Fundamentals over features. Tools change every week; the underlying logic of context engineering remains constant.',
+    };
 ---
 
 <section id="instructor" class="pt-8 pb-16 md:pt-12 md:pb-24">
     <div class="max-w-5xl w-full px-6 md:px-12">
         <h2 class="text-3xl md:text-4xl font-bold mb-12 text-left text-white">
-            5.1 About the Instructor
+            {t.title}
         </h2>
 
         <div class="bg-gray-900/50 border border-gray-800 rounded-xl overflow-hidden">
@@ -22,7 +42,7 @@ const { lang = 'en' } = Astro.props;
                         </div>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-1">Wahid Lahlou</h3>
-                    <p class="text-sm text-blue-400 mb-6">Developer & Entrepreneur</p>
+                    <p class="text-sm text-blue-400 mb-6">{t.role}</p>
                     
                     <div class="text-xs text-gray-500 space-y-1">
                         <p>Founder, W20</p>
@@ -35,7 +55,7 @@ const { lang = 'en' } = Astro.props;
                 <div class="md:col-span-2 p-8 md:p-12">
                     <div class="relative pl-6 border-l-4 border-blue-500 mb-8">
                         <p class="text-lg text-gray-300 italic">
-                            "I'm a developer. Developers had to figure out how to use AI effectively for code generation—we built methodologies by necessity. This course translates those power-user techniques for content creators."
+                            {t.quote}
                         </p>
                     </div>
 
@@ -45,10 +65,10 @@ const { lang = 'en' } = Astro.props;
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-400" viewBox="0 0 20 20" fill="currentColor">
                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
                                 </svg>
-                                20+ Years Experience
+                                {t.expTitle}
                             </h4>
                             <p class="text-sm text-gray-400">
-                                Deep technical background in software engineering, allowing for a "first-principles" understanding of how LLMs actually work under the hood.
+                                {t.expBody}
                             </p>
                         </div>
 
@@ -57,10 +77,10 @@ const { lang = 'en' } = Astro.props;
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
                                     <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
                                 </svg>
-                                Teaching Philosophy
+                                {t.teachingTitle}
                             </h4>
                             <p class="text-sm text-gray-400">
-                                Fundamentals over features. Tools change every week; the underlying logic of context engineering remains constant.
+                                {t.teachingBody}
                             </p>
                         </div>
                     </div>
